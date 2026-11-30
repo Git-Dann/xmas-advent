@@ -396,13 +396,54 @@
   transform: rotateY(-32deg) scale(0.97);
 }
 
+/* Opening: a quick latch jolt, then a fast swing with warm light spilling out (about 340ms). */
+.door.is-opening {
+  z-index: 2;
+}
+
 .door.is-opening .door-light {
   opacity: 1;
+  transition-duration: 120ms;
 }
 
 .door.is-opening .door-leaf {
-  transform: rotateY(-105deg);
-  transition-duration: 480ms;
+  animation: door-swing 340ms cubic-bezier(0.3, 0.7, 0.15, 1) forwards;
+}
+
+.door.is-opening::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 150, 0.55), rgba(234, 162, 76, 0.18) 45%, transparent 70%);
+  pointer-events: none;
+  animation: door-spill 340ms ease-out forwards;
+}
+
+@keyframes door-swing {
+  0% {
+    transform: rotateY(0deg) scale(0.97);
+  }
+  18% {
+    transform: rotateY(-6deg) scale(0.985);
+  }
+  28% {
+    transform: rotateY(-3deg) scale(1);
+  }
+  100% {
+    transform: rotateY(-112deg);
+  }
+}
+
+@keyframes door-spill {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Christmas: a wide double door */
@@ -746,7 +787,6 @@
   z-index: 2;
   max-width: 40rem;
   margin: -90px auto 0;
-  padding: var(--s-6) var(--s-5);
   animation: letter-rise 1.4s var(--ease-out) 0.6s both;
 }
 
@@ -851,4 +891,8 @@
     margin: 0;
     border-radius: 0 0 var(--r-3) var(--r-3);
   }
+}
+
+.christmas-letter .sheet-body {
+  padding: var(--s-6) var(--s-5) var(--s-7);
 }

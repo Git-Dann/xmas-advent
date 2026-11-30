@@ -81,7 +81,7 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
   scene.fog = new THREE.FogExp2(skyColour, 0.018);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
-  const target = new THREE.Vector3(0, -1.4, 0);
+  const target = new THREE.Vector3(0, 0.6, 0);
 
   // ---------- Light ----------
   scene.add(new THREE.HemisphereLight('#a9b8c8', '#3a2a20', 1.35));
@@ -488,11 +488,17 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
     render();
   }
 
+  // Fit the whole diorama (plinth plus rim trees, radius about 7.9) inside the frame on any
+  // screen shape, with breathing room, so nothing is clipped at the edges.
+  const SCENE_RADIUS = 7.9;
+  const ELEVATION = THREE.MathUtils.degToRad(27);
   function placeCamera() {
-    const portrait = camera.aspect < 0.9;
-    const radius = portrait ? 25 : 18;
-    const height = portrait ? 12.5 : 9;
-    camera.position.set(Math.sin(orbit) * radius, height, Math.cos(orbit) * radius);
+    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+    const fitHalf = Math.min(vHalf * 1.15, hHalf);
+    const distance = (SCENE_RADIUS * 1.12) / Math.sin(fitHalf);
+    const flat = Math.cos(ELEVATION) * distance;
+    camera.position.set(Math.sin(orbit) * flat, Math.sin(ELEVATION) * distance + target.y, Math.cos(orbit) * flat);
     camera.lookAt(target);
   }
 
@@ -555,8 +561,13 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = camera.aspect < 0.9 ? 42 : 34;
+    // Render the lower window of a taller virtual frame, so the diorama sits in the upper part
+    // of the hero and the headline beneath it never covers the village.
+    const lift = options.mode === 'christmas' ? 0.12 : 0.34;
+    const virtualH = h * (1 + lift);
+    camera.aspect = w / virtualH;
+    camera.fov = w / h < 0.9 ? 40 : 30;
+    camera.setViewOffset(w, virtualH, 0, h * lift, w, h);
     camera.updateProjectionMatrix();
     render();
   }

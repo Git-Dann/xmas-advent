@@ -7,7 +7,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 1: The Invitation
 
 - **place** (text): text, any of: "Edge Hill", "Edgehill", "Edge Hill University", "Edgehill University"
-- Hints: (1) Look closely at the smudged name on the record. The town beneath it is perfectly clear. (2) It is a university in Ormskirk, Lancashire. You knew it well in 2010. (3) The answer is Edge Hill (Edge Hill University also works).
+- Hints: (1) The letter is more carefully made than it looks. Notice how each paragraph begins. (2) Read only the first letter of every paragraph, from top to bottom. (3) The first letters spell EDGE HILL.
 
 ## Day 2: A Glimpse of You
 

@@ -1056,8 +1056,8 @@
     var(--ivory);
   clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
   display: grid;
-  place-items: end center;
-  padding-bottom: 14%;
+  place-items: end start;
+  padding: 0 0 7% 8%;
 }
 
 .envelope-address {
@@ -1149,7 +1149,7 @@
 }
 
 .record-enclosure {
-  transform: rotate(-1deg);
+  transform: rotate(-0.8deg);
   animation: unfold var(--t-reveal) var(--ease-out) 0.3s both;
 }
 
@@ -1501,9 +1501,6 @@
   align-content: start;
 }
 
-.clue:nth-child(2n) {
-  transform: rotate(0.8deg);
-}
 
 .clue-glyph {
   color: var(--maroon);
@@ -1607,7 +1604,7 @@
 }
 
 /* ---------- Reveal ---------- */
-.reveal-section {
+.reveal-section .sheet-body {
   display: grid;
   gap: var(--s-3);
 }
@@ -1806,4 +1803,76 @@
   font-size: 1.3rem;
   font-weight: 700;
   box-shadow: var(--shadow-1);
+}
+
+/* ---------- Day 1: decorated capitals and the cracking seal ---------- */
+.letter .sheet-body > p:not(.letter-signature)::first-letter {
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--maroon);
+  padding-right: 1px;
+}
+
+.envelope-seal {
+  width: 76px;
+  height: 76px;
+}
+
+.seal-half {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 520ms cubic-bezier(0.3, 0.6, 0.2, 1), opacity 520ms ease-in;
+}
+
+.seal-half-left {
+  clip-path: polygon(0 0, 54% 0, 44% 38%, 56% 61%, 46% 100%, 0 100%);
+}
+
+.seal-half-right {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 56% 61%, 44% 38%);
+}
+
+.envelope-scene.is-opening .envelope-seal,
+.envelope-scene.is-opening .envelope-seal:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.envelope-scene.is-opening .seal-half-left {
+  transform: translate(-26px, 34px) rotate(-24deg);
+  opacity: 0;
+}
+
+.envelope-scene.is-opening .seal-half-right {
+  transform: translate(24px, 40px) rotate(19deg);
+  opacity: 0;
+}
+
+.seal-crumbs i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #7d2744;
+  opacity: 0;
+}
+
+.envelope-scene.is-opening .seal-crumbs i {
+  animation: crumb 600ms cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+
+.envelope-scene.is-opening .seal-crumbs i:nth-child(1) { --dx: -30px; --dy: 30px; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(2) { --dx: 26px; --dy: 22px; animation-delay: 30ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(3) { --dx: -8px; --dy: 46px; animation-delay: 60ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(4) { --dx: 14px; --dy: 50px; animation-delay: 20ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(5) { --dx: -20px; --dy: 12px; animation-delay: 45ms; }
+
+@keyframes crumb {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(160deg); }
 }

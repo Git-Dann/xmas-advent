@@ -3,6 +3,7 @@ import type { AttemptResponse, HintResponse, PuzzleResponse, RevealView, StageVi
 import { audio } from '../audio/engine';
 import { EvidenceViewer } from '../components/EvidenceViewer';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button, Dialog, Notice, Spinner, announce } from '../components/ui';
 import { ApiFailure, api } from '../lib/api';
@@ -42,7 +43,6 @@ export function DayScreen({ day }: { day: number }) {
 
   useEffect(() => {
     void load();
-    void audio.play('door.open');
   }, [load]);
 
   const submit = useCallback(async (stageId: string, answer: unknown): Promise<boolean> => {
@@ -259,14 +259,16 @@ function Rewards({ reveal, onView }: { reveal: RevealView; onView: (id: string) 
 
 function RevealSection({ reveal, day, onView }: { reveal: RevealView; day: number; onView: (id: string) => void }) {
   return (
-    <section className="reveal-section paper" aria-labelledby="reveal-title">
+    <Paper className="reveal-section" curl="right">
+      <div aria-labelledby="reveal-title">
       <p className="record-kicker">Solved</p>
       <h2 id="reveal-title">{reveal.title}</h2>
       <div className="prose">{reveal.body.map((p, i) => <p key={i}>{p}</p>)}</div>
       <Rewards reveal={reveal} onView={onView} />
       {day === 24 ? <ChristmasCountdown /> : null}
       {day === 25 ? <Link to="/christmas" className="btn btn-primary">Go to the Christmas Room</Link> : null}
-    </section>
+      </div>
+    </Paper>
   );
 }
 

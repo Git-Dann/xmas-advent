@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FinaleResponse } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Spinner } from '../components/ui';
 import { api } from '../lib/api';
 import { useGame } from '../lib/game';
@@ -35,7 +36,7 @@ export function ChristmasRoom() {
         {calendar && prefs.immersive ? <VillageScene days={calendar.days} mode="christmas" /> : <div className="village-fallback is-christmas" aria-hidden="true" />}
         <div className="christmas-glow" aria-hidden="true" />
       </div>
-      <article className="paper christmas-letter" aria-labelledby="christmas-title">
+      <Paper as="article" className="christmas-letter">
         <p className="record-kicker">{finale.fullTitle ?? 'Christmas morning, 2026'}</p>
         <h1 id="christmas-title">{finale.title}</h1>
         <div className="prose christmas-body">
@@ -59,7 +60,7 @@ export function ChristmasRoom() {
           </div>
         ) : null}
         {finale.closing ? <p className="christmas-closing"><Glyph name="gift" size={26} /> {finale.closing}</p> : null}
-      </article>
+      </Paper>
       <p className="christmas-after muted">Every memory in the collection is still here. <Link to="/archive">Open the Archive</Link> or <Link to="/">walk back through the village</Link> whenever you like.</p>
     </div>
   );

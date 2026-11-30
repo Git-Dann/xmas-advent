@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { RecordSpec, SceneSpec, StageSpec } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { useReducedMotion } from '../lib/prefs';
@@ -10,7 +11,7 @@ type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kin
 
 export function RecordCard({ record, className }: { record: RecordSpec; className?: string }) {
   return (
-    <section className={`paper record${className ? ` ${className}` : ''}`} aria-label={record.title}>
+    <Paper className={`record${className ? ` ${className}` : ''}`} label={record.title} curl="left">
       <p className="record-kicker">{record.caption}</p>
       <h3>{record.title}</h3>
       <dl className="record-fields">
@@ -18,7 +19,7 @@ export function RecordCard({ record, className }: { record: RecordSpec; classNam
           <div key={f.id}><dt>{f.label}</dt><dd>{f.value}</dd></div>
         ))}
       </dl>
-    </section>
+    </Paper>
   );
 }
 
@@ -46,15 +47,17 @@ export function EnvelopeScene({ scene, onReady, ready }: SceneProps<'envelope'>)
             <span className="envelope-address">By hand</span>
           </div>
           <button type="button" className="envelope-seal" onClick={open} disabled={stage === 'opening'} aria-label="Break the seal and open the envelope">
-            <Seal kind={scene.seal} size={76} />
+            <span className="seal-half seal-half-left" aria-hidden="true"><Seal kind={scene.seal} size={76} /></span>
+            <span className="seal-half seal-half-right" aria-hidden="true"><Seal kind={scene.seal} size={76} /></span>
+            <span className="seal-crumbs" aria-hidden="true"><i /><i /><i /><i /><i /></span>
           </button>
         </div>
       ) : (
         <div className="letter-stack">
-          <article className="paper letter">
+          <Paper as="article" className="letter">
             {scene.letter.map((line, i) => <p key={i}>{line}</p>)}
             <p className="letter-signature">{scene.signature}</p>
-          </article>
+          </Paper>
           {scene.enclosure ? <RecordCard record={scene.enclosure} className="record-enclosure" /> : null}
         </div>
       )}
@@ -338,11 +341,13 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
         </div>
         <button type="button" className="icon-button" onClick={() => turn(1)} aria-label="Turn right"><Glyph name="next" /></button>
       </div>
-      <div className="paper house-note" aria-live="polite">
-        <p className="record-kicker">{current.label}</p>
-        {current.image ? <img src={current.image} alt="A botanical engraving of a tall flower with bell-shaped blooms" className="house-note-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
-        <p>{current.text}</p>
-      </div>
+      <Paper as="div" className="house-note">
+        <div aria-live="polite">
+          <p className="record-kicker">{current.label}</p>
+          {current.image ? <img src={current.image} alt="A botanical engraving of a tall flower with bell-shaped blooms" className="house-note-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
+          <p>{current.text}</p>
+        </div>
+      </Paper>
     </div>
   );
 }
@@ -353,11 +358,11 @@ export function CluesScene({ scene }: SceneProps<'clues'>) {
   return (
     <div className="clues">
       {scene.clues.map((clue, i) => (
-        <section key={i} className="paper clue">
+        <Paper key={i} className="clue" curl={i % 2 ? 'left' : 'right'} tilt={i % 2 ? 0.8 : -0.5}>
           {clue.image ? <img src={clue.image} alt="" className="clue-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : clue.glyph ? <Glyph name={clue.glyph} size={30} className="clue-glyph" /> : null}
           <h3 className="clue-title">{clue.title}</h3>
           <p>{clue.text}</p>
-        </section>
+        </Paper>
       ))}
       {scene.record ? <RecordCard record={scene.record} /> : null}
     </div>
@@ -377,10 +382,10 @@ export function MediaScene({ scene }: SceneProps<'media'>) {
           <figcaption>A recording from the Junior Investigators. The case files below say the same thing in writing.</figcaption>
         </figure>
       ) : null}
-      <section className="paper case-files" aria-label={scene.transcriptTitle}>
+      <Paper className="case-files" label={scene.transcriptTitle}>
         <p className="record-kicker">{scene.transcriptTitle}</p>
         {scene.transcript.map((line, i) => <p key={i}>{line}</p>)}
-      </section>
+      </Paper>
     </div>
   );
 }

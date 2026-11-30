@@ -75,23 +75,26 @@ export const DAYS: DayContent[] = [
     intro: [
       'An envelope has arrived, sealed in maroon wax. It is addressed to you, in handwriting you almost recognise.',
     ],
-    objective: 'Open the envelope, examine the record inside and name the place where the story began.',
+    objective: 'Open the envelope. The register has lost the name of the place where the story began. The letter has not.',
     scene: {
       kind: 'envelope',
       seal: 'star',
       letter: [
-        'Good evening, Chloe.',
-        'Forgive the intrusion. My name is not important yet. You may call me the Curator.',
-        'I look after a collection. It is old in places, untidy in others, and, I am sorry to say, unfinished. I am told that only you can finish it.',
-        'Each day until Christmas, one more door in the village will open. Behind each one is something that belongs in the collection. Some objects will make sense at once. Others will only make sense later. Keep everything.',
-        'We begin, as all good collections do, with a record.',
+        'Every collection begins somewhere, Chloe. This one begins with you.',
+        'Don\'t be alarmed. My name is not important yet. You may call me the Curator.',
+        'Gathered here, in no particular order, are letters, tickets, records and a few things I cannot quite explain. The collection is unfinished, and I am told only you can finish it.',
+        'Each day until Christmas, one more door in the village will open. Behind each one is something that belongs here.',
+        'Hold on to everything you find. Some objects make sense at once. Others only make sense later.',
+        'If you look closely, you will find this letter already knows where the story began.',
+        'Look at it the way you would look at a puzzle box: not at what it says, but at how it is made.',
+        'Lastly, a small courtesy. Answer in your own words. The register will understand.',
       ],
       signature: 'The Curator',
       enclosure: {
         title: 'Register of Arrivals',
-        caption: 'Water damage has made part of the entry unreadable.',
+        caption: 'Water damage has made the name of the institution unreadable.',
         fields: [
-          { id: 'r1', label: 'Institution', value: 'E··e H··l University' },
+          { id: 'r1', label: 'Institution', value: '(illegible)' },
           { id: 'r2', label: 'Town', value: 'Ormskirk, Lancashire' },
           { id: 'r3', label: 'Entry', value: 'The beginning of a story' },
           { id: 'r4', label: 'Status', value: 'Unfinished' },
@@ -99,12 +102,12 @@ export const DAYS: DayContent[] = [
       },
     },
     stages: [
-      { kind: 'text', id: 'place', prompt: 'Where did the story begin?', label: 'Name the place', placeholder: 'The name on the record' },
+      { kind: 'text', id: 'place', prompt: 'Where did the story begin?', label: 'Name the place', placeholder: 'The name the register has lost' },
     ],
     hints: [
-      'Look closely at the smudged name on the record. The town beneath it is perfectly clear.',
-      'It is a university in Ormskirk, Lancashire. You knew it well in 2010.',
-      'The answer is Edge Hill (Edge Hill University also works).',
+      'The letter is more carefully made than it looks. Notice how each paragraph begins.',
+      'Read only the first letter of every paragraph, from top to bottom.',
+      'The first letters spell EDGE HILL.',
     ],
     reveal: {
       title: 'Edge Hill',

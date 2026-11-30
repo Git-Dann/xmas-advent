@@ -907,3 +907,74 @@ html.reduce-motion *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* ---------- Paper sheets with a page curl ---------- */
+.sheet {
+  --curl: 40px;
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(51, 18, 31, 0.18)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.32));
+  transition: transform var(--t-object) var(--ease-spring);
+}
+
+.sheet-body {
+  position: relative;
+  padding: var(--s-5) var(--s-5) calc(var(--s-4) + 40px);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(rgba(244, 235, 221, 0.78), rgba(244, 235, 221, 0.78)),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: cover, cover, 512px;
+  transition: clip-path var(--t-object) var(--ease-out);
+}
+
+.sheet-body h2,
+.sheet-body h3 {
+  color: var(--burgundy);
+}
+
+.sheet-curl-right .sheet-body {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--curl)), calc(100% - var(--curl)) 100%, 0 100%);
+}
+
+.sheet-curl-left .sheet-body {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--curl) 100%, 0 calc(100% - var(--curl)));
+}
+
+.sheet-fold {
+  position: absolute;
+  bottom: 0;
+  width: var(--curl);
+  height: var(--curl);
+  pointer-events: none;
+  transition: width var(--t-object) var(--ease-out), height var(--t-object) var(--ease-out);
+}
+
+.sheet-curl-right .sheet-fold {
+  right: 0;
+  background: linear-gradient(315deg, transparent 50%, #cbbb9c 50%, #efe4cf 62%, #fbf6ec 80%, #e6d8bf 100%);
+  border-top-left-radius: 0 0;
+  border-bottom-right-radius: 0;
+  box-shadow: -3px -3px 6px -2px rgba(51, 18, 31, 0.22);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.sheet-curl-left .sheet-fold {
+  left: 0;
+  background: linear-gradient(45deg, transparent 50%, #cbbb9c 50%, #efe4cf 62%, #fbf6ec 80%, #e6d8bf 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.sheet:hover,
+.sheet:active {
+  --curl: 54px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet:hover,
+  .sheet:active {
+    --curl: 40px;
+  }
+}
