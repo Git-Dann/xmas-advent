@@ -48,7 +48,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 9: The Other Side
 
 - **phrase** (tiles): in order: TWO → PEOPLE → ONE → PROMISE
-- Hints: (1) Open the cinema ticket in the Archive, turn it over and use the lamp. (2) The lamp reveals four words on the back of the ticket. Use them in the same order. (3) TWO PEOPLE ONE PROMISE.
+- Hints: (1) The windowed card from the first drawer is meant for this. Lay it over the back of the ticket while the lamp is on. (2) Turn the card until its star sits over the star in the ticket's corner. Read the letters in the windows left to right, top to bottom, and split them into words. (3) TWO PEOPLE ONE PROMISE.
 
 ## Day 10: Something Small
 

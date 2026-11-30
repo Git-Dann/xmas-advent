@@ -42,6 +42,7 @@ flowchart TD
   D1 -.->|university-record| D6
   D7 ==>|coastal-map| D8
   D3 ==>|cinema-ticket| D9
+  D6 ==>|grille-card| D9
   D8 ==>|proposal-record| D12
   D9 ==>|wedding-invitation| D12
   D10 ==>|wedding-song-record| D12
@@ -99,7 +100,7 @@ flowchart TD
 | 6 | The First Lock | clues | combination (code) | Record A, Record B, The Night Clock | Star Seal, Folded Note, The Windowed Card |
 | 7 | The Wind | postcard | place (tiles) | - | Coastal Map |
 | 8 | The Squirrel's Secret | - | trail (grid) | Coastal Map | Proposal Record, Ring Token |
-| 9 | The Other Side | clues | phrase (tiles) | Cinema Ticket | Wedding Invitation, on open: lamp |
+| 9 | The Other Side | grille | phrase (tiles) | Cinema Ticket, The Windowed Card | Wedding Invitation, on open: lamp |
 | 10 | Something Small | - | title (tiles), artist (choice) | - | Music Box, Wedding Song Record |
 | 11 | An Unusual Breakfast | - | dish (choice) | - | Wedding Menu, Calendar Fragment |
 | 12 | One Promise | clues | combination (code) | Proposal Record, Wedding Invitation, Wedding Song Record, Wedding Menu, Calendar Fragment | Moon Seal, Wedding Record, Intercepted Message |
@@ -128,6 +129,7 @@ flowchart TD
 | 1 | 6 | university-record | narrative |
 | 7 | 8 | coastal-map | mandatory |
 | 3 | 9 | cinema-ticket | mandatory |
+| 6 | 9 | grille-card | mandatory |
 | 8 | 12 | proposal-record | mandatory |
 | 9 | 12 | wedding-invitation | mandatory |
 | 10 | 12 | wedding-song-record | mandatory |

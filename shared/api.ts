@@ -90,6 +90,13 @@ export type SceneSpec =
   | { kind: 'house'; faces: { id: string; label: string; text: string; image?: string }[] }
   | { kind: 'clues'; clues: { title: string; text: string; image?: string; glyph?: string }[]; record?: RecordSpec }
   | { kind: 'media'; slot: string; mediaUrl?: string; mediaType?: 'audio' | 'video'; transcriptTitle: string; transcript: string[]; isRecording: boolean }
+  | {
+      kind: 'grille';
+      base: { title: string; rows: string[][]; lampRequired?: boolean; mark?: string };
+      card: { title: string; holes: [number, number][]; mark: string };
+      /** How many quarter turns clockwise the card starts at. */
+      startTurns?: number;
+    }
   | { kind: 'emblem' }
   | { kind: 'vault' }
   | { kind: 'none' };

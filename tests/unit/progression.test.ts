@@ -173,12 +173,12 @@ describe('answers and rewards', () => {
     await solveThrough(h, 8);
     const ticket = (await h.get('/api/archive/cinema-ticket')).json;
     expect(ticket.layers).toEqual([]);
-    expect(JSON.stringify(ticket)).not.toContain('PROMISE');
+    expect(JSON.stringify(ticket)).not.toContain('T K W A R O');
     await h.setClock('2026-12-09T10:00:00Z');
     await h.get('/api/puzzles/9');
     const lit = (await h.get('/api/archive/cinema-ticket')).json;
     expect(lit.actions).toContain('overlay');
-    expect(JSON.stringify(lit.layers)).toContain('PROMISE');
+    expect(JSON.stringify(lit.layers)).toContain('T K W A R O');
   });
   it('day 6 rejects attempts if required evidence is missing', async () => {
     const h = await player('2026-12-06T10:00:00Z');

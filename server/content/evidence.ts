@@ -71,7 +71,7 @@ export const EVIDENCE: EvidenceDef[] = [
     layers: [
       {
         id: 'lamp-words', label: 'Under the lamp', face: 'back',
-        lines: ['TWO PEOPLE,', 'ONE PROMISE.'],
+        lines: ['T K W A R O', 'S P N E O L', 'P U L H D E', 'G O N V E T', 'P Y A R F O', 'C M I W S E'],
         requires: { entitlement: 'lamp' },
       },
     ],

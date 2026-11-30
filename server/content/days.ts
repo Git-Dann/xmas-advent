@@ -451,20 +451,36 @@ export const DAYS: DayContent[] = [
     chapter: 2,
     intro: [
       'A new tool has arrived in the Archive: a small lamp that shows what ordinary light cannot.',
-      'The Curator recommends using it on something you already own. Something with an unexplained marking on the back.',
+      'The Curator recommends using it on something with an unexplained marking on the back. He also asks whether you kept everything from the first drawer. He hopes you did.',
     ],
-    objective: 'Find the cinema ticket in the Archive, turn it over, use the lamp, and set the revealed words in order.',
+    objective: 'Light the back of the ticket, find a use for the windowed card, and set the hidden words in order.',
     scene: {
-      kind: 'clues',
-      clues: [
-        { title: 'The lamp', text: 'Hold it over the back of an object. Some inks only appear in its light.', glyph: 'lamp' },
-      ],
+      kind: 'grille',
+      startTurns: 2,
+      base: {
+        title: 'Back of the cinema ticket',
+        lampRequired: true,
+        mark: 'star',
+        rows: [
+          ['T', 'K', 'W', 'A', 'R', 'O'],
+          ['S', 'P', 'N', 'E', 'O', 'L'],
+          ['P', 'U', 'L', 'H', 'D', 'E'],
+          ['G', 'O', 'N', 'V', 'E', 'T'],
+          ['P', 'Y', 'A', 'R', 'F', 'O'],
+          ['C', 'M', 'I', 'W', 'S', 'E'],
+        ],
+      },
+      card: {
+        title: 'The windowed card',
+        mark: 'star',
+        holes: [[1, 1], [1, 3], [1, 6], [2, 2], [2, 4], [2, 5], [3, 1], [3, 3], [3, 6], [4, 2], [4, 3], [4, 5], [5, 1], [5, 4], [5, 6], [6, 2], [6, 3], [6, 5], [6, 6]],
+      },
     },
     stages: [
       {
         kind: 'tiles',
         id: 'phrase',
-        prompt: 'Set the words in the order the lamp revealed them.',
+        prompt: 'Set the words in the order the windows showed them.',
         tiles: [
           { id: 't-one', label: 'ONE' },
           { id: 't-forever', label: 'FOREVER' },
@@ -479,20 +495,21 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'Open the cinema ticket in the Archive, turn it over and use the lamp.',
-      'The lamp reveals four words on the back of the ticket. Use them in the same order.',
+      'The windowed card from the first drawer is meant for this. Lay it over the back of the ticket while the lamp is on.',
+      'Turn the card until its star sits over the star in the ticket\'s corner. Read the letters in the windows left to right, top to bottom, and split them into words.',
       'TWO PEOPLE ONE PROMISE.',
     ],
     reveal: {
       title: 'Two people, one promise',
       body: [
-        'The marking on the ticket was never a mistake. It was waiting for the right light.',
+        'The marking on the ticket was never a mistake. It was waiting for the right light, and the right card.',
         'Behind the words, a sealed wedding invitation, addressed in gold.',
+        'While the lamp is out, you might try it on the star seal. The Curator says nothing further on the subject.',
       ],
     },
     rewards: ['wedding-invitation'],
     grantsOnOpen: ['lamp'],
-    requiresEvidence: ['cinema-ticket'],
+    requiresEvidence: ['cinema-ticket', 'grille-card'],
   },
   {
     day: 10,

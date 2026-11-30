@@ -6,8 +6,9 @@ import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { useReducedMotion } from '../lib/prefs';
+import { GrilleScene } from './GrilleScene';
 
-type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
+export type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
 
 export function RecordCard({ record, className }: { record: RecordSpec; className?: string }) {
   return (
@@ -501,6 +502,7 @@ export function Scene({ scene, onReady, ready }: { scene: SceneSpec; onReady: ()
     case 'house': return <HouseScene scene={scene} onReady={onReady} ready={ready} />;
     case 'clues': return <CluesScene scene={scene} onReady={onReady} ready={ready} />;
     case 'media': return <MediaScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'grille': return <GrilleScene scene={scene} onReady={onReady} ready={ready} />;
     default: return null;
   }
 }
