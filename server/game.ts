@@ -252,7 +252,8 @@ export async function attempt(ctx: GameContext, day: number, stageId: unknown, a
   const stageIndex = def.stages.findIndex((stage) => stage.id === stageId);
   if (stageIndex < 0) throw new HttpError(400, 'bad_stage', 'That part of the puzzle does not exist.');
 
-  await rateLimit(ctx.env, `attempt:${ctx.player.id}`, 60, 300);
+  const relaxed = ctx.env.ENVIRONMENT !== 'production' && ctx.env.ALLOW_TEST_CLOCK === '1';
+  await rateLimit(ctx.env, `attempt:${ctx.player.id}`, relaxed ? 2000 : 60, 300);
 
   const missing = def.requiresEvidence.filter((id) => !ctx.state.evidence.has(id));
   if (missing.length > 0) {

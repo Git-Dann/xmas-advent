@@ -84,12 +84,24 @@
 }
 
 .stage {
+  position: relative;
   display: grid;
   gap: var(--s-3);
   padding: var(--s-5) var(--s-4);
-  border-radius: var(--r-3);
-  background: linear-gradient(180deg, rgba(27, 47, 39, 0.9), rgba(21, 38, 31, 0.9));
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+  border-radius: 6px;
+  /* A green leather desk blotter: leather grain, darkened edges, a tooled gold inner rule. */
+  background-color: #1b3328;
+  background-image:
+    radial-gradient(140% 100% at 50% 30%, rgba(43, 77, 63, 0.35), transparent 70%),
+    radial-gradient(120% 120% at 50% 50%, transparent 60%, rgba(5, 12, 9, 0.55) 100%),
+    linear-gradient(rgba(27, 51, 40, 0.86), rgba(27, 51, 40, 0.86)),
+    image-set(url('/assets/textures/leather-brown.webp') type('image/webp'), url('/assets/textures/leather-brown.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, cover, 420px;
+  box-shadow:
+    inset 0 0 0 5px rgba(10, 20, 15, 0.55),
+    inset 0 0 0 6px rgba(211, 180, 119, 0.32),
+    inset 0 2px 14px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.4);
   animation: stage-in var(--t-object) var(--ease-out);
 }
 
@@ -101,8 +113,8 @@
 }
 
 .stage.is-complete {
-  padding: var(--s-3) var(--s-4);
-  background: rgba(211, 180, 119, 0.06);
+  padding: var(--s-4) var(--s-4);
+  opacity: 0.85;
 }
 
 .stage-count {
@@ -176,12 +188,44 @@
 }
 
 .lock-plate {
+  position: relative;
   display: flex;
   gap: var(--s-4);
-  padding: var(--s-4) var(--s-4);
-  border-radius: var(--r-3);
-  background: linear-gradient(180deg, #e0c48b, #b8955a 50%, #8a6b30);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: var(--s-5) var(--s-5);
+  border-radius: 10px;
+  /* Brushed brass: fine horizontal grain over a warm metallic gradient, with a bevelled edge. */
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
+    radial-gradient(120% 80% at 30% 20%, rgba(255, 240, 200, 0.55), transparent 55%),
+    linear-gradient(160deg, #e4c88f, #b8955a 45%, #8a6b30 80%, #a7864c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 190, 0.5),
+    inset 0 0 0 3px rgba(90, 66, 24, 0.35),
+    inset 0 -6px 14px rgba(60, 40, 12, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Screw heads in each corner. */
+.lock-plate::before,
+.lock-plate::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 44%, rgba(50, 34, 10, 0.75) 44% 56%, transparent 56%),
+    radial-gradient(circle at 35% 35%, #f3dfae, #9c7c45 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 calc(100% + 0px) 0 0 transparent;
+}
+
+.lock-plate::before {
+  left: 9px;
+}
+
+.lock-plate::after {
+  right: 9px;
 }
 
 .lock-group {
