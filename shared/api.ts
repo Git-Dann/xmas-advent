@@ -54,7 +54,21 @@ export type StageSpec =
   | { kind: 'select-many'; id: string; prompt: string; options: OptionSpec[]; centreLabel: string }
   | { kind: 'compare'; id: string; prompt: string; left: RecordSpec; right: RecordSpec; valueLabel: string }
   | { kind: 'evidence-slots'; id: string; prompt: string; slots: { id: string; label: string; hint: string; inputMode?: 'text' | 'numeric' }[] }
-  | { kind: 'key'; id: string; prompt: string };
+  | { kind: 'key'; id: string; prompt: string }
+  /** Thread a path across a grid, one orthogonal step at a time, from a fixed start cell. */
+  | { kind: 'grid'; id: string; prompt: string; rows: number; cols: number; start: string; cells: GridCellSpec[] };
+
+export interface GridCellSpec {
+  id: string;
+  /** Spoken and shown name of the cell, for example "Pine, a squirrel high up". */
+  label: string;
+  /** Programmatic terrain or glyph key, for example "pine", "sand", "gate". */
+  terrain?: string;
+  /** Optional public engraving shown in the cell. */
+  image?: string;
+  /** Optional small stamped letter or mark in the corner. */
+  stamp?: string;
+}
 
 export type FieldSpec =
   | { id: string; label: string; type: 'text'; placeholder?: string }

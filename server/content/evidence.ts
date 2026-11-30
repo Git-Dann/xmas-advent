@@ -146,6 +146,13 @@ export const EVIDENCE: EvidenceDef[] = [
       image: '/assets/engravings/red-squirrel.webp',
       imageAlt: 'An inked symbol of a red squirrel with tufted ears and a bushy tail',
     },
+    layers: [
+      {
+        id: 'pencil-rule', label: 'Pencilled since yesterday', face: 'front',
+        lines: ['Pencilled beside the symbol: “The red one keeps to the pines. It will not set foot on open sand.”', 'And underneath: “Begin at the gate.”'],
+        requires: { dayAvailable: 8 },
+      },
+    ],
   },
   {
     id: 'proposal-record', title: 'Proposal Record', kind: 'record', day: 8, glyph: 'record',

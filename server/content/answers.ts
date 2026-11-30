@@ -34,7 +34,7 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
       ],
     },
   },
-  8: { creature: { type: 'choice', value: 'w-s9' } },
+  8: { trail: { type: 'sequence', items: ['c53', 'c43', 'c33', 'c32', 'c31', 'c21', 'c11'] } },
   9: { phrase: { type: 'sequence', items: ['TWO', 'PEOPLE', 'ONE', 'PROMISE'], compare: 'text' } },
   10: {
     title: { type: 'sequence', items: ['Little', 'Things'], compare: 'text' },

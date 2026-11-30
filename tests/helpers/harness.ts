@@ -70,7 +70,7 @@ export const SOLUTIONS: Record<number, [string, unknown][]> = {
   5: [['activity', 'talking']],
   6: [['combination', '9186']],
   7: [['place', ['F', 'O', 'R', 'M', 'B', 'Y']]],
-  8: [['creature', 'w-s9']],
+  8: [['trail', ['c53', 'c43', 'c33', 'c32', 'c31', 'c21', 'c11']]],
   9: [['phrase', ['TWO', 'PEOPLE', 'ONE', 'PROMISE']]],
   10: [['title', ['Little', 'Things']], ['artist', 'a-7q']],
   11: [['dish', 'm-c4']],

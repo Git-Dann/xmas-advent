@@ -27,7 +27,7 @@ function useDraftState<T>(key: string, initial: T) {
   return [value, set] as const;
 }
 
-function SubmitRow({ busy, disabled, label = 'Try this answer', children }: { busy: boolean; disabled?: boolean; label?: string; children?: ReactNode }) {
+export function SubmitRow({ busy, disabled, label = 'Try this answer', children }: { busy: boolean; disabled?: boolean; label?: string; children?: ReactNode }) {
   return (
     <div className="submit-row">
       {children}

@@ -11,6 +11,7 @@ import { formatDay, useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
 import { Link, navigate } from '../lib/router';
 import { KeyStage } from '../puzzles/KeyStage';
+import { GridStage } from '../puzzles/GridStage';
 import {
   ChoiceStage, CodeStage, CompareStage, DateStage, DialsStage, EvidenceSlotsStage, FieldsStage, PlacementStage, SelectManyStage,
   SortingStage, TextStage, TilesStage,
@@ -205,6 +206,7 @@ function StageInput({ spec, day, puzzle, busy, submit }: { spec: StageView['spec
     case 'compare': return <CompareStage spec={spec} {...props} />;
     case 'evidence-slots': return <EvidenceSlotsStage spec={spec} {...props} />;
     case 'key': return <KeyStage spec={spec} {...props} />;
+    case 'grid': return <GridStage spec={spec} {...props} />;
   }
 }
 

@@ -42,8 +42,8 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 8: The Squirrel's Secret
 
-- **creature** (choice): option id `w-s9`
-- Hints: (1) Open the coastal map in the Archive and look at the symbol in the corner. (2) The symbol is a red squirrel. Find it in the woods. (3) Look high in the pine trees, towards the top right of the scene.
+- **trail** (grid): in order: c53 → c43 → c33 → c32 → c31 → c21 → c11
+- Hints: (1) Open the coastal map in the Archive. Something has been pencilled beside the squirrel symbol since yesterday. (2) The trail may only pass through pine squares, never sand. Two of the squirrels are cut off by sand on every side. (3) From the gate: up two, left two, then up two. The squirrel in the top-left corner is the red one.
 
 ## Day 9: The Other Side
 

@@ -69,6 +69,7 @@ flowchart TD
   D18 ==>|home-seal| D24
   D22 ==>|heart-seal| D24
   D24 ==>|christmas-key| D25
+  D7 -.->|coastal-map:pencil-rule| D8
   D18 -.->|family-record-1:opened| D19
   D18 -.->|family-record-1:day-value| D19
   D18 -.->|family-record-2:hint| D20
@@ -97,7 +98,7 @@ flowchart TD
 | 5 | After Midnight | clock | activity (text) | - | The Night Clock |
 | 6 | The First Lock | clues | combination (code) | Record A, Record B, The Night Clock | Star Seal, Folded Note, The Windowed Card |
 | 7 | The Wind | postcard | place (tiles) | - | Coastal Map |
-| 8 | The Squirrel's Secret | woodland | creature (choice) | Coastal Map | Proposal Record, Ring Token |
+| 8 | The Squirrel's Secret | - | trail (grid) | Coastal Map | Proposal Record, Ring Token |
 | 9 | The Other Side | clues | phrase (tiles) | Cinema Ticket | Wedding Invitation, on open: lamp |
 | 10 | Something Small | - | title (tiles), artist (choice) | - | Music Box, Wedding Song Record |
 | 11 | An Unusual Breakfast | - | dish (choice) | - | Wedding Menu, Calendar Fragment |
@@ -154,6 +155,7 @@ flowchart TD
 | 18 | 24 | home-seal | mandatory |
 | 22 | 24 | heart-seal | mandatory |
 | 24 | 25 | christmas-key | mandatory |
+| 7 | 8 | coastal-map:pencil-rule | layer |
 | 18 | 19 | family-record-1:opened | layer |
 | 18 | 19 | family-record-1:day-value | layer |
 | 18 | 20 | family-record-2:hint | layer |
