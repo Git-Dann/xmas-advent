@@ -2081,3 +2081,25 @@
 .placement-ticket .placement-slot:not(.is-filled) {
   border-radius: 7px;
 }
+
+/* The lock's self-check: an engraved running total under the wheels. */
+.lock-sum {
+  margin: var(--s-2) 0 0;
+  text-align: center;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 235, 221, 0.72);
+}
+
+.lock-sum strong {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-left: 0.3em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #e9cf95;
+  font-weight: 400;
+}

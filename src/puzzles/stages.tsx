@@ -169,6 +169,10 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
             })}
           </div>
           {spec.format ? <p className="lock-format" aria-hidden="true">{spec.format}</p> : null}
+          {/* Every lock in the collection checks its own sum: a small engraved counter. */}
+          <p className="lock-sum">
+            The wheels add to <strong>{digits.reduce((a, b) => a + b, 0)}</strong>
+          </p>
         </fieldset>
       ) : (
         <>

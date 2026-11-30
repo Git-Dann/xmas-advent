@@ -111,6 +111,26 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'star-seal', title: 'Star Seal', kind: 'seal', day: 6, glyph: 'star',
     description: 'The first chapter seal. Warm gold, and heavier than it looks.',
     front: { heading: 'Star Seal', lines: ['Chapter One: Where It Began'] },
+    back: { heading: 'Reverse', lines: ['Smooth gold.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 0'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
+  },
+  {
+    id: 'grille-card', title: 'The Windowed Card', kind: 'tool', day: 6, glyph: 'card',
+    description: 'From the first drawer. Nineteen small windows, a star in one corner, and no instructions.',
+    front: {
+      heading: 'The Windowed Card',
+      lines: [
+        'A stiff card the size of a ticket, ruled six by six.',
+        'Windows, row by row: 1, 3, 6 / 2, 4, 5 / 1, 3, 6 / 2, 3, 5 / 1, 4, 6 / 2, 3, 5, 6.',
+        'A tiny star is printed in the top-left corner.',
+      ],
+    },
   },
   {
     id: 'note-withheld', title: 'Folded Note', kind: 'note', day: 6, glyph: 'note',

@@ -14,6 +14,7 @@ const PATHS: Record<string, string> = {
   clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3.5 2',
   record: 'M7 3.5h7.5L19 8v12.5H7zM14.5 3.5V8H19M9.5 12h7M9.5 15h7M9.5 18h4.5',
   ticket: 'M3.5 7.5h17v3a1.5 1.5 0 000 3v3h-17v-3a1.5 1.5 0 000-3zM14 7.5v9',
+  card: 'M4.5 4.5h15v15h-15zM7 7h2v2H7zM12 7h2v2h-2zM9.5 11h2v2h-2zM15 11h2v2h-2zM7 15h2v2H7zM12 15h2v2h-2z',
   envelope: 'M3.5 6.5h17v11h-17zM3.5 6.5l8.5 6.5 8.5-6.5',
   note: 'M5.5 4.5h13v15h-13zM8.5 8.5h7M8.5 11.5h7M8.5 14.5h4',
   map: 'M3.5 6l5.5-2 6 2 5.5-2v14l-5.5 2-6-2-5.5 2zM9 4v14M15 6v14',

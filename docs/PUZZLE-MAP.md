@@ -95,7 +95,7 @@ flowchart TD
 | 3 | Admit Two | - | pieces (placement), film (text) | - | Cinema Ticket |
 | 4 | The Two Strangers | clues | years (dials) | - | Record A, Record B |
 | 5 | After Midnight | clock | activity (text) | - | The Night Clock |
-| 6 | The First Lock | clues | combination (code) | Record A, Record B, The Night Clock | Star Seal, Folded Note |
+| 6 | The First Lock | clues | combination (code) | Record A, Record B, The Night Clock | Star Seal, Folded Note, The Windowed Card |
 | 7 | The Wind | postcard | place (text) | - | Coastal Map |
 | 8 | The Squirrel's Secret | woodland | creature (choice) | Coastal Map | Proposal Record, Ring Token |
 | 9 | The Other Side | clues | phrase (tiles) | Cinema Ticket | Wedding Invitation, on open: lamp |

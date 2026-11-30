@@ -33,7 +33,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 6: The First Lock
 
 - **combination** (code): exact digits "9186" (leading zeros matter)
-- Hints: (1) Open the two birth records and the clock in the Archive. The lock wants two digits from each record. (2) Take the last two digits of each birth year. The clock tells you whose come first. (3) Your year ends in 91 and Dan's ends in 86. Her story comes first: 9186.
+- Hints: (1) Two figures from each birth record. “Something that stopped” is the clock: turn it over in the Archive. (2) Take the last two figures of each year. The clock says her story comes first. If you are right, the wheels add to 24, the doors before the last. (3) 91, then 86: 9186.
 
 ## Day 7: The Wind
 
