@@ -68,7 +68,7 @@ export function EnvelopeScene({ scene, onReady, ready }: SceneProps<'envelope'>)
 
 // ---------------------------------------------------------------- Frost (day 2)
 
-function FrostPane({ text, cleared, onClear, index }: { text: string; cleared: boolean; onClear: () => void; index: number }) {
+function FrostPane({ text, stars, cleared, onClear, index }: { text: string; stars?: number; cleared: boolean; onClear: () => void; index: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const strokes = useRef(0);
@@ -113,7 +113,14 @@ function FrostPane({ text, cleared, onClear, index }: { text: string; cleared: b
     }
   }
   return (
-    <div className={`frost-pane${cleared ? ' is-cleared' : ''}`}>
+    <div className={`frost-pane${cleared ? ' is-cleared' : ''}${stars ? ' has-stars' : ''}${text.length <= 2 ? ' is-figure' : ''}`}>
+      {stars ? (
+        <span className="frost-stars" role="img" aria-label={`Frame etched with ${stars} ${stars === 1 ? 'star' : 'stars'}`}>
+          {Array.from({ length: stars }, (_, i) => (
+            <svg key={i} viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 6.2 3.8 9.6 3.9 6.9 6 7.9 9.3 5 7.4 2.1 9.3 3.1 6 0.4 3.9 3.8 3.8Z" /></svg>
+          ))}
+        </span>
+      ) : null}
       <p className="frost-text" aria-hidden={!cleared}>{text}</p>
       {!cleared ? (
         <>
@@ -145,7 +152,7 @@ export function FrostScene({ scene, onReady, ready }: SceneProps<'frost'>) {
       <p className="scene-hint">Wipe the frost with your finger, or use the buttons.</p>
       <div className="frost-panes">
         {scene.panes.map((pane, i) => (
-          <FrostPane key={pane.id} index={i} text={pane.text} cleared={cleared.includes(pane.id)} onClear={() => setCleared((c) => (c.includes(pane.id) ? c : [...c, pane.id]))} />
+          <FrostPane key={pane.id} index={i} text={pane.text} stars={pane.stars} cleared={cleared.includes(pane.id)} onClear={() => setCleared((c) => (c.includes(pane.id) ? c : [...c, pane.id]))} />
         ))}
       </div>
     </div>

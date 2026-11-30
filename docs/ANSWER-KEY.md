@@ -12,7 +12,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 2: A Glimpse of You
 
 - **year** (code): exact digits "2010" (leading zeros matter)
-- Hints: (1) All three windows have something to say, but only one of them is dated. (2) The third window gives the year in words. (3) Two thousand and ten: enter 2010.
+- Hints: (1) Left to right, the windows give a year nobody in this story was alive for. Look at the frames, not just the glass. (2) Every frame is etched with between one and six stars. Read the windows in star order, one star first. (3) In star order the figures read 2, 0, 1, 0. Enter 2010.
 
 ## Day 3: Admit Two
 

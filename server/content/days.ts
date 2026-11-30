@@ -126,24 +126,28 @@ export const DAYS: DayContent[] = [
     title: 'A Glimpse of You',
     chapter: 1,
     intro: [
-      'Every collection has a first sighting. This one was recorded on three small windows, and the windows have frosted over with the cold of a long time ago.',
+      'Every collection has a first sighting. This one was recorded on six small windows, and the windows have frosted over with the cold of a long time ago.',
+      'The glazier, a tidy sort, etched a few stars into every frame.',
     ],
-    objective: 'Clear the frost from all three windows and find the year the story began.',
+    objective: 'Clear the frost and find the year the story began.',
     scene: {
       kind: 'frost',
       panes: [
-        { id: 'pane-1', text: 'A corridor at Edge Hill. A crowd of people. Someone glimpsed for a moment, and then gone.' },
-        { id: 'pane-2', text: '"Wonderfully beautiful," the observer wrote. "And mysterious."' },
-        { id: 'pane-3', text: 'The note is dated in the observer\'s careful hand: the autumn of two thousand and ten.' },
+        { id: 'pane-a', stars: 5, text: '1' },
+        { id: 'pane-b', stars: 1, text: 'A corridor at Edge Hill. A crowd of people. Someone glimpsed for a moment, and then gone.' },
+        { id: 'pane-c', stars: 4, text: '0' },
+        { id: 'pane-d', stars: 3, text: '2' },
+        { id: 'pane-e', stars: 6, text: '0' },
+        { id: 'pane-f', stars: 2, text: '“Wonderfully beautiful,” the observer wrote. “And mysterious.” Then he dated the note, one figure to a window.' },
       ],
     },
     stages: [
       { kind: 'code', id: 'year', prompt: 'In which year did the story begin?', label: 'Year', digits: 4, format: 'YYYY' },
     ],
     hints: [
-      'All three windows have something to say, but only one of them is dated.',
-      'The third window gives the year in words.',
-      'Two thousand and ten: enter 2010.',
+      'Left to right, the windows give a year nobody in this story was alive for. Look at the frames, not just the glass.',
+      'Every frame is etched with between one and six stars. Read the windows in star order, one star first.',
+      'In star order the figures read 2, 0, 1, 0. Enter 2010.',
     ],
     reveal: {
       title: '2010',

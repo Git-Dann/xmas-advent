@@ -122,3 +122,7 @@ npx wrangler d1 execute the-25th-key-restore --remote --file=backups/production-
 ## Custom domain (optional)
 
 Workers & Pages > the-25th-key > Custom domains. The site sends `noindex` everywhere and `robots.txt` disallows all crawling, but privacy relies on authentication, not on search engines behaving.
+
+## Known issue: long commit messages break the Function publish
+
+Cloudflare Pages attaches the commit message to the Function deployment. A commit message of around 600 characters made the build succeed but the publish fail with "Failed to publish your Function. Got error: Unknown internal error occurred" (30 Nov 2026, four retries). The same code deployed fine under a short message. Keep commit messages short (a subject line and the trailers). If a deploy fails this way, push a follow-up commit with a short message.

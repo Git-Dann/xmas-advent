@@ -69,7 +69,7 @@ export interface RecordSpec {
 /** Scenes are the tactile set-pieces that frame a stage. Content is for the current day only. */
 export type SceneSpec =
   | { kind: 'envelope'; seal: string; letter: string[]; signature: string; enclosure?: RecordSpec }
-  | { kind: 'frost'; panes: { id: string; text: string }[] }
+  | { kind: 'frost'; panes: { id: string; text: string; stars?: number }[] }
   | { kind: 'clock'; fragments: { hour: number; text: string }[] }
   | { kind: 'postcard'; front: string; layers: { id: string; text: string }[] }
   | { kind: 'woodland'; objects: { id: string; label: string; description: string; image: string; x: number; y: number; scale: number }[] }

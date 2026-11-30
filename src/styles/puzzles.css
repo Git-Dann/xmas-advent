@@ -1214,8 +1214,59 @@
   gap: var(--s-3);
 }
 
+.frost-panes:has(.has-stars) {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Stars etched into the top rail of the frame, visible through the frost. */
+.frost-pane.has-stars {
+  padding-top: 40px;
+  min-height: 190px;
+  box-shadow: inset 0 0 0 8px #3a271c, inset 0 30px 0 0 #3a271c, inset 0 0 0 9px rgba(211, 180, 119, 0.3), var(--shadow-1);
+}
+
+.frost-pane.has-stars .frost-canvas {
+  top: 30px;
+  height: calc(100% - 38px);
+}
+
+.frost-stars {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  z-index: 3;
+}
+
+.frost-stars svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #d3b477;
+  stroke-width: 0.9;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
+}
+
+.frost-pane.has-stars .frost-text {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.frost-pane.is-figure .frost-text {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  font-size: 4.2rem;
+  line-height: 1;
+  font-weight: 500;
+}
+
 @media (min-width: 700px) {
-  .frost-panes {
+  .frost-panes,
+  .frost-panes:has(.has-stars) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
