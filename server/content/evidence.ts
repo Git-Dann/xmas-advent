@@ -418,6 +418,7 @@ export const BOARD_ONLY = new Set(['note-bub', 'note-chunky']);
 export const TOOLS: Record<string, { title: string; description: string }> = {
   archive: { title: 'The Archive', description: 'Everything you have collected, kept safe.' },
   lamp: { title: 'The Lamp', description: 'Shows inks that ordinary light cannot. Use it on the back of an object.' },
+  'cipher-wheel': { title: 'The Cipher Wheel', description: 'Two alphabets, one inside the other. Turn the inner ring to bring holiday code home.' },
   'christmas-key': { title: 'The Christmas Key', description: 'Opens the vault on Christmas morning.' },
 };
 

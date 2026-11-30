@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ArchiveResponse } from '../../shared/api';
 import { EvidenceViewer } from '../components/EvidenceViewer';
+import { CipherWheel } from '../components/CipherWheel';
 import { Glyph } from '../components/Glyph';
 import { Seal } from '../components/Seal';
 import { Spinner } from '../components/ui';
@@ -43,8 +44,17 @@ export function ArchiveScreen({ selected }: { selected: string | null }) {
           <ul className="tool-list">
             {archive.tools.filter((t) => t.id !== 'archive').map((tool) => (
               <li key={tool.id} className="tool">
-                <Glyph name={tool.id === 'lamp' ? 'lamp' : 'key'} />
-                <div><p className="tool-title">{tool.title}</p><p className="muted">{tool.description}</p></div>
+                <Glyph name={tool.id === 'lamp' ? 'lamp' : tool.id === 'cipher-wheel' ? 'turn' : 'key'} />
+                <div>
+                  <p className="tool-title">{tool.title}</p>
+                  <p className="muted">{tool.description}</p>
+                  {tool.id === 'cipher-wheel' ? (
+                    <details className="tool-open">
+                      <summary>Open the wheel</summary>
+                      <CipherWheel />
+                    </details>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>

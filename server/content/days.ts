@@ -666,51 +666,41 @@ export const DAYS: DayContent[] = [
     title: 'Two Tickets to Paradise',
     chapter: 3,
     intro: [
-      'A travel wallet, emptied out on the Curator\'s desk. The two ticket stubs inside have been torn into fragments.',
-      'Match the fragments to where you went, and what you went to see.',
+      'A travel wallet, emptied out on the Curator\'s desk: two ticket stubs and a luggage tag.',
+      'The stubs are written in what the Curator calls holiday code. A new tool has appeared in your Archive to help with that.',
     ],
-    objective: 'Match the destination and the attraction.',
-    scene: { kind: 'none' },
+    objective: 'Bring the stubs home, then fill in where you went and what you went to see.',
+    scene: {
+      kind: 'cipher',
+      title: 'The travel wallet',
+      lines: ['Stub one: HNQTKFC', 'Stub two: WPKXGTUCN UVWFKQU'],
+      note: 'On holiday, every letter moved forward. To bring one home, move it back once for every seal you hold.',
+    },
     stages: [
       {
         kind: 'fields',
         id: 'trip',
-        prompt: 'Rebuild the travel ticket.',
+        prompt: 'Fill in the travel ticket.',
         fields: [
-          {
-            id: 'destination', label: 'Destination', type: 'choice',
-            options: [
-              { id: 'd-3p', label: 'Lapland' },
-              { id: 'd-8f', label: 'Florida' },
-              { id: 'd-1r', label: 'Paris' },
-              { id: 'd-6y', label: 'New York' },
-            ],
-          },
-          {
-            id: 'attraction', label: 'Attraction', type: 'choice',
-            options: [
-              { id: 'x-2e', label: 'The Eiffel Tower' },
-              { id: 'x-9s', label: 'Santa\'s grotto' },
-              { id: 'x-4u', label: 'Universal Studios' },
-              { id: 'x-7c', label: 'Central Park' },
-            ],
-          },
+          { id: 'destination', label: 'Destination', type: 'text', placeholder: 'Stub one' },
+          { id: 'attraction', label: 'Attraction', type: 'text', placeholder: 'Stub two' },
         ],
       },
     ],
     hints: [
-      'Think about your honeymoon: sunshine, not snow.',
-      'The destination is a US state, and the attraction is a film studio theme park there.',
-      'Florida and Universal Studios.',
+      'Read the luggage tag, then count the seals in your Archive. The cipher wheel is on your tool shelf too.',
+      'You hold two seals, the star and the moon, so move every letter back two places: H becomes F, N becomes L. Turning the inner ring two steps does it for you.',
+      'HNQTKFC is FLORIDA. WPKXGTUCN UVWFKQU is UNIVERSAL STUDIOS.',
     ],
     reveal: {
       title: 'Florida',
       body: [
         'Sunshine, rollercoasters, Universal Studios and absolutely nothing to worry about.',
-        'The Curator has filed this one under "happiest".',
+        'The Curator has filed this one under \u201chappiest\u201d, and asks you to keep the cipher wheel close. He likes his holiday code more than is reasonable.',
       ],
     },
     rewards: ['honeymoon-postcard'],
+    grantsOnOpen: ['cipher-wheel'],
     requiresEvidence: [],
   },
   {

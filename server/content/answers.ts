@@ -46,14 +46,8 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     trip: {
       type: 'fields',
       fields: {
-        destination: { type: 'any', of: [{ type: 'choice', value: 'd-8f' }, { type: 'text', accept: ['Florida', 'Orlando', 'Orlando Florida'] }] },
-        attraction: {
-          type: 'any',
-          of: [
-            { type: 'choice', value: 'x-4u' },
-            { type: 'text', accept: ['Universal Studios', 'Universal', 'Universal Orlando', 'Universal Orlando Resort', 'Universal Studios Florida', 'Universal Studios Orlando'] },
-          ],
-        },
+        destination: { type: 'text', accept: ['Florida', 'Orlando', 'Orlando Florida'] },
+        attraction: { type: 'text', accept: ['Universal Studios', 'Universal', 'Universal Orlando', 'Universal Orlando Resort', 'Universal Studios Florida', 'Universal Studios Orlando'] },
       },
     },
   },

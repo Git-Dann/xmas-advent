@@ -104,10 +104,11 @@ describe('per-day answers', () => {
     for (const ok of ['a-7q', 'One Direction', '1D', 'one direction']) expect(matches(m(10, 'artist'), ok, ctx)).toBe(true);
     for (const bad of ['a-4n', 'Take That', 'Direction']) expect(matches(m(10, 'artist'), bad, ctx)).toBe(false);
   });
-  it('day 13 accepts option ids or text variants', () => {
-    expect(matches(m(13, 'trip'), { destination: 'd-8f', attraction: 'x-4u' }, ctx)).toBe(true);
+  it('day 13 accepts decoded text variants, not the coded stubs', () => {
+    expect(matches(m(13, 'trip'), { destination: 'florida', attraction: 'Universal Studios' }, ctx)).toBe(true);
     expect(matches(m(13, 'trip'), { destination: 'Florida', attraction: 'Universal Orlando' }, ctx)).toBe(true);
-    expect(matches(m(13, 'trip'), { destination: 'd-1r', attraction: 'x-4u' }, ctx)).toBe(false);
+    expect(matches(m(13, 'trip'), { destination: 'HNQTKFC', attraction: 'Universal Studios' }, ctx)).toBe(false);
+    expect(matches(m(13, 'trip'), { destination: 'Paris', attraction: 'Universal' }, ctx)).toBe(false);
   });
   it('day 14 Foxglove Way', () => {
     expect(matches(m(14, 'street'), 'foxglove way', ctx)).toBe(true);

@@ -68,8 +68,8 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 13: Two Tickets to Paradise
 
-- **trip** (fields): **destination**: option id `d-8f` **or** text, any of: "Florida", "Orlando", "Orlando Florida"; **attraction**: option id `x-4u` **or** text, any of: "Universal Studios", "Universal", "Universal Orlando", "Universal Orlando Resort", "Universal Studios Florida", "Universal Studios Orlando"
-- Hints: (1) Think about your honeymoon: sunshine, not snow. (2) The destination is a US state, and the attraction is a film studio theme park there. (3) Florida and Universal Studios.
+- **trip** (fields): **destination**: text, any of: "Florida", "Orlando", "Orlando Florida"; **attraction**: text, any of: "Universal Studios", "Universal", "Universal Orlando", "Universal Orlando Resort", "Universal Studios Florida", "Universal Studios Orlando"
+- Hints: (1) Read the luggage tag, then count the seals in your Archive. The cipher wheel is on your tool shelf too. (2) You hold two seals, the star and the moon, so move every letter back two places: H becomes F, N becomes L. Turning the inner ring two steps does it for you. (3) HNQTKFC is FLORIDA. WPKXGTUCN UVWFKQU is UNIVERSAL STUDIOS.
 
 ## Day 14: The House We Built
 

@@ -75,7 +75,7 @@ export const SOLUTIONS: Record<number, [string, unknown][]> = {
   10: [['title', ['Little', 'Things']], ['artist', 'a-7q']],
   11: [['dish', 'Curry']],
   12: [['combination', '2510']],
-  13: [['trip', { destination: 'd-8f', attraction: 'x-4u' }]],
+  13: [['trip', { destination: 'Florida', attraction: 'Universal Studios' }]],
   14: [['street', 'Foxglove Way']],
   15: [['correction', { field: 'f-c', value: '2010' }]],
   16: [['sort', { 'o-4r': 'bin-a', 'o-6c': 'bin-a', 'o-2k': 'bin-a', 'o-8w': 'bin-a', 'o-7f': 'bin-b', 'o-1m': 'bin-b', 'o-9d': 'bin-b', 'o-3x': 'bin-b' }]],

@@ -6,6 +6,7 @@ import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { useReducedMotion } from '../lib/prefs';
+import { CipherWheel } from '../components/CipherWheel';
 import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
 
@@ -509,8 +510,30 @@ export function Scene({ scene, onReady, ready }: { scene: SceneSpec; onReady: ()
     case 'media': return <MediaScene scene={scene} onReady={onReady} ready={ready} />;
     case 'grille': return <GrilleScene scene={scene} onReady={onReady} ready={ready} />;
     case 'fold': return <FoldScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'cipher': return <CipherScene scene={scene} onReady={onReady} ready={ready} />;
     default: return null;
   }
+}
+
+/** Holiday code: the encoded lines, the instruction tag, and the cipher wheel to read them with. */
+function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
+  return (
+    <div className="cipher-scene">
+      <Paper variant="ticket" seed={`cipher-${scene.title}`} curl="none" className="cipher-lines" label={scene.title}>
+        <p className="cipher-title">{scene.title}</p>
+        {scene.lines.map((line, i) => <p key={i} className="cipher-line">{line}</p>)}
+      </Paper>
+      {scene.note ? (
+        <Paper variant="note" seed={`cipher-note-${scene.title}`} curl="none" tilt={-1.5} className="cipher-note">
+          <p>{scene.note}</p>
+        </Paper>
+      ) : null}
+      <CipherWheel />
+    </div>
+  );
 }
 
 /** Scenes that must be explored before the stage appears. */

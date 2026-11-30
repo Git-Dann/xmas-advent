@@ -98,6 +98,7 @@ export type SceneSpec =
       startTurns?: number;
     }
   | { kind: 'fold'; title: string; lines: string[][]; creases: string[] }
+  | { kind: 'cipher'; title: string; lines: string[]; note?: string }
   | { kind: 'emblem' }
   | { kind: 'vault' }
   | { kind: 'none' };

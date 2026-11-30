@@ -2535,3 +2535,147 @@
   font-size: 0.9rem;
   color: rgba(244, 235, 221, 0.75);
 }
+
+/* ---------- Holiday code and the cipher wheel (Day 13 onwards) ---------- */
+.cipher-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  justify-items: center;
+}
+
+.cipher-lines,
+.cipher-note {
+  width: 100%;
+}
+
+.cipher-title {
+  margin: 0 0 var(--s-2);
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.1rem;
+  color: var(--burgundy);
+}
+
+.cipher-line {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  word-break: break-word;
+}
+
+.cipher-line + .cipher-line {
+  margin-top: var(--s-2);
+}
+
+.cipher-lines .sheet-body {
+  padding-bottom: var(--s-5);
+}
+
+.cipher-wheel {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.cipher-wheel-svg {
+  width: min(86vw, 300px);
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cipher-outer-disc {
+  fill: #e9dcc0;
+  stroke: #8a6b30;
+  stroke-width: 2;
+}
+
+.cipher-outer-letter,
+.cipher-inner-letter {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 13px;
+  fill: #2b1d14;
+}
+
+.cipher-inner {
+  transform-origin: 110px 110px;
+  transition: transform 260ms var(--ease-spring);
+}
+
+.cipher-inner-disc {
+  fill: #c9ae7a;
+  stroke: #6e5221;
+  stroke-width: 1.5;
+}
+
+.cipher-inner-letter {
+  font-size: 12px;
+  fill: #5b2330;
+}
+
+.cipher-inner-pip {
+  fill: #7a2232;
+}
+
+.cipher-hub {
+  fill: #3a271c;
+  stroke: #d3b477;
+  stroke-width: 1;
+}
+
+.cipher-hub-count {
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-variant-numeric: lining-nums;
+  font-size: 22px;
+  fill: #f1e3c0;
+}
+
+.cipher-hub-label {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  fill: rgba(241, 227, 192, 0.7);
+}
+
+.cipher-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(244, 235, 221, 0.75);
+}
+
+.cipher-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.cipher-lookup {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-1);
+}
+
+.cipher-lookup-input {
+  width: 4.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cipher-lookup-result {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+}
+
+.tool-open {
+  margin-top: var(--s-2);
+}
+
+.tool-open summary {
+  cursor: pointer;
+  color: var(--gold);
+}
