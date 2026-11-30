@@ -583,37 +583,42 @@ export const DAYS: DayContent[] = [
     title: 'An Unusual Breakfast',
     chapter: 2,
     intro: [
-      'The wedding menu has been found, but someone has spilled tea over the important part.',
+      'The kitchen\'s bill for the wedding breakfast has been found, but someone has spilled tea over every dish name.',
       'The Curator, who has strong opinions about weddings, insists the wedding breakfast must have been cake. The Curator is often wrong.',
     ],
-    objective: 'Choose the dish that was really served at the wedding breakfast.',
-    scene: { kind: 'none' },
-    stages: [
-      {
-        kind: 'choice',
-        id: 'dish',
-        prompt: 'What was served?',
-        layout: 'menu',
-        options: [
-          { id: 'm-k1', label: 'Roast beef and Yorkshire puddings' },
-          { id: 'm-x9', label: 'A three-tier cake', description: 'The Curator\'s suggestion' },
-          { id: 'm-c4', label: 'Curry' },
-          { id: 'm-f7', label: 'Fish and chips' },
-          { id: 'm-s2', label: 'Salmon en croûte' },
-          { id: 'm-l6', label: 'Lasagne' },
+    objective: 'Work out what was really served.',
+    scene: {
+      kind: 'clues',
+      clues: [
+        { title: 'A sticky note from the Curator', text: 'It was cake. I am almost certain.', glyph: 'note' },
+      ],
+      record: {
+        title: 'Kitchen Bill: Wedding Breakfast',
+        caption: 'Tea-stained. Every dish name is unreadable.',
+        fields: [
+          { id: 'k1', label: 'Item 1', value: '£3' },
+          { id: 'k2', label: 'Item 2', value: '£21' },
+          { id: 'k3', label: 'Item 3', value: '£18' },
+          { id: 'k4', label: 'Item 4', value: '£18' },
+          { id: 'k5', label: 'Item 5', value: '£25' },
+          { id: 'k6', label: 'Item 6', value: 'Cake (added by the Curator). £0. Struck out in a different pen.' },
+          { id: 'k7', label: 'Footnote', value: 'This kitchen keeps its accounts in letters. A costs £1. You can work out the rest.' },
         ],
       },
+    },
+    stages: [
+      { kind: 'text', id: 'dish', prompt: 'What was served?', label: 'The dish', placeholder: 'Not cake' },
     ],
     hints: [
-      'The Curator is wrong about the cake. You do not even like cake.',
-      'It was one of your favourites, and an unusual choice for a wedding breakfast.',
-      'Curry.',
+      'The dish names are lost, but the prices are not. Read the footnote at the bottom of the bill.',
+      'A costs £1, B costs £2, and so on up to Z at £26. Turn each price into a letter. (Cake, at £0, is not a letter at all.)',
+      '3, 21, 18, 18, 25 spell CURRY.',
     ],
     reveal: {
       title: 'Curry, obviously',
       body: [
-        'Cake was never in with a chance.',
-        'The menu is restored, and tucked behind it is a fragment torn from a calendar: October 2014, with one date circled in gold.',
+        'Cake was never in with a chance. On this bill it is worth precisely nothing.',
+        'Tucked behind the bill is a page torn from a calendar. Most of its days have been crossed off in pencil, very neatly, one at a time.',
       ],
     },
     rewards: ['wedding-menu', 'calendar-fragment'],
@@ -628,20 +633,21 @@ export const DAYS: DayContent[] = [
       'The wedding invitation is fastened with a lock of its own. Four wheels again.',
       'The proposal, the promise, the song and the breakfast are all in the Archive. Only one thing is missing: the date.',
     ],
-    objective: 'Set the wedding date on the lock, day first, then month.',
+    objective: 'Find the day someone was counting down to, and set it on the lock.',
     scene: {
       kind: 'clues',
       clues: [
-        { title: 'Printed on the lock', text: 'DD MM. Day first, then month. Two digits each.', glyph: 'lock' },
+        { title: 'Printed on the lock', text: 'Day first, then month. Two wheels each.', glyph: 'lock' },
+        { title: 'Along the bottom edge', text: 'My wheels add up to the day you found the squirrel.', glyph: 'lock' },
       ],
     },
     stages: [
-      { kind: 'code', id: 'combination', prompt: 'Set the date: DDMM.', label: 'Wedding date as DDMM', digits: 4, format: 'DD MM', wheels: true },
+      { kind: 'code', id: 'combination', prompt: 'Set the date.', label: 'Day and month', digits: 4, format: 'DD MM', wheels: true },
     ],
     hints: [
-      'Look at the calendar fragment in the Archive.',
-      'The lock wants the day, then the month, as two digits each (DDMM).',
-      'Your wedding was on 25 October 2014: enter 2510.',
+      'Look at the calendar fragment in the Archive. Someone was crossing off days, waiting for one in particular.',
+      'The first day nobody crossed off is the day. Only one month ends in \u2026TOBER. Day first, then month, and the four figures should add to 8: you found the squirrel on Day 8.',
+      '25 October: 2510.',
     ],
     reveal: {
       title: 'The invitation opens',

@@ -40,7 +40,7 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     title: { type: 'sequence', items: ['Little', 'Things'], compare: 'text' },
     artist: { type: 'any', of: [{ type: 'choice', value: 'a-7q' }, { type: 'text', accept: ['One Direction', '1D', '1 Direction'] }] },
   },
-  11: { dish: { type: 'choice', value: 'm-c4' } },
+  11: { dish: { type: 'text', accept: ['Curry', 'A curry', 'Curries'] } },
   12: { combination: { type: 'code', value: '2510' } },
   13: {
     trip: {

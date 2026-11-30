@@ -73,7 +73,7 @@ export const SOLUTIONS: Record<number, [string, unknown][]> = {
   8: [['trail', ['c53', 'c43', 'c33', 'c32', 'c31', 'c21', 'c11']]],
   9: [['phrase', ['TWO', 'PEOPLE', 'ONE', 'PROMISE']]],
   10: [['title', ['Little', 'Things']], ['artist', 'a-7q']],
-  11: [['dish', 'm-c4']],
+  11: [['dish', 'Curry']],
   12: [['combination', '2510']],
   13: [['trip', { destination: 'd-8f', attraction: 'x-4u' }]],
   14: [['street', 'Foxglove Way']],

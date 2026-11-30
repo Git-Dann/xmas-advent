@@ -111,7 +111,7 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'star-seal', title: 'Star Seal', kind: 'seal', day: 6, glyph: 'star',
     description: 'The first chapter seal. Warm gold, and heavier than it looks.',
     front: { heading: 'Star Seal', lines: ['Chapter One: Where It Began'] },
-    back: { heading: 'Reverse', lines: ['Smooth gold.'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
     layers: [
       {
         id: 'lamp-digit', label: 'Under the lamp', face: 'back',
@@ -204,19 +204,35 @@ export const EVIDENCE: EvidenceDef[] = [
     },
   },
   {
-    id: 'wedding-menu', title: 'Wedding Menu', kind: 'menu', day: 11, glyph: 'menu',
+    id: 'wedding-menu', title: 'Kitchen Bill', kind: 'menu', day: 11, glyph: 'menu',
     description: 'The wedding breakfast. Not cake.',
-    front: { heading: 'Wedding Breakfast', lines: ['Curry'] },
+    front: { heading: 'Wedding Breakfast', lines: ['£3 · £21 · £18 · £18 · £25: Curry', 'Item 6: cake. Added by the Curator. Struck out in a different pen.'] },
   },
   {
     id: 'calendar-fragment', title: 'Calendar Fragment', kind: 'record', day: 11, glyph: 'calendar',
-    description: 'Torn from a calendar. One date is circled in gold.',
-    front: { heading: 'October 2014', lines: ['Saturday 25 October is circled in gold.'] },
+    description: 'Torn from a calendar. Most of its days are crossed off in pencil.',
+    front: {
+      heading: '··TOBER 2014',
+      lines: [
+        'Mon to Sun. The 1st falls on a Wednesday.',
+        '1 to 24: each crossed off in pencil, one neat line a day.',
+        '25: not crossed off.',
+        '26 to 31: not crossed off either.',
+      ],
+    },
   },
   {
     id: 'moon-seal', title: 'Moon Seal', kind: 'seal', day: 12, glyph: 'moon',
-    description: 'The second chapter seal, in silver.',
+    description: 'The second chapter seal, in green wax.',
     front: { heading: 'Moon Seal', lines: ['Chapter Two: One Promise'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 1'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'wedding-record', title: 'Wedding Record', kind: 'record', day: 12, glyph: 'ring',

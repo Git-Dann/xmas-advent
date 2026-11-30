@@ -1147,6 +1147,15 @@ html.reduce-motion *::after {
   font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
 }
 
+/* Figures must be unambiguous in puzzle records: IM Fell's old-style 5 reads like a long s,
+   so values use Cormorant with lining figures. */
+.sheet-record .record-fields dd,
+.sheet-record .record-line-value {
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
 .sheet-record .record-fields dt,
 .sheet-record .record-line-label,
 .sheet-record .record-kicker {
