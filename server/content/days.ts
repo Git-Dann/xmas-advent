@@ -212,14 +212,14 @@ export const DAYS: DayContent[] = [
     chapter: 1,
     intro: [
       'Two records have been found in the same drawer, although they were never filed together. Each describes a stranger. Each is missing the end of a year.',
-      'The Curator suspects you know both of these strangers rather well.',
+      'The Curator suspects you know both of these strangers rather well. In case you do not, the records have left you a way in.',
     ],
     objective: 'Complete both birth years.',
     scene: {
       kind: 'clues',
       clues: [
-        { title: 'Record A', text: 'She would grow up to love maroon, curry, gin, board games and Winnie-the-Pooh, and to distrust cake. Born 19··.', glyph: 'record' },
-        { title: 'Record B', text: 'He would one day catch glimpses of her at university and never quite recover. Born 19··.', glyph: 'record' },
+        { title: 'Record A', text: 'She would grow up to love maroon, curry, gin, board games and Winnie-the-Pooh, and to distrust cake. Born 19··. Her year reads the same forwards and backwards.', glyph: 'record' },
+        { title: 'Record B', text: 'He would one day catch glimpses of her at university and never quite recover. Born 19··, five years before her. The last two figures of his year add up to fourteen.', glyph: 'record' },
       ],
     },
     stages: [
@@ -234,8 +234,8 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'Record A is about you. Record B is about the man who glimpsed you at Edge Hill.',
-      'You need your birth year and Dan\'s, in that order.',
+      'Record A is you. Record B is the man who glimpsed you at Edge Hill. If you would rather not rely on memory, each record gives a test.',
+      'Only one year between 1900 and 1999 reads the same backwards. His is five years earlier, and its last two figures add to fourteen.',
       'Hers is 1991. His is 1986.',
     ],
     reveal: {
@@ -254,28 +254,30 @@ export const DAYS: DayContent[] = [
     title: 'After Midnight',
     chapter: 1,
     intro: [
-      'This clock stopped a long time ago, at some unreasonable hour of the night.',
-      'Wind it forward from the evening and see what it remembers.',
+      'This clock stopped a long time ago, at some unreasonable hour of the night. Someone has replaced its numbers with letters.',
+      'A note is tied to the key, in the Curator\'s hand: “The little hand wanders. The long hand never lies.”',
     ],
-    objective: 'Turn the clock through the night. What did these two do for hours?',
+    objective: 'Wind the clock through the night. Then say what these two did for hours.',
     scene: {
       kind: 'clock',
+      rim: ['G', 'L', 'E', 'I', 'S', 'T', 'O', 'N', 'A', 'H', 'K', 'W'],
       fragments: [
-        { hour: 21, text: 'Nine o\'clock. "Just one more minute."' },
-        { hour: 22, text: 'Ten. Neither of them has noticed the time.' },
-        { hour: 23, text: 'Eleven. Still going.' },
-        { hour: 0, text: 'Midnight. Somehow the conversation is only getting started.' },
-        { hour: 2, text: 'Two in the morning. There is always one more thing to say.' },
-        { hour: 4, text: 'Four. The sky is getting lighter, and nobody wants to be the first to stop.' },
+        { hour: 21, minute: 25, text: 'Twenty-five past nine. “Just one more minute.”' },
+        { hour: 22, minute: 40, text: 'Twenty to eleven. Neither of them has noticed the time.' },
+        { hour: 23, minute: 5, text: 'Five past eleven. Still going.' },
+        { hour: 0, minute: 50, text: 'Ten to one in the morning. Somehow the conversation is only getting started.' },
+        { hour: 1, minute: 15, text: 'Quarter past one. There is always one more thing to say.' },
+        { hour: 2, minute: 35, text: 'Twenty-five to three. Nobody has mentioned sleep.' },
+        { hour: 4, minute: 0, text: 'Four o\'clock. The sky is getting lighter, and nobody wants to be the first to stop.' },
       ],
     },
     stages: [
-      { kind: 'text', id: 'activity', prompt: 'What did they do all night?', label: 'One or two words', placeholder: 'All night long, they were...' },
+      { kind: 'text', id: 'activity', prompt: 'What did they do all night?', label: 'One word will do', placeholder: 'All night long, they were...' },
     ],
     hints: [
-      'Every hour on the clock is the same activity, carried on.',
-      'It is what you and Dan did through the night in those early days, instead of sleeping.',
-      'You stayed up all night talking. Enter "talking".',
+      'Take the Curator\'s note literally: ignore the short hand. At each stop, see which letter the long hand points at.',
+      'At twenty-five past, the long hand points at the sixth letter round from the top, T. Collect one letter per stop, in order.',
+      'The letters spell TALKING. You stayed up all night talking.',
     ],
     reveal: {
       title: 'Talking all night',

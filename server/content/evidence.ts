@@ -104,7 +104,7 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'clock', title: 'The Night Clock', kind: 'object', day: 5, glyph: 'clock',
     description: 'A clock that remembers staying up all night talking.',
-    front: { heading: 'The Night Clock', lines: ['Stopped somewhere after midnight.', 'Still talking.'] },
+    front: { heading: 'The Night Clock', lines: ['Letters where the numbers should be.', 'Stopped somewhere after midnight. Still talking.'] },
     back: { heading: 'Engraved on the back', lines: ['Her story comes first.'] },
   },
   {

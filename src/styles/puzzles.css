@@ -1360,6 +1360,25 @@
   fill: var(--gold);
 }
 
+.clock-minute-tick {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+
+.clock-letter {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 19px;
+  fill: var(--ink);
+}
+
+.clock-rim-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ivory-dim, rgba(244, 235, 221, 0.75));
+  text-align: center;
+}
+
 .clock-scene .field-label {
   justify-self: stretch;
 }

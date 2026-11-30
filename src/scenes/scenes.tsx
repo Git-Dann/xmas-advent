@@ -161,7 +161,76 @@ export function FrostScene({ scene, onReady, ready }: SceneProps<'frost'>) {
 
 // ---------------------------------------------------------------- Clock (day 5)
 
-export function ClockScene({ scene, onReady, ready }: SceneProps<'clock'>) {
+export function ClockScene(props: SceneProps<'clock'>) {
+  return props.scene.rim ? <LetteredClock {...props} /> : <HourClock {...props} />;
+}
+
+/** Minutes since 9pm, so the hands only ever wind forward through the night. */
+function nightMinutes(hour: number, minute: number) {
+  return ((hour < 12 ? hour + 24 : hour) - 21) * 60 + minute;
+}
+
+function clockLabel(hour: number, minute: number) {
+  const twelve = hour % 12 === 0 ? 12 : hour % 12;
+  const mm = String(minute).padStart(2, '0');
+  return `${twelve}:${mm} ${hour >= 12 && hour < 24 ? 'pm' : 'am'}`;
+}
+
+/** Day 5: letters for numbers. The slider stops at each remembered moment and sets both hands. */
+function LetteredClock({ scene, onReady, ready }: SceneProps<'clock'>) {
+  const last = scene.fragments.length - 1;
+  const [step, setStep] = useState(ready ? last : 0);
+  useEffect(() => {
+    if (step >= last) onReady();
+  }, [step, last, onReady]);
+  const rim = scene.rim ?? [];
+  const f = scene.fragments[step]!;
+  const minute = f.minute ?? 0;
+  const total = nightMinutes(f.hour, minute);
+  // Cumulative angles from 9pm: the minute hand turns 6 degrees a minute, the hour hand half a degree.
+  const minuteAngle = total * 6;
+  const hourAngle = 270 + total * 0.5;
+  return (
+    <div className="clock-scene">
+      <svg className="clock-face" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" className="clock-rim" />
+        <circle cx="100" cy="100" r="84" className="clock-dial" />
+        {Array.from({ length: 60 }, (_, i) => (
+          <line key={i} x1="100" y1="18" x2="100" y2={i % 5 === 0 ? 23 : 20.5} className="clock-minute-tick" transform={`rotate(${i * 6} 100 100)`} />
+        ))}
+        {rim.map((letter, i) => {
+          const a = (i / 12) * Math.PI * 2;
+          return (
+            <text key={i} x={100 + Math.sin(a) * 66} y={100 - Math.cos(a) * 66 + 7} textAnchor="middle" className="clock-letter">
+              {letter}
+            </text>
+          );
+        })}
+        <line x1="100" y1="100" x2="100" y2="58" className="clock-hand clock-hand-hour" style={{ transform: `rotate(${hourAngle}deg)` }} />
+        <line x1="100" y1="112" x2="100" y2="26" className="clock-hand clock-hand-minute" style={{ transform: `rotate(${minuteAngle}deg)` }} />
+        <circle cx="100" cy="100" r="5" className="clock-pin" />
+      </svg>
+      <p className="clock-rim-text">Around the rim, clockwise from the top: {rim.join(', ')}.</p>
+      <label className="field-label" htmlFor="clock-range">Wind the clock: <strong>{clockLabel(f.hour, minute)}</strong></label>
+      <input
+        id="clock-range"
+        className="range"
+        type="range"
+        min={0}
+        max={last}
+        step={1}
+        value={step}
+        aria-valuetext={clockLabel(f.hour, minute)}
+        onChange={(e) => { setStep(Number(e.target.value)); void audio.play('dial.tick'); }}
+      />
+      <ol className="clock-fragments" aria-live="polite">
+        {scene.fragments.slice(0, step + 1).map((fr) => <li key={`${fr.hour}-${fr.minute ?? 0}`} className="clock-fragment">{fr.text}</li>)}
+      </ol>
+    </div>
+  );
+}
+
+function HourClock({ scene, onReady, ready }: SceneProps<'clock'>) {
   // Hours from 21 (9pm) to 28 (4am), as a continuous evening-to-dawn range.
   const [hour, setHour] = useState(ready ? 28 : 20);
   const seq = scene.fragments.map((f) => (f.hour < 12 ? f.hour + 24 : f.hour));

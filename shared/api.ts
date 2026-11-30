@@ -70,7 +70,7 @@ export interface RecordSpec {
 export type SceneSpec =
   | { kind: 'envelope'; seal: string; letter: string[]; signature: string; enclosure?: RecordSpec }
   | { kind: 'frost'; panes: { id: string; text: string; stars?: number }[] }
-  | { kind: 'clock'; fragments: { hour: number; text: string }[] }
+  | { kind: 'clock'; fragments: { hour: number; minute?: number; text: string }[]; rim?: string[] }
   | { kind: 'postcard'; front: string; layers: { id: string; text: string }[] }
   | { kind: 'woodland'; objects: { id: string; label: string; description: string; image: string; x: number; y: number; scale: number }[] }
   | { kind: 'house'; faces: { id: string; label: string; text: string; image?: string }[] }

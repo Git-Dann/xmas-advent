@@ -23,12 +23,12 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 4: The Two Strangers
 
 - **years** (dials): **her**: exact digits "1991" (leading zeros matter); **his**: exact digits "1986" (leading zeros matter)
-- Hints: (1) Record A is about you. Record B is about the man who glimpsed you at Edge Hill. (2) You need your birth year and Dan's, in that order. (3) Hers is 1991. His is 1986.
+- Hints: (1) Record A is you. Record B is the man who glimpsed you at Edge Hill. If you would rather not rely on memory, each record gives a test. (2) Only one year between 1900 and 1999 reads the same backwards. His is five years earlier, and its last two figures add to fourteen. (3) Hers is 1991. His is 1986.
 
 ## Day 5: After Midnight
 
 - **activity** (text): text, any of: "Talking", "Chatting", "Texting", "Talking all night", "Staying up talking", "Talking to each other", "Talk", "Chat", "Talked", "Chatted", "Staying up all night talking", "Talking all night long", "Talking for hours"
-- Hints: (1) Every hour on the clock is the same activity, carried on. (2) It is what you and Dan did through the night in those early days, instead of sleeping. (3) You stayed up all night talking. Enter "talking".
+- Hints: (1) Take the Curator's note literally: ignore the short hand. At each stop, see which letter the long hand points at. (2) At twenty-five past, the long hand points at the sixth letter round from the top, T. Collect one letter per stop, in order. (3) The letters spell TALKING. You stayed up all night talking.
 
 ## Day 6: The First Lock
 
