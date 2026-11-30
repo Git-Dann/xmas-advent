@@ -6,6 +6,7 @@ import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { useReducedMotion } from '../lib/prefs';
+import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
 
 export type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
@@ -507,6 +508,7 @@ export function Scene({ scene, onReady, ready }: { scene: SceneSpec; onReady: ()
     case 'clues': return <CluesScene scene={scene} onReady={onReady} ready={ready} />;
     case 'media': return <MediaScene scene={scene} onReady={onReady} ready={ready} />;
     case 'grille': return <GrilleScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'fold': return <FoldScene scene={scene} onReady={onReady} ready={ready} />;
     default: return null;
   }
 }

@@ -97,6 +97,7 @@ export type SceneSpec =
       /** How many quarter turns clockwise the card starts at. */
       startTurns?: number;
     }
+  | { kind: 'fold'; title: string; lines: string[][]; creases: string[] }
   | { kind: 'emblem' }
   | { kind: 'vault' }
   | { kind: 'none' };

@@ -517,16 +517,25 @@ export const DAYS: DayContent[] = [
     title: 'Something Small',
     chapter: 2,
     intro: [
-      'A music box. Wind it, and nothing plays: the song card inside has been cut into pieces.',
+      'A music box. Wind it, and nothing plays: the song card inside has been taken out and creased three times.',
       'The Curator would very much like to know what it used to play, and who used to sing it.',
     ],
-    objective: 'Rebuild the song title, then name the artist.',
-    scene: { kind: 'none' },
+    objective: 'Fold the song card the right way, rebuild the title, then name the artist.',
+    scene: {
+      kind: 'fold',
+      title: 'The song card',
+      creases: ['First crease', 'Second crease', 'Third crease'],
+      lines: [
+        ['LITTLE', ' BY LITTLE, THE ROOM', ' WENT QUIET. OF ALL THE', ' THINGS'],
+        ['SUNG', ' AT WEDDINGS, ONE WAS', ' CHOSEN, AND IT WAS SUNG', ' BY'],
+        ['THE', ' PERSON WHO HAD THE MOST TO LOSE:', ' NOT A BAND. THE', ' GROOM.'],
+      ],
+    },
     stages: [
       {
         kind: 'tiles',
         id: 'title',
-        prompt: 'Rebuild the title from the pieces of the song card.',
+        prompt: 'Rebuild the title.',
         tiles: [
           { id: 's-moments', label: 'Moments' },
           { id: 's-things', label: 'Things' },
@@ -554,9 +563,9 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'The title has two words, and it is about noticing the small details of someone.',
-      'It is the song Dan sang at your wedding.',
-      'Little Things, by One Direction.',
+      'The card has three creases. Bring two of them together so part of every line disappears.',
+      'Fold the first crease onto the third. What is left of each line is a short message.',
+      'Folded, it reads LITTLE THINGS, SUNG BY THE GROOM. It is Little Things, by One Direction.',
     ],
     reveal: {
       title: 'Little Things',

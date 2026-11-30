@@ -101,7 +101,7 @@ flowchart TD
 | 7 | The Wind | postcard | place (tiles) | - | Coastal Map |
 | 8 | The Squirrel's Secret | - | trail (grid) | Coastal Map | Proposal Record, Ring Token |
 | 9 | The Other Side | grille | phrase (tiles) | Cinema Ticket, The Windowed Card | Wedding Invitation, on open: lamp |
-| 10 | Something Small | - | title (tiles), artist (choice) | - | Music Box, Wedding Song Record |
+| 10 | Something Small | fold | title (tiles), artist (choice) | - | Music Box, Wedding Song Record |
 | 11 | An Unusual Breakfast | - | dish (choice) | - | Wedding Menu, Calendar Fragment |
 | 12 | One Promise | clues | combination (code) | Proposal Record, Wedding Invitation, Wedding Song Record, Wedding Menu, Calendar Fragment | Moon Seal, Wedding Record, Intercepted Message |
 | 13 | Two Tickets to Paradise | - | trip (fields) | - | Honeymoon Postcard |

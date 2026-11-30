@@ -2436,3 +2436,102 @@
   rotate: -14deg;
   pointer-events: none;
 }
+
+/* ---------- Fold-in card (Day 10) ---------- */
+.fold-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s-3);
+}
+
+.fold-card {
+  width: 100%;
+}
+
+.fold-card .sheet-body {
+  padding-bottom: var(--s-5);
+}
+
+.fold-title {
+  margin: 0 0 var(--s-3);
+  text-align: center;
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.15rem;
+  color: var(--burgundy);
+}
+
+.fold-grid {
+  display: grid;
+  row-gap: 10px;
+  align-items: start;
+  justify-content: center;
+}
+
+.fold-seg {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: #2b1d14;
+  min-width: 0;
+}
+
+.fold-crease {
+  align-self: stretch;
+  justify-self: center;
+  width: 0;
+  border-left: 1.5px dashed rgba(90, 60, 30, 0.45);
+}
+
+.fold-crease.is-fold {
+  width: 6px;
+  border-left: 0;
+  background: linear-gradient(90deg, rgba(60, 35, 15, 0.38), rgba(255, 250, 235, 0.5) 50%, rgba(60, 35, 15, 0.3));
+  border-radius: 2px;
+}
+
+.fold-crease-button {
+  justify-self: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(90, 60, 30, 0.12);
+  color: #5b2330;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.fold-crease-button.is-chosen {
+  background: var(--maroon);
+  color: #f6eedc;
+}
+
+.fold-crease-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.fold-scene.is-folded .fold-card {
+  animation: fold-squeeze 520ms var(--ease-spring);
+}
+
+.fold-scene.is-instant .fold-card {
+  animation: none;
+}
+
+@keyframes fold-squeeze {
+  0% { transform: scaleX(1.06); }
+  40% { transform: scaleX(0.94); }
+  100% { transform: scaleX(1); }
+}
+
+.fold-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(244, 235, 221, 0.75);
+}

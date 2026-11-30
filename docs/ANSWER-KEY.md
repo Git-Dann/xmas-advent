@@ -54,7 +54,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 - **title** (tiles): in order: Little → Things
 - **artist** (choice): option id `a-7q` **or** text, any of: "One Direction", "1D", "1 Direction"
-- Hints: (1) The title has two words, and it is about noticing the small details of someone. (2) It is the song Dan sang at your wedding. (3) Little Things, by One Direction.
+- Hints: (1) The card has three creases. Bring two of them together so part of every line disappears. (2) Fold the first crease onto the third. What is left of each line is a short message. (3) Folded, it reads LITTLE THINGS, SUNG BY THE GROOM. It is Little Things, by One Direction.
 
 ## Day 11: An Unusual Breakfast
 
