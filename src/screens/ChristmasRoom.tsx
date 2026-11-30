@@ -36,7 +36,7 @@ export function ChristmasRoom() {
         {calendar && prefs.immersive ? <VillageScene days={calendar.days} mode="christmas" /> : <div className="village-fallback is-christmas" aria-hidden="true" />}
         <div className="christmas-glow" aria-hidden="true" />
       </div>
-      <Paper as="article" className="christmas-letter">
+      <Paper as="article" variant="letter" seed="christmas-letter" className="christmas-letter">
         <p className="record-kicker">{finale.fullTitle ?? 'Christmas morning, 2026'}</p>
         <h1 id="christmas-title">{finale.title}</h1>
         <div className="prose christmas-body">

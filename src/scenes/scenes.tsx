@@ -11,7 +11,7 @@ type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kin
 
 export function RecordCard({ record, className }: { record: RecordSpec; className?: string }) {
   return (
-    <Paper className={`record${className ? ` ${className}` : ''}`} label={record.title} curl="left">
+    <Paper variant="record" className={`record${className ? ` ${className}` : ''}`} label={record.title} curl="left">
       <p className="record-kicker">{record.caption}</p>
       <h3>{record.title}</h3>
       <dl className="record-fields">
@@ -54,7 +54,7 @@ export function EnvelopeScene({ scene, onReady, ready }: SceneProps<'envelope'>)
         </div>
       ) : (
         <div className="letter-stack">
-          <Paper as="article" className="letter">
+          <Paper as="article" variant="letter" className="letter" seed="day1-letter">
             {scene.letter.map((line, i) => <p key={i}>{line}</p>)}
             <p className="letter-signature">{scene.signature}</p>
           </Paper>
@@ -341,7 +341,7 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
         </div>
         <button type="button" className="icon-button" onClick={() => turn(1)} aria-label="Turn right"><Glyph name="next" /></button>
       </div>
-      <Paper as="div" className="house-note">
+      <Paper as="div" variant="card" className="house-note">
         <div aria-live="polite">
           <p className="record-kicker">{current.label}</p>
           {current.image ? <img src={current.image} alt="A botanical engraving of a tall flower with bell-shaped blooms" className="house-note-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
@@ -358,7 +358,7 @@ export function CluesScene({ scene }: SceneProps<'clues'>) {
   return (
     <div className="clues">
       {scene.clues.map((clue, i) => (
-        <Paper key={i} className="clue" curl={i % 2 ? 'left' : 'right'} tilt={i % 2 ? 0.8 : -0.5}>
+        <Paper key={i} variant="note" seed={`clue-${clue.title}`} className="clue" curl={i % 2 ? 'left' : 'right'} tilt={i % 2 ? 0.8 : -0.5}>
           {clue.image ? <img src={clue.image} alt="" className="clue-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : clue.glyph ? <Glyph name={clue.glyph} size={30} className="clue-glyph" /> : null}
           <h3 className="clue-title">{clue.title}</h3>
           <p>{clue.text}</p>
@@ -382,7 +382,7 @@ export function MediaScene({ scene }: SceneProps<'media'>) {
           <figcaption>A recording from the Junior Investigators. The case files below say the same thing in writing.</figcaption>
         </figure>
       ) : null}
-      <Paper className="case-files" label={scene.transcriptTitle}>
+      <Paper variant="record" className="case-files" label={scene.transcriptTitle}>
         <p className="record-kicker">{scene.transcriptTitle}</p>
         {scene.transcript.map((line, i) => <p key={i}>{line}</p>)}
       </Paper>

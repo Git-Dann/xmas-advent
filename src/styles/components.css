@@ -908,39 +908,49 @@ html.reduce-motion *::after {
   transition-duration: 0.01ms !important;
 }
 
-/* ---------- Paper sheets with a page curl ---------- */
+/* ---------- Paper sheets: aged, torn, curled ---------- */
 .sheet {
   --curl: 40px;
+  --stock: #f1e6d0;
+  --ink-colour: #2b1d14;
   position: relative;
   display: block;
-  filter: drop-shadow(0 1px 1px rgba(51, 18, 31, 0.18)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.32));
+  color: var(--ink-colour);
+  filter: drop-shadow(0 1px 1px rgba(51, 18, 31, 0.22)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.34));
   transition: transform var(--t-object) var(--ease-spring);
 }
 
 .sheet-body {
   position: relative;
   padding: var(--s-5) var(--s-5) calc(var(--s-4) + 40px);
-  color: var(--ink);
-  background-color: var(--paper);
+  background-color: var(--stock);
   background-image:
-    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(rgba(244, 235, 221, 0.78), rgba(244, 235, 221, 0.78)),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.22) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.7), rgba(241, 230, 208, 0.7)),
     image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
-  background-size: cover, cover, 512px;
+  background-size: 100% 100%, cover, 480px;
+  clip-path: var(--deckle);
   transition: clip-path var(--t-object) var(--ease-out);
+}
+
+/* Foxing spots and a faint fold crease, unique per sheet. */
+.sheet-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--fox-1), rgba(150, 96, 40, 0.28) 0 1.2px, rgba(150, 96, 40, 0.08) 2.5px, transparent 6px),
+    radial-gradient(circle at var(--fox-2), rgba(150, 96, 40, 0.22) 0 0.8px, transparent 3.5px),
+    radial-gradient(circle at var(--fox-3), rgba(140, 90, 40, 0.07) 0 14px, transparent 34px),
+    radial-gradient(circle at var(--fox-4), rgba(150, 96, 40, 0.25) 0 1px, rgba(150, 96, 40, 0.07) 2px, transparent 5px),
+    linear-gradient(180deg, transparent calc(50% - 1px), rgba(90, 60, 30, 0.07) 50%, rgba(255, 255, 255, 0.22) calc(50% + 1px), transparent calc(50% + 3px));
+  mix-blend-mode: multiply;
 }
 
 .sheet-body h2,
 .sheet-body h3 {
   color: var(--burgundy);
-}
-
-.sheet-curl-right .sheet-body {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--curl)), calc(100% - var(--curl)) 100%, 0 100%);
-}
-
-.sheet-curl-left .sheet-body {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--curl) 100%, 0 calc(100% - var(--curl)));
 }
 
 .sheet-fold {
@@ -954,16 +964,13 @@ html.reduce-motion *::after {
 
 .sheet-curl-right .sheet-fold {
   right: 0;
-  background: linear-gradient(315deg, transparent 50%, #cbbb9c 50%, #efe4cf 62%, #fbf6ec 80%, #e6d8bf 100%);
-  border-top-left-radius: 0 0;
-  border-bottom-right-radius: 0;
-  box-shadow: -3px -3px 6px -2px rgba(51, 18, 31, 0.22);
+  background: linear-gradient(315deg, transparent 50%, #c3ae88 50%, #e8dbc0 62%, #f6eedc 80%, #dccaa8 100%);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .sheet-curl-left .sheet-fold {
   left: 0;
-  background: linear-gradient(45deg, transparent 50%, #cbbb9c 50%, #efe4cf 62%, #fbf6ec 80%, #e6d8bf 100%);
+  background: linear-gradient(45deg, transparent 50%, #c3ae88 50%, #e8dbc0 62%, #f6eedc 80%, #dccaa8 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
@@ -972,9 +979,91 @@ html.reduce-motion *::after {
   --curl: 54px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sheet:hover,
-  .sheet:active {
-    --curl: 40px;
-  }
+/* Letter: cream writing paper, ink-brown text, a handwritten signature. */
+.sheet-letter .letter-signature,
+.sheet-letter .christmas-signature {
+  font-family: 'Homemade Apple', cursive;
+  font-style: normal;
+  font-size: 1.05rem;
+  color: #3d1424;
+}
+
+/* Record: ledger stock with faint ruling, old printer's type for entries. */
+.sheet-record {
+  --stock: #ece0c6;
+}
+
+.sheet-record .sheet-body {
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(70, 90, 120, 0.12) 27px 28px),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.24) 100%),
+    linear-gradient(rgba(236, 224, 198, 0.72), rgba(236, 224, 198, 0.72)),
+    image-set(url('/assets/textures/paper-crumpled.webp') type('image/webp'), url('/assets/textures/paper-crumpled.jpg') type('image/jpeg'));
+  background-size: 100% 28px, 100% 100%, cover, 520px;
+}
+
+.sheet-record h3,
+.sheet-record .record-fields dd,
+.sheet-record .record-line-value {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+}
+
+.sheet-record .record-fields dt,
+.sheet-record .record-line-label,
+.sheet-record .record-kicker {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+/* Note: a torn scrap, pencil handwriting. */
+.sheet-note {
+  --stock: #efe3c4;
+  --ink-colour: #3a3a3f;
+}
+
+.sheet-note .sheet-body .clue-title {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #4a3a2a;
+  letter-spacing: 0.04em;
+}
+
+.sheet-note .sheet-body p {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+/* Ticket: heavier card stock, typewriter print. */
+.sheet-ticket {
+  --stock: #e8d4ab;
+  font-family: 'Special Elite', ui-monospace, monospace;
+}
+
+.sheet-card {
+  --stock: #efe5d2;
+}
+
+/* ---------- The wash of age: grain and vignette over everything ---------- */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(20, 10, 4, 0.42) 100%);
+}
+
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: url('/assets/fx/grain.webp') repeat;
+  background-size: 256px;
+  opacity: 0.5;
 }

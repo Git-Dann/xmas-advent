@@ -259,7 +259,7 @@ function Rewards({ reveal, onView }: { reveal: RevealView; onView: (id: string) 
 
 function RevealSection({ reveal, day, onView }: { reveal: RevealView; day: number; onView: (id: string) => void }) {
   return (
-    <Paper className="reveal-section" curl="right">
+    <Paper variant="card" className="reveal-section" curl="right">
       <div aria-labelledby="reveal-title">
       <p className="record-kicker">Solved</p>
       <h2 id="reveal-title">{reveal.title}</h2>
