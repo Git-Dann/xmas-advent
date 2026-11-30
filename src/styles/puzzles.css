@@ -1849,14 +1849,7 @@
   box-shadow: var(--shadow-1);
 }
 
-/* ---------- Day 1: decorated capitals and the cracking seal ---------- */
-.letter .sheet-body > p:not(.letter-signature)::first-letter {
-  font-size: 1.75em;
-  font-weight: 700;
-  line-height: 0.8;
-  color: var(--maroon);
-  padding-right: 1px;
-}
+/* ---------- Day 1: the cracking seal. No decorated capitals: the acrostic must be found, not shown. ---------- */
 
 .envelope-seal {
   width: 76px;
