@@ -543,3 +543,15 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Size: 4482244 bytes original, 728029 bytes optimised
 - Modifications: Supplied by Dan as the official zip. Subset of GLB models used unchanged. Colour map recoloured to the project palette (greens to forest, orange timber to aged timber, pinks to gold, reds to maroon).
 - Files: `public/assets/models/holiday/cabin-corner-logs.glb`, `public/assets/models/holiday/cabin-doorway.glb`, `public/assets/models/holiday/cabin-roof-snow-chimney.glb`, `public/assets/models/holiday/cabin-roof-snow-point.glb`, `public/assets/models/holiday/cabin-roof-snow.glb`, `public/assets/models/holiday/cabin-roof-top.glb`, `public/assets/models/holiday/cabin-wall-roof-center.glb`, `public/assets/models/holiday/cabin-wall-roof.glb`, `public/assets/models/holiday/cabin-wall-wreath.glb`, `public/assets/models/holiday/cabin-wall.glb`, `public/assets/models/holiday/cabin-window-a.glb`, `public/assets/models/holiday/cabin-window-b.glb` and more
+
+## Mixkit sound effects (19 clips: page turns, paper, creaky door, old lock, gear and safe locks, clock tick, knob spin, key insert and turn, crystal chime, wood chime, Christmas bell, winter wind, cold interior, campfire)
+
+- Creator: Mixkit (Envato)
+- Source: https://mixkit.co/free-sound-effects/ (ids 1104 1105 2385 1530 195 189 187 2856 2853 1061 1064 2842 202 3108 1065 939 1175 1172 1330)
+- Licence: Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree)
+- Downloaded: 2026-11-30
+- Attribution: None required
+- Permitted usage: Free use in projects, no attribution required
+- Size: 0 bytes original, 0 bytes optimised
+- Modifications: Trimmed, mono, loudness-normalised, faded, converted to AAC .m4a
+- Files: `public/assets/audio/ambient/mk-campfire-1.m4a`, `public/assets/audio/ambient/mk-cold-interior-1.m4a`, `public/assets/audio/ambient/mk-winter-wind-1.m4a`, `public/assets/audio/cues/mk-christmas-bell-1.m4a`, `public/assets/audio/cues/mk-crystal-chime-1.m4a`, `public/assets/audio/cues/mk-wood-chime-1.m4a`, `public/assets/audio/fx/mk-door-close-1.m4a`, `public/assets/audio/fx/mk-door-creak-1.m4a`, `public/assets/audio/fx/mk-gear-lock-1.m4a`, `public/assets/audio/fx/mk-key-insert-1.m4a`, `public/assets/audio/fx/mk-key-turn-1.m4a`, `public/assets/audio/fx/mk-knob-spin-1.m4a` and more

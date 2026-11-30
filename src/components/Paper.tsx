@@ -1,4 +1,5 @@
-import { useMemo, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { useMemo, useRef, type CSSProperties, type ElementType, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { audio } from '../audio/engine';
 
 export type PaperVariant = 'letter' | 'record' | 'note' | 'ticket' | 'card';
 
@@ -32,24 +33,29 @@ function deckle(seed: string, curl: 'right' | 'left' | 'none', depth: number): s
   const steps = 64;
   const C = 'var(--curl)';
   for (let i = 0; i <= steps; i++) pts.push(`${((i / steps) * 100).toFixed(2)}% ${j()}px`);
+  // Edge points that fall under the curl are clamped into the corner, so a big peel leaves no
+  // sliver of torn edge behind the flap.
+  const pct = (i: number) => `${((i / steps) * 100).toFixed(2)}%`;
   for (let i = 1; i <= steps; i++) {
     if (curl === 'right' && i === steps) break;
-    pts.push(`calc(100% - ${j()}px) ${((i / steps) * 100).toFixed(2)}%`);
+    pts.push(`calc(100% - ${j()}px) ${curl === 'right' ? `min(${pct(i)}, 100% - ${C})` : pct(i)}`);
   }
   if (curl === 'right') {
-    pts.push(`calc(100% - ${j()}px) calc(100% - ${C})`);
-    pts.push(`calc(100% - ${C}) calc(100% - ${j()}px)`);
+    // The cut runs exactly corner to corner so the flap (same size box) meets it with no seam.
+    pts.push(`100% calc(100% - ${C})`);
+    pts.push(`calc(100% - ${C}) 100%`);
   }
   for (let i = steps; i >= 0; i--) {
     if (curl === 'right' && i === steps) continue;
     if (curl === 'left' && i === 0) break;
-    pts.push(`${((i / steps) * 100).toFixed(2)}% calc(100% - ${j()}px)`);
+    const x = curl === 'right' ? `min(${pct(i)}, 100% - ${C})` : curl === 'left' ? `max(${pct(i)}, ${C})` : pct(i);
+    pts.push(`${x} calc(100% - ${j()}px)`);
   }
   if (curl === 'left') {
-    pts.push(`${C} calc(100% - ${j()}px)`);
-    pts.push(`${j()}px calc(100% - ${C})`);
+    pts.push(`${C} 100%`);
+    pts.push(`0 calc(100% - ${C})`);
   }
-  for (let i = steps - 1; i > 0; i--) pts.push(`${j()}px ${((i / steps) * 100).toFixed(2)}%`);
+  for (let i = steps - 1; i > 0; i--) pts.push(`${j()}px ${curl === 'left' ? `min(${pct(i)}, 100% - ${C})` : pct(i)}`);
   return `polygon(${pts.join(', ')})`;
 }
 
@@ -80,10 +86,66 @@ export function Paper({ children, className, as: Tag = 'section', curl = 'right'
       ...(tilt ? { transform: `rotate(${tilt}deg)` } : {}),
     } as CSSProperties;
   }, [key, curl, variant, tilt]);
+  const sheetRef = useRef<HTMLElement>(null);
+  const drag = useRef<{ x: number; y: number; max: number } | null>(null);
+
+  // Peel: drag the curled corner to lift the page; it springs back when released.
+  const setCurl = (px: number | null) => {
+    const el = sheetRef.current;
+    if (!el) return;
+    if (px === null) el.style.removeProperty('--curl');
+    else el.style.setProperty('--curl', `${Math.round(px)}px`);
+  };
+  const onDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const el = sheetRef.current;
+    if (!el) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, max: Math.min(240, el.clientWidth * 0.55, el.clientHeight * 0.55) };
+    el.classList.add('is-peeling');
+    void audio.play('paper.rustle', { gain: 0.6 });
+  };
+  const onMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = curl === 'right' ? d.x - e.clientX : e.clientX - d.x;
+    const dy = d.y - e.clientY;
+    setCurl(Math.max(40, Math.min(d.max, 40 + Math.max(dx, dy, (dx + dy) / 1.4))));
+  };
+  const onUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    sheetRef.current?.classList.remove('is-peeling');
+    setCurl(null);
+    void audio.play('paper.rustle', { gain: 0.4 });
+  };
+  const peekByKey = () => {
+    const el = sheetRef.current;
+    if (!el) return;
+    setCurl(Math.min(160, el.clientWidth * 0.4));
+    void audio.play('paper.rustle', { gain: 0.5 });
+    window.setTimeout(() => setCurl(null), 700);
+  };
+
   return (
-    <Tag className={`sheet sheet-${variant} sheet-curl-${curl}${className ? ` ${className}` : ''}`} style={style} aria-label={label}>
-      <div className="sheet-body">{children}</div>
-      {curl !== 'none' ? <span className="sheet-fold" aria-hidden="true" /> : null}
+    <Tag ref={sheetRef} className={`sheet sheet-${variant} sheet-curl-${curl}${className ? ` ${className}` : ''}`} style={style} aria-label={label}>
+      <div className="sheet-body">
+        {children}
+        {curl !== 'none' ? <span className="sheet-flap" aria-hidden="true" /> : null}
+      </div>
+      {curl !== 'none' ? (
+        <button
+          type="button"
+          className="sheet-fold"
+          aria-label="Lift the corner of the page"
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onClick={(e) => {
+            if (e.detail === 0) peekByKey();
+          }}
+        />
+      ) : null}
     </Tag>
   );
 }

@@ -953,25 +953,113 @@ html.reduce-motion *::after {
   color: var(--burgundy);
 }
 
-.sheet-fold {
+/* The visible flap lives inside the body, so it is clipped to the paper outline and can never
+   show a box edge. The button is only an invisible touch target over the corner. */
+.sheet-flap {
   position: absolute;
   bottom: 0;
   width: var(--curl);
   height: var(--curl);
   pointer-events: none;
-  transition: width var(--t-object) var(--ease-out), height var(--t-object) var(--ease-out);
+  filter: drop-shadow(-2px -2px 3px rgba(60, 35, 10, 0.28));
+  transition: width 420ms var(--ease-spring), height 420ms var(--ease-spring);
+}
+
+.sheet-flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sheet-curl-right .sheet-flap {
+  right: 0;
+}
+
+.sheet-curl-right .sheet-flap::before {
+  background:
+    linear-gradient(315deg, transparent 50%, rgba(80, 50, 18, 0.42) 50%, rgba(80, 50, 18, 0) 57%),
+    linear-gradient(315deg, transparent 60%, rgba(255, 251, 238, 0.6) 70%, transparent 84%),
+    linear-gradient(315deg, #c9b38a 50%, #e4d5b5 66%, #d6c29c 92%, #c8b18a 100%),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 300px;
+  background-blend-mode: normal, screen, multiply, normal;
+  clip-path: polygon(0 0, 18% 1px, 34% 0, 52% 2px, 70% 0.5px, 86% 1.5px, 100% 0, 0 100%, 1.5px 84%, 0 68%, 2px 50%, 0.5px 33%, 1.5px 16%);
+}
+
+.sheet-curl-left .sheet-flap {
+  left: 0;
+}
+
+.sheet-curl-left .sheet-flap::before {
+  background:
+    linear-gradient(45deg, transparent 50%, rgba(80, 50, 18, 0.42) 50%, rgba(80, 50, 18, 0) 57%),
+    linear-gradient(45deg, transparent 60%, rgba(255, 251, 238, 0.6) 70%, transparent 84%),
+    linear-gradient(45deg, #c9b38a 50%, #e4d5b5 66%, #d6c29c 92%, #c8b18a 100%),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 300px;
+  background-blend-mode: normal, screen, multiply, normal;
+  clip-path: polygon(0 0, 14% 1.5px, 30% 0.5px, 48% 2px, 66% 0, 82% 1px, 100% 0, calc(100% - 1.5px) 16%, 100% 33%, calc(100% - 2px) 50%, calc(100% - 0.5px) 68%, calc(100% - 1.5px) 84%, 100% 100%);
+}
+
+.sheet-fold {
+  position: absolute;
+  bottom: 0;
+  width: max(44px, var(--curl));
+  height: max(44px, var(--curl));
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
 }
 
 .sheet-curl-right .sheet-fold {
   right: 0;
-  background: linear-gradient(315deg, transparent 50%, #c3ae88 50%, #e8dbc0 62%, #f6eedc 80%, #dccaa8 100%);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .sheet-curl-left .sheet-fold {
   left: 0;
-  background: linear-gradient(45deg, transparent 50%, #c3ae88 50%, #e8dbc0 62%, #f6eedc 80%, #dccaa8 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* Keyboard focus lifts the corner and darkens the flap rather than drawing a box. */
+.sheet-fold:focus-visible {
+  outline: none;
+}
+
+.sheet:has(.sheet-fold:focus-visible) {
+  --curl: 72px;
+}
+
+.sheet:has(.sheet-fold:focus-visible) .sheet-flap {
+  filter: drop-shadow(0 0 0.5px var(--maroon)) drop-shadow(0 0 0.5px var(--maroon)) drop-shadow(-3px -3px 4px rgba(60, 35, 10, 0.4));
+}
+
+/* While dragging, follow the finger exactly; the shadow under the lifted page deepens. */
+.sheet.is-peeling {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sheet.is-peeling .sheet-flap,
+.sheet.is-peeling .sheet-body {
+  transition: none;
+}
+
+.sheet.is-peeling .sheet-fold {
+  cursor: grabbing;
+}
+
+.sheet.is-peeling .sheet-flap {
+  filter: drop-shadow(-6px -6px 10px rgba(40, 20, 5, 0.4));
+}
+
+.sheet-body {
+  transition: clip-path 420ms var(--ease-spring);
 }
 
 .sheet:hover,
