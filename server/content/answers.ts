@@ -25,7 +25,15 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     },
   },
   6: { combination: { type: 'code', value: '9186' } },
-  7: { place: { type: 'text', accept: ['Formby', 'Formby Beach', 'Formby Point'] } },
+  7: {
+    place: {
+      type: 'any',
+      of: [
+        { type: 'sequence', items: ['F', 'O', 'R', 'M', 'B', 'Y'], compare: 'text' },
+        { type: 'text', accept: ['Formby', 'Formby Beach', 'Formby Point'] },
+      ],
+    },
+  },
   8: { creature: { type: 'choice', value: 'w-s9' } },
   9: { phrase: { type: 'sequence', items: ['TWO', 'PEOPLE', 'ONE', 'PROMISE'], compare: 'text' } },
   10: {

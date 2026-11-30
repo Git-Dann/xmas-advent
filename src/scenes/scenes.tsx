@@ -277,6 +277,32 @@ function HourClock({ scene, onReady, ready }: SceneProps<'clock'>) {
 
 // ---------------------------------------------------------------- Postcard (day 7)
 
+/** Shows each blown-away letter as a visible gap, read out as "gap" by screen readers. */
+function GappedText({ text }: { text: string }) {
+  // Keep each gap glued to its word so a line never breaks between "_" and "oment".
+  return (
+    <>
+      {text.split(/(\S*_+\S*)/).map((token, i) =>
+        token.includes('_') ? (
+          <span key={i} className="postcard-word">
+            {token.split(/(_+)/).map((part, j) =>
+              part.startsWith('_') ? (
+                <span key={j} className="postcard-gap" style={{ width: `${part.length * 0.62}em` }}>
+                  <span className="visually-hidden">{part.length > 1 ? `(gap of ${part.length} letters)` : '(gap)'}</span>
+                </span>
+              ) : (
+                part
+              ),
+            )}
+          </span>
+        ) : (
+          token
+        ),
+      )}
+    </>
+  );
+}
+
 export function PostcardScene({ scene, onReady, ready }: SceneProps<'postcard'>) {
   const [read, setRead] = useState(ready ? scene.layers.length : 0);
   const [steady, setSteady] = useState(false);
@@ -301,11 +327,11 @@ export function PostcardScene({ scene, onReady, ready }: SceneProps<'postcard'>)
   return (
     <div className="postcard-scene">
       <div className={`postcard${steady || read >= scene.layers.length ? ' is-steady' : ''}`}>
-        <p className="postcard-front">{scene.front}</p>
+        <p className="postcard-front"><GappedText text={scene.front} /></p>
         <ol className="postcard-lines">
           {scene.layers.map((layer, i) => (
             <li key={layer.id} className={i < read ? 'is-read' : 'is-blurred'} aria-hidden={i >= read}>
-              {i < read ? layer.text : 'The wind has the card. Hold it steady to read this line.'}
+              {i < read ? <GappedText text={layer.text} /> : 'The wind has the card. Hold it steady to read this line.'}
             </li>
           ))}
         </ol>

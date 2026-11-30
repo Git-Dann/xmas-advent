@@ -2103,3 +2103,19 @@
   color: #e9cf95;
   font-weight: 400;
 }
+
+/* A letter the wind took: a small pencilled box on the line. */
+.postcard-gap {
+  display: inline-block;
+  min-width: 0.62em;
+  height: 0.95em;
+  margin: 0 1px;
+  vertical-align: -0.12em;
+  border-bottom: 1.5px solid currentColor;
+  background: rgba(120, 80, 40, 0.1);
+  opacity: 0.85;
+}
+
+.postcard-word {
+  white-space: nowrap;
+}

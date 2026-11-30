@@ -37,8 +37,8 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 7: The Wind
 
-- **place** (text): text, any of: "Formby", "Formby Beach", "Formby Point"
-- Hints: (1) Hold the postcard steady until all four lines have been read. (2) A windy beach with pinewoods and red squirrels, north of Liverpool, where something important happened. (3) It is Formby.
+- **place** (tiles): in order: F → O → R → M → B → Y **or** text, any of: "Formby", "Formby Beach", "Formby Point"
+- Hints: (1) Hold the card steady until all six lines are readable. Each line has lost exactly one letter. (2) Put each scattered letter into the gap it fits: Se_ton needs an F, P_int needs an O. Then read the restored letters from the top line down. (3) F, O, R, M, B, Y. It is Formby.
 
 ## Day 8: The Squirrel's Secret
 
