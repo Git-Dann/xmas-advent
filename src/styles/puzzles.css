@@ -2679,3 +2679,31 @@
   cursor: pointer;
   color: var(--gold);
 }
+
+/* ---------- Letter wheels: a brass cryptex (Day 14, Day 23) ---------- */
+.lock-plate-letters {
+  padding: var(--s-4) var(--s-3);
+  justify-content: center;
+}
+
+.lock-plate-letters .lock-group {
+  gap: 3px;
+}
+
+.wheel-letters.wheel-small .wheel-window {
+  width: 32px;
+  height: 78px;
+}
+
+.wheel-letters .wheel-btn {
+  width: 32px;
+}
+
+.wheel-letters .wheel-current {
+  font-size: 1.6rem;
+}
+
+.wheel-letters .wheel-prev,
+.wheel-letters .wheel-next {
+  font-size: 0.85rem;
+}

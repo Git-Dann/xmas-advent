@@ -73,8 +73,8 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 14: The House We Built
 
-- **street** (text): text, any of: "Foxglove Way", "Foxglove"
-- Hints: (1) Turn the house to find the enamel sign on the side. (2) The flower on the sign is a foxglove. (3) Your first home was on Foxglove Way.
+- **street** (code): text, any of: "Foxglove Way", "Foxglove"
+- Hints: (1) Turn the house. Two faces each show you an object; the side shows you a flower. (2) The knocker is a fox. What was left on the gate is a glove. Put them together, front first. (3) FOX plus GLOVE: Foxglove Way.
 
 ## Day 15: The Curator's Mistake
 

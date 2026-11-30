@@ -72,19 +72,24 @@ export function TextStage({ spec, day, busy, submit }: StageProps<'text'>) {
 
 // ---------------------------------------------------------------- Code (wheels or typed)
 
-function Wheel({ value, onChange, label, size = 'large' }: { value: number; onChange: (v: number) => void; label: string; size?: 'large' | 'small' }) {
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+function Wheel({ value, onChange, label, size = 'large', letters = false }: { value: number; onChange: (v: number) => void; label: string; size?: 'large' | 'small'; letters?: boolean }) {
   const drag = useRef<{ y: number; start: number } | null>(null);
+  const n = letters ? 26 : 10;
+  const show = (v: number) => (letters ? LETTERS[((v % n) + n) % n] : String(((v % n) + n) % n));
   const step = (delta: number) => {
-    onChange((value + delta + 10) % 10);
+    onChange((value + delta + n) % n);
     void audio.play('dial.tick');
   };
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowUp') { event.preventDefault(); step(1); }
     else if (event.key === 'ArrowDown') { event.preventDefault(); step(-1); }
-    else if (/^\d$/.test(event.key)) { onChange(Number(event.key)); void audio.play('dial.tick'); }
+    else if (!letters && /^\d$/.test(event.key)) { onChange(Number(event.key)); void audio.play('dial.tick'); }
+    else if (letters && /^[a-z]$/i.test(event.key)) { onChange(LETTERS.indexOf(event.key.toUpperCase())); void audio.play('dial.tick'); }
   };
   return (
-    <div className={`wheel wheel-${size}`}>
+    <div className={`wheel wheel-${size}${letters ? ' wheel-letters' : ''}`}>
       <button type="button" className="wheel-btn" aria-label={`${label}: up`} tabIndex={-1} onClick={() => step(1)}>
         <Glyph name="back" size={18} style={{ transform: 'rotate(90deg)' }} />
       </button>
@@ -94,8 +99,9 @@ function Wheel({ value, onChange, label, size = 'large' }: { value: number; onCh
         tabIndex={0}
         aria-label={label}
         aria-valuemin={0}
-        aria-valuemax={9}
+        aria-valuemax={n - 1}
         aria-valuenow={value}
+        aria-valuetext={show(value)}
         onKeyDown={onKey}
         onPointerDown={(e) => {
           drag.current = { y: e.clientY, start: value };
@@ -104,7 +110,7 @@ function Wheel({ value, onChange, label, size = 'large' }: { value: number; onCh
         onPointerMove={(e) => {
           if (!drag.current) return;
           const delta = Math.round((drag.current.y - e.clientY) / 28);
-          const next = (((drag.current.start + delta) % 10) + 10) % 10;
+          const next = (((drag.current.start + delta) % n) + n) % n;
           if (next !== value) {
             onChange(next);
             void audio.play('dial.tick');
@@ -116,9 +122,9 @@ function Wheel({ value, onChange, label, size = 'large' }: { value: number; onCh
         }}
         onPointerCancel={() => (drag.current = null)}
       >
-        <span className="wheel-digit wheel-prev" aria-hidden="true">{(value + 9) % 10}</span>
-        <span className="wheel-digit wheel-current" key={value}>{value}</span>
-        <span className="wheel-digit wheel-next" aria-hidden="true">{(value + 1) % 10}</span>
+        <span className="wheel-digit wheel-prev" aria-hidden="true">{show(value - 1)}</span>
+        <span className="wheel-digit wheel-current" key={value}>{show(value)}</span>
+        <span className="wheel-digit wheel-next" aria-hidden="true">{show(value + 1)}</span>
       </div>
       <button type="button" className="wheel-btn" aria-label={`${label}: down`} tabIndex={-1} onClick={() => step(-1)}>
         <Glyph name="back" size={18} style={{ transform: 'rotate(-90deg)' }} />
@@ -134,10 +140,11 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
   const [mode, setMode] = useState<'wheels' | 'type'>(spec.wheels ? 'wheels' : 'type');
   const id = useId();
   const groups = spec.format?.split(' ').map((g) => g.length) ?? [spec.digits];
-  const value = mode === 'wheels' ? digits.join('') : typed;
+  const letters = spec.alphabet === 'letters';
+  const value = mode === 'wheels' ? (letters ? digits.map((d) => LETTERS[d]).join('') : digits.join('')) : typed;
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    if (value.length !== spec.digits) return;
+    if (letters ? !value.trim() : value.length !== spec.digits) return;
     void audio.play('lock.engage');
     if (await submit(value)) {
       clearDraft(`${key}.wheels`);
@@ -150,7 +157,7 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
       {mode === 'wheels' ? (
         <fieldset className="lock">
           <legend className="field-label">{spec.label}</legend>
-          <div className="lock-plate">
+          <div className={`lock-plate${letters ? ' lock-plate-letters' : ''}`}>
             {groups.map((length, g) => {
               const start = offset;
               offset += length;
@@ -159,6 +166,8 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
                   {Array.from({ length }, (_, i) => start + i).map((index) => (
                     <Wheel
                       key={index}
+                      letters={letters}
+                      size={letters && spec.digits > 5 ? 'small' : 'large'}
                       value={digits[index] ?? 0}
                       label={`Wheel ${index + 1} of ${spec.digits}`}
                       onChange={(v) => setDigits((prev) => prev.map((d, j) => (j === index ? v : d)))}
@@ -170,9 +179,11 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
           </div>
           {spec.format ? <p className="lock-format" aria-hidden="true">{spec.format}</p> : null}
           {/* Every lock in the collection checks its own sum: a small engraved counter. */}
-          <p className="lock-sum">
-            The wheels add to <strong>{digits.reduce((a, b) => a + b, 0)}</strong>
-          </p>
+          {letters ? null : (
+            <p className="lock-sum">
+              The wheels add to <strong>{digits.reduce((a, b) => a + b, 0)}</strong>
+            </p>
+          )}
         </fieldset>
       ) : (
         <>
@@ -181,20 +192,20 @@ export function CodeStage({ spec, day, busy, submit }: StageProps<'code'>) {
             id={id}
             className="input input-code"
             value={typed}
-            onChange={(e) => setTyped(e.target.value.replace(/\D/g, '').slice(0, spec.digits))}
-            inputMode="numeric"
-            pattern="[0-9]*"
+            onChange={(e) => setTyped(letters ? e.target.value.slice(0, 40) : e.target.value.replace(/\D/g, '').slice(0, spec.digits))}
+            inputMode={letters ? 'text' : 'numeric'}
+            pattern={letters ? undefined : '[0-9]*'}
             autoComplete="off"
-            maxLength={spec.digits}
-            placeholder={'0'.repeat(spec.digits)}
+            maxLength={letters ? 40 : spec.digits}
+            placeholder={letters ? '' : '0'.repeat(spec.digits)}
             enterKeyHint="done"
           />
         </>
       )}
-      <SubmitRow busy={busy} disabled={value.length !== spec.digits} label={spec.wheels ? 'Try the lock' : 'Try this answer'}>
+      <SubmitRow busy={busy} disabled={letters ? !value.trim() : value.length !== spec.digits} label={spec.wheels ? 'Try the lock' : 'Try this answer'}>
         {spec.wheels ? (
           <button type="button" className="btn btn-quiet btn-small" onClick={() => setMode(mode === 'wheels' ? 'type' : 'wheels')}>
-            {mode === 'wheels' ? 'Type the numbers instead' : 'Use the wheels'}
+            {mode === 'wheels' ? (letters ? 'Type it instead' : 'Type the numbers instead') : 'Use the wheels'}
           </button>
         ) : null}
       </SubmitRow>

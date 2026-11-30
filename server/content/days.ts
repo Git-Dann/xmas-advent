@@ -710,25 +710,25 @@ export const DAYS: DayContent[] = [
     chapter: 3,
     intro: [
       'A tiny model house sits on the Curator\'s desk. The Curator would like it to be clear that this is only a model, not a portrait of anywhere in particular.',
-      'But it has been labelled with great care. Turn it around and find its street.',
+      'The street sign has lost its words. The house, however, has kept a few things for you.',
     ],
-    objective: 'Inspect the model house and name the street.',
+    objective: 'Turn the house, put two of its objects together, and name the street.',
     scene: {
       kind: 'house',
       faces: [
-        { id: 'front', label: 'Front', text: 'A front door, and a lamp lit in the window. A small card on the step reads "First home".' },
-        { id: 'side', label: 'Side', text: 'A small enamel street sign shows a single flower: tall, with bell-shaped blooms climbing the stem.', image: '/assets/engravings/foxglove.webp' },
-        { id: 'back', label: 'Back', text: 'A garden gate. Chalked on it, in capitals: "______ WAY".' },
-        { id: 'roof', label: 'Roof', text: 'Tucked behind the chimney: "Where the two of you first had a front door of your own."' },
+        { id: 'front', label: 'Front', text: 'A front door with a brass knocker in the shape of a narrow-faced animal with a bushy tail. A small card on the step reads \u201cFirst home\u201d.', image: '/assets/engravings/fox.webp' },
+        { id: 'side', label: 'Side', text: 'A small enamel street sign with no words on it at all, only a flower: tall, with bell-shaped blooms climbing the stem.', image: '/assets/engravings/foxglove.webp' },
+        { id: 'back', label: 'Back', text: 'A garden gate. On the latch hangs a single woollen thing with five fingers, waiting for its owner. Chalked on the gate: \u201c________ WAY\u201d.' },
+        { id: 'roof', label: 'Roof', text: 'Tucked behind the chimney: \u201cWhat knocks at the front, and what was left at the back. The side will tell you if you are right.\u201d' },
       ],
     },
     stages: [
-      { kind: 'text', id: 'street', prompt: 'Which street is this?', label: 'Street name', placeholder: '______ Way' },
+      { kind: 'code', id: 'street', prompt: 'Set the street name on the wheels.', label: 'Street', digits: 8, wheels: true, alphabet: 'letters' },
     ],
     hints: [
-      'Turn the house to find the enamel sign on the side.',
-      'The flower on the sign is a foxglove.',
-      'Your first home was on Foxglove Way.',
+      'Turn the house. Two faces each show you an object; the side shows you a flower.',
+      'The knocker is a fox. What was left on the gate is a glove. Put them together, front first.',
+      'FOX plus GLOVE: Foxglove Way.',
     ],
     reveal: {
       title: 'Foxglove Way',

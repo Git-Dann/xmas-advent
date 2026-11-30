@@ -43,7 +43,7 @@ export interface OptionSpec {
 
 export type StageSpec =
   | { kind: 'text'; id: string; prompt: string; label: string; placeholder?: string; inputMode?: 'text' | 'numeric' }
-  | { kind: 'code'; id: string; prompt: string; label: string; digits: number; format?: string; wheels?: boolean }
+  | { kind: 'code'; id: string; prompt: string; label: string; digits: number; format?: string; wheels?: boolean; alphabet?: 'digits' | 'letters' }
   | { kind: 'dials'; id: string; prompt: string; dials: { id: string; label: string; prefix: string; digits: number }[] }
   | { kind: 'choice'; id: string; prompt: string; options: OptionSpec[]; layout?: 'menu' | 'grid' | 'list' | 'scene'; allowText?: boolean; textLabel?: string }
   | { kind: 'tiles'; id: string; prompt: string; tiles: OptionSpec[]; slots: number; allowText?: boolean; textLabel?: string }
