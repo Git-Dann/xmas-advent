@@ -353,7 +353,66 @@ export function TilesStage({ spec, day, busy, submit }: StageProps<'tiles'>) {
 
 // ---------------------------------------------------------------- Placement (pieces into slots)
 
+/** A torn edge profile: horizontal offset (0 to 6) at height t (0 to 1). Matching edges share it. */
+function edgeOffset(kind: string, t: number): number {
+  switch (kind) {
+    case 'zigzag': {
+      const k = (t * 5) % 1;
+      return (k < 0.5 ? k * 2 : (1 - k) * 2) * 6;
+    }
+    case 'wave':
+      return 3 + 3 * Math.sin(t * Math.PI * 3);
+    case 'notch':
+      return t > 0.36 && t < 0.64 ? 6 : 0;
+    default:
+      return 0;
+  }
+}
+
+/** A piece of torn ticket drawn with its edge shapes, so pieces are matched by eye. */
+function TicketPiece({ edges, lines }: { edges: string; lines: string[] }) {
+  const [left = 'round', right = 'round'] = edges.split('-');
+  const W = 100;
+  const H = 72;
+  const steps = 40;
+  const pts: string[] = [];
+  // Right edge, top to bottom: the cut sits 6px in from the right and the profile pushes out.
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    pts.push(`${(W - 6 + (right === 'round' ? 6 : edgeOffset(right, t))).toFixed(1)},${(t * H).toFixed(1)}`);
+  }
+  // Left edge, bottom to top: the same profile, so a matching piece interlocks.
+  for (let i = steps; i >= 0; i--) {
+    const t = i / steps;
+    pts.push(`${(left === 'round' ? 0 : edgeOffset(left, t)).toFixed(1)},${(t * H).toFixed(1)}`);
+  }
+  const rx = left === 'round' || right === 'round';
+  return (
+    <svg className="ticket-piece" viewBox={`-1 -1 ${W + 2} ${H + 2}`} aria-hidden="true">
+      {rx ? (
+        <clipPath id={`tp-${edges}`}>
+          <rect x={left === 'round' ? 0 : -20} y="0" width={(right === 'round' ? W : W + 20) - (left === 'round' ? 0 : -20)} height={H} rx="7" />
+        </clipPath>
+      ) : null}
+      <polygon points={pts.join(' ')} className="ticket-piece-body" clipPath={rx ? `url(#tp-${edges})` : undefined} />
+      {lines.map((line, i) => (
+        <text key={i} x={W / 2} y={18 + i * 22} textAnchor="middle" className={i === 1 ? 'ticket-piece-title' : 'ticket-piece-line'}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
 function OptionFace({ option }: { option: OptionSpec }) {
+  if (option.glyph?.startsWith('edge:')) {
+    return (
+      <>
+        <TicketPiece edges={option.glyph.slice(5)} lines={option.label.split(' / ')} />
+        <span className="visually-hidden">{option.label.replace(/ \/ /g, ', ')}. {option.description}</span>
+      </>
+    );
+  }
   return (
     <>
       {option.glyph ? (['star', 'moon', 'home', 'heart'].includes(option.glyph) ? <Seal kind={option.glyph} size={52} /> : <Glyph name={option.glyph} />) : null}
@@ -368,6 +427,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
   const [selected, setSelected] = useState<string | null>(null);
   const byId = useMemo(() => new Map(spec.pieces.map((p) => [p.id, p])), [spec.pieces]);
   const emblem = spec.slots.every((s) => s.glyph);
+  const ticket = spec.pieces.every((p) => p.glyph?.startsWith('edge:'));
   const assign = useCallback((pieceId: string, slotId: string) => {
     setMapping((prev) => {
       const next: Record<string, string> = {};
@@ -388,7 +448,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
   return (
     <form className="stage-form" onSubmit={onSubmit}>
       <p className="stage-instruction">{selected ? `Now choose where "${byId.get(selected)?.label}" goes.` : 'Choose a piece, then choose its place. You can also drag.'}</p>
-      <ul className={`placement-slots${emblem ? ' placement-emblem' : ''}`} aria-label="Places">
+      <ul className={`placement-slots${emblem ? ' placement-emblem' : ''}${ticket ? ' placement-ticket' : ''}`} aria-label="Places">
         {spec.slots.map((slot) => {
           const piece = mapping[slot.id] ? byId.get(mapping[slot.id]!) : undefined;
           return (
@@ -419,7 +479,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
         })}
         {emblem ? <li className="emblem-centre" aria-hidden="true"><Glyph name="key" size={28} /></li> : null}
       </ul>
-      <ul className="placement-pool" aria-label="Pieces">
+      <ul className={`placement-pool${ticket ? ' placement-pool-ticket' : ''}`} aria-label="Pieces">
         {spec.pieces.map((piece) => (
           <li key={piece.id}>
             <button

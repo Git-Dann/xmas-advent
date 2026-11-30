@@ -62,11 +62,11 @@ export const EVIDENCE: EvidenceDef[] = [
     description: 'Admit two. Gulliver\'s Travels, at a cinema near Edge Hill. Something is marked on the back.',
     front: {
       heading: 'ADMIT TWO',
-      lines: ['Gulliver\'s Travels', '2010 · Evening showing', 'A cinema near Edge Hill'],
+      lines: ['ADMIT TWO · EVENING · 2010', 'GULLIVER\'S TRAVELS', 'KEEP THIS HALF', 'A cinema near Edge Hill'],
     },
     back: {
       heading: 'Reverse',
-      lines: ['A faint, unexplained marking. It will not read in ordinary light.'],
+      lines: ['A faint, unexplained marking, and a tiny star printed in the top-left corner. It will not read in ordinary light.'],
     },
     layers: [
       {

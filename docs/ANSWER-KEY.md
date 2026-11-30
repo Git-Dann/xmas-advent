@@ -16,9 +16,9 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 3: Admit Two
 
-- **pieces** (placement): `left` → `tp-k2`, `centre` → `tp-m7`, `right` → `tp-x4`
+- **pieces** (placement): `left` → `tp-r5`, `second` → `tp-m7`, `third` → `tp-k2`, `right` → `tp-x4`
 - **film** (text): text, any of: "Gulliver's Island", "Gullivers Island", "Gulliver's Travels", "Gullivers Travels", "Gulliver"
-- Hints: (1) Look at the edges. Only one piece has a clean left edge, and only one has a clean right edge. (2) Once the ticket is whole, the title is half printed. A man washed up on an island of very small people. You saw it near Edge Hill in 2010. (3) Left: ADMIT TWO. Centre: GULL ··· TRA. Right: 2010. The film is Gulliver's Travels, although Gulliver's Island works too.
+- Hints: (1) Every torn edge has a partner: zigzag meets zigzag, wave meets wave, notch meets notch. Only one piece has a clean left edge. (2) Check the bottom line as you go: it reads KEEP THIS HALF. The title runs across the middle: a man washed up among very small people. (3) In order: ADMIT, then TWO, then EVENING, then 2010. The film is Gulliver's Travels; Gulliver's Island works too.
 
 ## Day 4: The Two Strangers
 

@@ -11,7 +11,7 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
   1: { place: { type: 'text', accept: ['Edge Hill', 'Edgehill', 'Edge Hill University', 'Edgehill University'] } },
   2: { year: { type: 'code', value: '2010' } },
   3: {
-    pieces: { type: 'mapping', map: { left: 'tp-k2', centre: 'tp-m7', right: 'tp-x4' } },
+    pieces: { type: 'mapping', map: { left: 'tp-r5', second: 'tp-m7', third: 'tp-k2', right: 'tp-x4' } },
     film: { type: 'text', accept: ["Gulliver's Island", 'Gullivers Island', "Gulliver's Travels", 'Gullivers Travels', 'Gulliver'] },
   },
   4: { years: { type: 'fields', fields: { her: { type: 'code', value: '1991' }, his: { type: 'code', value: '1986' } } } },

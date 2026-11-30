@@ -65,7 +65,7 @@ export class Harness {
 export const SOLUTIONS: Record<number, [string, unknown][]> = {
   1: [['place', 'Edge Hill']],
   2: [['year', '2010']],
-  3: [['pieces', { left: 'tp-k2', centre: 'tp-m7', right: 'tp-x4' }], ['film', "Gulliver's Island"]],
+  3: [['pieces', { left: 'tp-r5', second: 'tp-m7', third: 'tp-k2', right: 'tp-x4' }], ['film', "Gulliver's Island"]],
   4: [['years', { her: '1991', his: '1986' }]],
   5: [['activity', 'talking']],
   6: [['combination', '9186']],

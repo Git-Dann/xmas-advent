@@ -76,9 +76,9 @@ describe('per-day answers', () => {
     expect(matches(m(2, 'year'), '10', ctx)).toBe(false);
   });
   it('day 3 ticket placement and film aliases', () => {
-    expect(matches(m(3, 'pieces'), { left: 'tp-k2', centre: 'tp-m7', right: 'tp-x4' }, ctx)).toBe(true);
-    expect(matches(m(3, 'pieces'), { left: 'tp-m7', centre: 'tp-k2', right: 'tp-x4' }, ctx)).toBe(false);
-    expect(matches(m(3, 'pieces'), { left: 'tp-k2', centre: 'tp-m7', right: 'tp-x4', extra: 'x' }, ctx)).toBe(false);
+    expect(matches(m(3, 'pieces'), { left: 'tp-r5', second: 'tp-m7', third: 'tp-k2', right: 'tp-x4' }, ctx)).toBe(true);
+    expect(matches(m(3, 'pieces'), { left: 'tp-m7', second: 'tp-r5', third: 'tp-k2', right: 'tp-x4' }, ctx)).toBe(false);
+    expect(matches(m(3, 'pieces'), { left: 'tp-r5', second: 'tp-m7', third: 'tp-k2', right: 'tp-x4', extra: 'x' }, ctx)).toBe(false);
     for (const ok of ["Gulliver's Island", 'Gullivers Island', 'gulliver’s travels', 'Gullivers Travels', 'Gulliver']) expect(matches(m(3, 'film'), ok, ctx)).toBe(true);
     expect(matches(m(3, 'film'), 'Gulliver Travels Island', ctx)).toBe(false);
   });
