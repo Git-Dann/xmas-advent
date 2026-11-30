@@ -1408,10 +1408,12 @@
 }
 
 .postcard {
+  position: relative;
   width: min(100%, 460px);
   padding: var(--s-5);
+  padding-right: calc(var(--s-5) + 64px);
   border-radius: 4px;
-  background: linear-gradient(160deg, #e7eef0, #f6f1e6 60%);
+  background: linear-gradient(160deg, rgba(231, 238, 240, 0.55), rgba(246, 241, 230, 0.35) 60%), url('/assets/paper/card-stock.webp') center / 420px;
   color: var(--ink);
   box-shadow: var(--shadow-paper);
   animation: windy 1.4s var(--ease-in-out) infinite;
@@ -1935,7 +1937,8 @@
 }
 
 .seal-half-left {
-  clip-path: polygon(0 0, 54% 0, 44% 38%, 56% 61%, 46% 100%, 0 100%);
+  /* Overlaps the right half by a pixel so no hairline shows until the seal actually breaks. */
+  clip-path: polygon(0 0, calc(54% + 1.5px) 0, calc(44% + 1.5px) 38%, calc(56% + 1.5px) 61%, calc(46% + 1.5px) 100%, 0 100%);
 }
 
 .seal-half-right {
@@ -2404,4 +2407,32 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--s-2);
+}
+
+/* A real Penny Red, perforations and all, with a Maltese Cross cancel across its corner. */
+.postcard-stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 50px;
+  rotate: 3deg;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.postcard-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.postcard-postmark {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 58px;
+  height: auto;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  rotate: -14deg;
+  pointer-events: none;
 }

@@ -150,3 +150,47 @@ SOFTWARE.
 - Paper 003 (ambientCG) by ambientCG (Lennart Demes), CC0 1.0, https://ambientcg.com/a/Paper003 -> /assets/textures/paper-crumpled.jpg, /assets/textures/paper-crumpled.webp
 
 3D models: Holiday Kit 2.0 by Kenney (www.kenney.nl), CC0 1.0. Colour map recoloured for this project.
+
+==============================================================================
+7. Aged paper, wax seals, stains and ephemera (added 2026-11-30)
+==============================================================================
+Full per-file sources, sizes and modifications: docs/asset-register.json; file list: public/assets/aging-manifest.json.
+
+CC BY-SA 4.0 (attribution and share-alike required):
+- /assets/seals/seal-red-pascal.webp: "FR-631136102 Pascal Scio Cui Credidi Wax Seal" by Clermont Auvergne Metropole, https://commons.wikimedia.org/wiki/File:FR-631136102_Pascal_Scio_Cui_Credidi_Wax_Seal.jpg, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: cut out to a transparent background, cropped and resized. This adapted file is also licensed CC BY-SA 4.0.
+
+Unsplash License (https://unsplash.com/license; attribution not required, given as a courtesy):
+- /assets/seals/seal-gold-tree.webp: photo by Diana Light, https://unsplash.com/photos/a-white-envelope-with-a-wax-stamp-and-a-wax-seal-Fcd6LJ4HDNk
+- /assets/seals/seal-maroon-floral.webp, seal-tint-maroon.webp, seal-tint-green.webp, seal-tint-gold.webp: photo by Olha Vilkha, https://unsplash.com/photos/a-wax-stamp-sitting-on-top-of-a-piece-of-paper-94veBM1K1UI
+- /assets/seals/seal-red-hands.webp: photo by SHAN LU, https://unsplash.com/photos/round-brown-stamp-_IBWeoe1VAA
+- /assets/paper/parchment.*: photo by Safwan Thottoli, https://unsplash.com/photos/blank-beige-textured-parchment-paper-FZBoZOmI9hs
+- /assets/paper/letter-yellowed.*: photo by Kiwihug, https://unsplash.com/photos/beige-paper-with-fibrous-texture-3gifzboyZk0
+- /assets/paper/card-stock.*: photo by Kiwihug, https://unsplash.com/photos/plain-beige-cardboard-or-recycled-paper-texture-qv05FvdE26k
+- /assets/paper/aged-sheet.*: photo by Annie Spratt, https://unsplash.com/photos/an-old-paper-with-a-grungy-background-yorwIcw6IR0
+- /assets/paper/overlay-water-stain.webp: photo by Annie Spratt, https://unsplash.com/photos/off-white-paper-with-brown-stains-xvU-X0GV9-o
+- /assets/paper/stained-sheet.*: photo by Heather Green, https://unsplash.com/photos/an-old-piece-of-paper-with-torn-edges-sJAhA7oAkeY
+- /assets/paper/lined-ledger.*: photo by Heather Green, https://unsplash.com/photos/a-piece-of-lined-paper-with-red-lines-hKfKmfvPY44
+- /assets/paper/creased-sheet.*, overlay-fold-creases.webp: photo by Heather Green, https://unsplash.com/photos/old-creased-blank-paper-texture-3ch06Zm4bV0
+- /assets/paper/overlay-coffee-rings.webp: photo by Glen Carrie, https://unsplash.com/photos/Sgsl-RlI9Dg
+- /assets/paper/overlay-coffee-rings-2.webp: photo by Glen Carrie, https://unsplash.com/photos/feWpBrd3TT8
+- /assets/paper/overlay-foxing.webp: photo by Ayush Design, https://unsplash.com/photos/light-beige-paper-texture-aWBT9CO386c
+- /assets/paper/overlay-ink-blot.webp: photo by FIA YANG, https://unsplash.com/photos/35QSeYHlMr8
+- /assets/paper/grain.webp: photo by Linus Belanger, https://unsplash.com/photos/scattered-dark-particles-on-a-light-background-TfD8K-fChbA
+- /assets/paper/grain-light.webp: photo by mehdi shafaei, https://unsplash.com/photos/scratched-black-surface-texture-TDqtIst6SNg
+- /assets/ephemera/twine-knot.webp: photo by Jurga Ka, https://unsplash.com/photos/_l-bUC-1HqU
+
+The Metropolitan Museum of Art, Open Access (public domain, CC0 1.0):
+- /assets/ephemera/stamp-penny-black.webp, stamp-twopenny-blue.webp, stamp-penny-red.webp: Penny Black (1840), Two Penny Blue (1840), Penny Red-Brown (1841) blocks, William Wyon; Gift of Assunta Sommella Peluso, Ada Peluso, and Romano I. Peluso, in memory of Ignazio Peluso, 2002. https://www.metmuseum.org/art/collection/search/211407, /211425, /211423
+- /assets/ephemera/ticket-drury-lane.webp: Benefit Ticket for Joe Miller, Samuel Ireland after William Hogarth; Harris Brisbane Dick Fund, 1917. https://www.metmuseum.org/art/collection/search/396306
+- /assets/ephemera/ticket-caledonian-ball.webp: Ladies' Ticket of Admission to the Annual Caledonian Ball, Asher Brown Durand, 1824; Gift of Mrs. Frederic F. Durand, 1930. https://www.metmuseum.org/art/collection/search/394439
+- /assets/ephemera/card-robin-holly.webp: "Christmas", anonymous, 1874; Gift of Mrs. Richard Riddell, 1981. https://www.metmuseum.org/art/collection/search/768558
+- /assets/ephemera/card-christmas-pudding.webp, card-holly-mistletoe.webp: Kinney Bros. New Years 1890 series (N227); The Jefferson R. Burdick Collection. https://www.metmuseum.org/art/collection/search/726900, /726843
+- /assets/ephemera/key-gilt.webp: Chamberlain's key, 18th century; Gift of Henry G. Marquand, 1887. https://www.metmuseum.org/art/collection/search/187104
+
+Public domain via Wikimedia Commons:
+- /assets/seals/seal-red-guild-1842.webp: 1842 wax seal of hat maker guild in Sombor, https://commons.wikimedia.org/wiki/File:1842_wax_seal_of_hat_maker_guild_in_Sombor.jpg
+- /assets/seals/seal-vermilion-sonta.webp: Late 18th century wax seal from municipality Sonta in Vojvodina, https://commons.wikimedia.org/wiki/File:Late_18th_century_wax_seal_from_municipality_Sonta_in_Vojvodina.jpg
+- /assets/ephemera/map-coast-os90.webp: Ordnance Survey Old Series sheet 90 (Southport), scan from the David Rumsey Map Collection via Internet Archive, https://commons.wikimedia.org/wiki/File:90._Southport._(IA_dr_90-southport-6916094).jpg
+- /assets/ephemera/stamp-penny-red-maltese-cancel.webp: Penny Red with black Maltese Cross, engraved by Charles and Frederick Heath, https://commons.wikimedia.org/wiki/File:Penny_Red_Black_Maltese_Cross.png
+- /assets/ephemera/postmark-maltese-cross.webp: from the 1840 Mulready envelope postmarked Leicester (William Mulready, John Thompson; Smithsonian National Postal Museum), https://commons.wikimedia.org/wiki/File:Great_Britain_1840_1d_Mulready_envelope_postmarked_Leicester_4_May_1840.jpg
+- /assets/ephemera/cover-penny-black-1840.webp: Penny Black first day cover, 6 May 1840, General Post Office, https://commons.wikimedia.org/wiki/File:Penny_Black_cover,_first_ever_First_Day_Cover_from_6th_May_1840.jpg

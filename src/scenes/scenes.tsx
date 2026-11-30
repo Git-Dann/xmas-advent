@@ -328,6 +328,10 @@ export function PostcardScene({ scene, onReady, ready }: SceneProps<'postcard'>)
   return (
     <div className="postcard-scene">
       <div className={`postcard${steady || read >= scene.layers.length ? ' is-steady' : ''}`}>
+        <span className="postcard-stamp" aria-hidden="true">
+          <img src="/assets/ephemera/stamp-penny-red.webp" alt="" draggable={false} />
+        </span>
+        <img className="postcard-postmark" src="/assets/ephemera/postmark-maltese-cross.webp" alt="" aria-hidden="true" draggable={false} />
         <p className="postcard-front"><GappedText text={scene.front} /></p>
         <ol className="postcard-lines">
           {scene.layers.map((layer, i) => (

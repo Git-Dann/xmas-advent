@@ -555,3 +555,411 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Size: 0 bytes original, 0 bytes optimised
 - Modifications: Trimmed, mono, loudness-normalised, faded, converted to AAC .m4a
 - Files: `public/assets/audio/ambient/mk-campfire-1.m4a`, `public/assets/audio/ambient/mk-cold-interior-1.m4a`, `public/assets/audio/ambient/mk-winter-wind-1.m4a`, `public/assets/audio/cues/mk-christmas-bell-1.m4a`, `public/assets/audio/cues/mk-crystal-chime-1.m4a`, `public/assets/audio/cues/mk-wood-chime-1.m4a`, `public/assets/audio/fx/mk-door-close-1.m4a`, `public/assets/audio/fx/mk-door-creak-1.m4a`, `public/assets/audio/fx/mk-gear-lock-1.m4a`, `public/assets/audio/fx/mk-key-insert-1.m4a`, `public/assets/audio/fx/mk-key-turn-1.m4a`, `public/assets/audio/fx/mk-knob-spin-1.m4a` and more
+
+## Wax seal photo: gold wax seals with tree emblem (Unsplash)
+
+- Creator: Diana Light
+- Source: https://unsplash.com/photos/a-white-envelope-with-a-wax-stamp-and-a-wax-seal-Fcd6LJ4HDNk
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Diana Light on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 3124247 bytes original, 37526 bytes optimised
+- Modifications: Top seal only. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped. Paper fleck removed from the rim.
+- Files: `public/assets/seals/seal-gold-tree.webp`
+
+## Wax seal photo: dark red wax seal with floral monogram (Unsplash)
+
+- Creator: Olha Vilkha
+- Source: https://unsplash.com/photos/a-wax-stamp-sitting-on-top-of-a-piece-of-paper-94veBM1K1UI
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Olha Vilkha on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 2938482 bytes original, 64772 bytes optimised
+- Modifications: Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped. Tint variants recoloured with a luminance gradient map to the palette: maroon #641D35, forest #203B30, champagne gold #D3B477.
+- Files: `public/assets/seals/seal-maroon-floral.webp`, `public/assets/seals/seal-tint-maroon.webp`, `public/assets/seals/seal-tint-green.webp`, `public/assets/seals/seal-tint-gold.webp`
+
+## Wax seal photo: red wax seal with clasped hands and stars (Unsplash)
+
+- Creator: SHAN LU
+- Source: https://unsplash.com/photos/round-brown-stamp-_IBWeoe1VAA
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by SHAN LU on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 1448242 bytes original, 34266 bytes optimised
+- Modifications: Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped.
+- Files: `public/assets/seals/seal-red-hands.webp`
+
+## FR-631136102 Pascal Scio Cui Credidi Wax Seal (Blaise Pascal's seal, red wax)
+
+- Creator: Clermont Auvergne Metropole
+- Source: https://commons.wikimedia.org/wiki/File:FR-631136102_Pascal_Scio_Cui_Credidi_Wax_Seal.jpg
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Downloaded: 2026-11-30
+- Attribution: "FR-631136102 Pascal Scio Cui Credidi Wax Seal" by Clermont Auvergne Metropole, CC BY-SA 4.0, via Wikimedia Commons; cut out and resized (adaptation also CC BY-SA 4.0)
+- Permitted usage: CC BY-SA 4.0: use and adapt with attribution; adaptations must be shared under the same licence and changes indicated.
+- Size: 293326 bytes original, 18054 bytes optimised
+- Modifications: 960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped.
+- Files: `public/assets/seals/seal-red-pascal.webp`
+
+## 1842 wax seal of hat maker guild in Sombor
+
+- Creator: Unknown (scanned by Ravnoplov)
+- Source: https://commons.wikimedia.org/wiki/File:1842_wax_seal_of_hat_maker_guild_in_Sombor.jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: 1842 wax seal of hat maker guild in Sombor, public domain, via Wikimedia Commons
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 438324 bytes original, 42332 bytes optimised
+- Modifications: 960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped.
+- Files: `public/assets/seals/seal-red-guild-1842.webp`
+
+## Late 18th century wax seal from municipality Sonta in Vojvodina
+
+- Creator: Unknown author
+- Source: https://commons.wikimedia.org/wiki/File:Late_18th_century_wax_seal_from_municipality_Sonta_in_Vojvodina.jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: Late 18th century wax seal from Sonta, public domain, via Wikimedia Commons
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 335199 bytes original, 32370 bytes optimised
+- Modifications: 960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped.
+- Files: `public/assets/seals/seal-vermilion-sonta.webp`
+
+## Blank beige textured parchment paper (Unsplash)
+
+- Creator: Safwan Thottoli
+- Source: https://unsplash.com/photos/blank-beige-textured-parchment-paper-FZBoZOmI9hs
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Safwan Thottoli on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 644552 bytes original, 78673 bytes optimised
+- Modifications: Illumination flattened (luminance only), centre square, made seamlessly tileable (half-offset blend), 1024px; WebP q78 + JPEG fallback, metadata stripped.
+- Files: `public/assets/paper/parchment.webp`, `public/assets/paper/parchment.jpg`
+
+## Light beige paper with fibrous texture (Unsplash)
+
+- Creator: Kiwihug
+- Source: https://unsplash.com/photos/beige-paper-with-fibrous-texture-3gifzboyZk0
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Kiwihug on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 1318582 bytes original, 131932 bytes optimised
+- Modifications: Illumination flattened, centre square, tileable, 1024px; WebP + JPEG, metadata stripped.
+- Files: `public/assets/paper/letter-yellowed.webp`, `public/assets/paper/letter-yellowed.jpg`
+
+## Plain beige cardboard / recycled paper texture (Unsplash)
+
+- Creator: Kiwihug
+- Source: https://unsplash.com/photos/plain-beige-cardboard-or-recycled-paper-texture-qv05FvdE26k
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Kiwihug on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 1546224 bytes original, 200842 bytes optimised
+- Modifications: Illumination flattened, centre square, tileable, 1024px; WebP + JPEG, metadata stripped.
+- Files: `public/assets/paper/card-stock.webp`, `public/assets/paper/card-stock.jpg`
+
+## An old paper with a grungy background (Unsplash)
+
+- Creator: Annie Spratt
+- Source: https://unsplash.com/photos/an-old-paper-with-a-grungy-background-yorwIcw6IR0
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Annie Spratt on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 459397 bytes original, 236984 bytes optimised
+- Modifications: Full sheet resized to 1600x1450; WebP + JPEG, metadata stripped.
+- Files: `public/assets/paper/aged-sheet.webp`, `public/assets/paper/aged-sheet.jpg`
+
+## An old piece of paper with torn edges (tea-stained sheet) (Unsplash)
+
+- Creator: Heather Green
+- Source: https://unsplash.com/photos/an-old-piece-of-paper-with-torn-edges-sJAhA7oAkeY
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Heather Green on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 880507 bytes original, 209092 bytes optimised
+- Modifications: Bottom strip (background beyond the paper edge) cropped off, resized to 1200px wide; WebP + JPEG, metadata stripped.
+- Files: `public/assets/paper/stained-sheet.webp`, `public/assets/paper/stained-sheet.jpg`
+
+## A piece of lined paper with red lines (Unsplash)
+
+- Creator: Heather Green
+- Source: https://unsplash.com/photos/a-piece-of-lined-paper-with-red-lines-hKfKmfvPY44
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Heather Green on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 915127 bytes original, 160134 bytes optimised
+- Modifications: Cropped to 3:4, resized to 1200x1600, white balance shifted to a yellowed ledger tone (ruling kept); WebP + JPEG, metadata stripped.
+- Files: `public/assets/paper/lined-ledger.webp`, `public/assets/paper/lined-ledger.jpg`
+
+## Old creased blank paper texture (Unsplash)
+
+- Creator: Heather Green
+- Source: https://unsplash.com/photos/old-creased-blank-paper-texture-3ch06Zm4bV0
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Heather Green on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 892509 bytes original, 501464 bytes optimised
+- Modifications: creased-sheet: resized to 1200px wide and warmed. overlay-fold-creases: darkness relative to local paper converted to alpha (paper white transparent), single crease colour, edges feathered.
+- Files: `public/assets/paper/creased-sheet.webp`, `public/assets/paper/creased-sheet.jpg`, `public/assets/paper/overlay-fold-creases.webp`
+
+## A group of rings sitting on top of a white surface (coffee rings) (Unsplash)
+
+- Creator: Glen Carrie
+- Source: https://unsplash.com/photos/Sgsl-RlI9Dg
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Glen Carrie on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 262151 bytes original, 45432 bytes optimised
+- Modifications: Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha.
+- Files: `public/assets/paper/overlay-coffee-rings.webp`
+
+## A couple of rings sitting on top of a piece of paper (coffee rings) (Unsplash)
+
+- Creator: Glen Carrie
+- Source: https://unsplash.com/photos/feWpBrd3TT8
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Glen Carrie on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 626153 bytes original, 49254 bytes optimised
+- Modifications: Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha.
+- Files: `public/assets/paper/overlay-coffee-rings-2.webp`
+
+## Off-white paper with brown water stains (Unsplash)
+
+- Creator: Annie Spratt
+- Source: https://unsplash.com/photos/off-white-paper-with-brown-stains-xvU-X0GV9-o
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Annie Spratt on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 602022 bytes original, 126810 bytes optimised
+- Modifications: Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha.
+- Files: `public/assets/paper/overlay-water-stain.webp`
+
+## Light beige paper texture with small dark specks (Unsplash)
+
+- Creator: Ayush Design
+- Source: https://unsplash.com/photos/light-beige-paper-texture-aWBT9CO386c
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Ayush Design on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 487677 bytes original, 44520 bytes optimised
+- Modifications: Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha. Specks recoloured foxing brown #7A4E2C; tileable 1024px.
+- Files: `public/assets/paper/overlay-foxing.webp`
+
+## Ink blot and spatter on paper (Unsplash)
+
+- Creator: FIA YANG
+- Source: https://unsplash.com/photos/35QSeYHlMr8
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by FIA YANG on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 339855 bytes original, 82502 bytes optimised
+- Modifications: Upper blot and spatter cropped. Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha. Ink colour #1B1712.
+- Files: `public/assets/paper/overlay-ink-blot.webp`
+
+## Scattered dark particles on a light background (Unsplash)
+
+- Creator: Linus Belanger
+- Source: https://unsplash.com/photos/scattered-dark-particles-on-a-light-background-TfD8K-fChbA
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Linus Belanger on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 518854 bytes original, 10588 bytes optimised
+- Modifications: Centre square to 512px, dark specks to alpha (multiply-friendly), seamlessly tileable.
+- Files: `public/assets/paper/grain.webp`
+
+## Dark surface with scratches and dust particles (Unsplash)
+
+- Creator: mehdi shafaei
+- Source: https://unsplash.com/photos/scratched-black-surface-texture-TDqtIst6SNg
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by mehdi shafaei on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 883219 bytes original, 112650 bytes optimised
+- Modifications: Centre square to 512px, light dust and scratches to alpha (ivory colour, for dark screens with normal or screen blending), seamlessly tileable.
+- Files: `public/assets/paper/grain-light.webp`
+
+## Ordnance Survey Old Series sheet 90, Southport (Formby and Sefton coast)
+
+- Creator: Great Britain. Ordnance Survey (Mudge, Colby et al.); scan via David Rumsey Map Collection / Internet Archive
+- Source: https://commons.wikimedia.org/wiki/File:90._Southport._(IA_dr_90-southport-6916094).jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: Ordnance Survey Old Series sheet 90 (Southport), 19th century, public domain, via Wikimedia Commons (scan: David Rumsey Map Collection)
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 31085731 bytes original, 273952 bytes optimised
+- Modifications: 3840px Commons thumbnail; cropped to the Formby Point, Altcar, Ince Blundell, Crosby and Sefton coast; resized to 890x1200; WebP q78.
+- Files: `public/assets/ephemera/map-coast-os90.webp`
+
+## Penny Black, block of four (1840)
+
+- Creator: William Wyon (engraved die); The Metropolitan Museum of Art 2002.236.1
+- Source: https://www.metmuseum.org/art/collection/search/211407
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of Assunta Sommella Peluso, Ada Peluso, and Romano I. Peluso, in memory of Ignazio Peluso, 2002 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 4373499 bytes original, 85136 bytes optimised
+- Modifications: Single stamp (B-D) cropped from the block, resized to 600px tall, WebP.
+- Files: `public/assets/ephemera/stamp-penny-black.webp`
+
+## Two Penny Blue, block of four (1840)
+
+- Creator: William Wyon; The Metropolitan Museum of Art
+- Source: https://www.metmuseum.org/art/collection/search/211425
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of the Peluso family, 2002 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 517011 bytes original, 51478 bytes optimised
+- Modifications: Single stamp (M-E) cropped, resized to 600px tall, WebP.
+- Files: `public/assets/ephemera/stamp-twopenny-blue.webp`
+
+## Penny Red-Brown, block of twelve (1841)
+
+- Creator: William Wyon; The Metropolitan Museum of Art
+- Source: https://www.metmuseum.org/art/collection/search/211423
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of the Peluso family, 2002 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 322644 bytes original, 15534 bytes optimised
+- Modifications: Single stamp (Q-I) cropped at native size (296x346; source scan is small), WebP.
+- Files: `public/assets/ephemera/stamp-penny-red.webp`
+
+## Penny Red with black Maltese Cross cancellation (1841)
+
+- Creator: Charles and Frederick Heath (engravers); crop by User:WissensDurster
+- Source: https://commons.wikimedia.org/wiki/File:Penny_Red_Black_Maltese_Cross.png
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: Penny Red Black Maltese Cross, public domain, via Wikimedia Commons
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 2818667 bytes original, 110182 bytes optimised
+- Modifications: 960px Commons thumbnail, white margin trimmed, resized to 600px, WebP.
+- Files: `public/assets/ephemera/stamp-penny-red-maltese-cancel.webp`
+
+## Great Britain 1840 1d Mulready envelope postmarked Leicester 4 May 1840
+
+- Creator: Design: William Mulready; engraving: John Thompson (Smithsonian National Postal Museum)
+- Source: https://commons.wikimedia.org/wiki/File:Great_Britain_1840_1d_Mulready_envelope_postmarked_Leicester_4_May_1840.jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: Mulready envelope postmarked Leicester 1840, public domain, via Wikimedia Commons (Smithsonian National Postal Museum)
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 1291617 bytes original, 18648 bytes optimised
+- Modifications: 1920px Commons thumbnail; the red Maltese Cross cancellation lifted off the envelope (red-ink hue mask to alpha, single red #B03428), WebP with alpha.
+- Files: `public/assets/ephemera/postmark-maltese-cross.webp`
+
+## Penny Black cover, first ever First Day Cover from 6th May 1840
+
+- Creator: General Post Office
+- Source: https://commons.wikimedia.org/wiki/File:Penny_Black_cover,_first_ever_First_Day_Cover_from_6th_May_1840.jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: Penny Black first day cover 1840, public domain, via Wikimedia Commons
+- Permitted usage: Public domain: no copyright restrictions; free to use and modify.
+- Size: 784642 bytes original, 24108 bytes optimised
+- Modifications: 1280px Commons thumbnail resized to 900px wide, WebP q78.
+- Files: `public/assets/ephemera/cover-penny-black-1840.webp`
+
+## Benefit Ticket for Joe Miller (Theatre Royal, Drury Lane)
+
+- Creator: Samuel Ireland (etcher), after William Hogarth; The Metropolitan Museum of Art 17.3.2746
+- Source: https://www.metmuseum.org/art/collection/search/396306
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1917 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 3697434 bytes original, 78276 bytes optimised
+- Modifications: Trimmed, resized to 600px wide, WebP.
+- Files: `public/assets/ephemera/ticket-drury-lane.webp`
+
+## Ladies' Ticket of Admission to the Annual Caledonian Ball (1824)
+
+- Creator: Asher Brown Durand; The Metropolitan Museum of Art 30.15.51
+- Source: https://www.metmuseum.org/art/collection/search/394439
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of Mrs. Frederic F. Durand, 1930 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 3035818 bytes original, 29798 bytes optimised
+- Modifications: Trimmed, resized to 600px wide, WebP.
+- Files: `public/assets/ephemera/ticket-caledonian-ball.webp`
+
+## Christmas card: 'Buy my holly green and gay' (robin with holly cart, 1874)
+
+- Creator: Anonymous; The Metropolitan Museum of Art 1981.1138.838
+- Source: https://www.metmuseum.org/art/collection/search/768558
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of Mrs. Richard Riddell, 1981 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 1569167 bytes original, 45410 bytes optimised
+- Modifications: Trimmed, resized to 600px wide, WebP.
+- Files: `public/assets/ephemera/card-robin-holly.webp`
+
+## Merry Christmas and Happy New Year (Christmas pudding), New Years 1890 series (N227)
+
+- Creator: Kinney Brothers Tobacco Company; The Met, Jefferson R. Burdick Collection
+- Source: https://www.metmuseum.org/art/collection/search/726900
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, The Jefferson R. Burdick Collection, Gift of Jefferson R. Burdick (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 170397 bytes original, 25916 bytes optimised
+- Modifications: Trimmed, resized to 600px wide, WebP.
+- Files: `public/assets/ephemera/card-christmas-pudding.webp`
+
+## Happy New Year, Mr. Holly and Miss Mistletoe, New Years 1890 series (N227)
+
+- Creator: Kinney Brothers Tobacco Company; The Met, Jefferson R. Burdick Collection
+- Source: https://www.metmuseum.org/art/collection/search/726843
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, The Jefferson R. Burdick Collection, Gift of Jefferson R. Burdick (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 201750 bytes original, 31138 bytes optimised
+- Modifications: Trimmed, resized to 600px wide, WebP.
+- Files: `public/assets/ephemera/card-holly-mistletoe.webp`
+
+## Chamberlain's key (gilt, 18th century)
+
+- Creator: Unknown maker; The Metropolitan Museum of Art 87.11.637
+- Source: https://www.metmuseum.org/art/collection/search/187104
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-11-30
+- Attribution: The Metropolitan Museum of Art, Gift of Henry G. Marquand, 1887 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 1885223 bytes original, 25766 bytes optimised
+- Modifications: Cut out from the grey studio background (saturation mask, 1px feather), cropped, resized to 600px tall, WebP with alpha.
+- Files: `public/assets/ephemera/key-gilt.webp`
+
+## A bundle of twine on a white background (raffia knot) (Unsplash)
+
+- Creator: Jurga Ka
+- Source: https://unsplash.com/photos/_l-bUC-1HqU
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-11-30
+- Attribution: Photo by Jurga Ka on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 231632 bytes original, 31784 bytes optimised
+- Modifications: Cut out from the white background (saturation mask), cut ends faded out, resized to 600px wide, WebP with alpha.
+- Files: `public/assets/ephemera/twine-knot.webp`

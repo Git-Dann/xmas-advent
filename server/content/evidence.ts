@@ -146,6 +146,12 @@ export const EVIDENCE: EvidenceDef[] = [
       image: '/assets/engravings/red-squirrel.webp',
       imageAlt: 'An inked symbol of a red squirrel with tufted ears and a bushy tail',
     },
+    back: {
+      heading: 'The map itself',
+      lines: ['An old survey sheet of the coast: the Point, the dunes, the pinewoods and the shore.'],
+      image: '/assets/ephemera/map-coast-os90.webp',
+      imageAlt: 'An old engraved Ordnance Survey map of a stretch of coastline with dunes and woodland',
+    },
     layers: [
       {
         id: 'pencil-rule', label: 'Pencilled since yesterday', face: 'front',
@@ -381,7 +387,12 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'christmas-key', title: 'The Christmas Key', kind: 'key', day: 24, glyph: 'key',
     description: 'Gold. Earned on Christmas Eve. Keep it safe until Christmas morning.',
-    front: { heading: 'The Christmas Key', lines: ['Two people. One promise. Two incredible boys.', 'Opens the vault on Christmas morning.'] },
+    front: {
+      heading: 'The Christmas Key',
+      lines: ['Two people. One promise. Two incredible boys.', 'Opens the vault on Christmas morning.'],
+      image: '/assets/ephemera/key-gilt.webp',
+      imageAlt: 'An ornate gilt key with a pierced bow',
+    },
   },
 ];
 

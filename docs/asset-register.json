@@ -828,5 +828,560 @@
       "public/assets/audio/fx/mk-tick-1.m4a"
     ],
     "modifications": "Trimmed, mono, loudness-normalised, faded, converted to AAC .m4a"
+  },
+  {
+    "name": "Wax seal photo: gold wax seals with tree emblem (Unsplash)",
+    "creator": "Diana Light",
+    "sourceUrl": "https://unsplash.com/photos/a-white-envelope-with-a-wax-stamp-and-a-wax-seal-Fcd6LJ4HDNk",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Diana Light on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 3124247,
+    "optimisedFileSize": 37526,
+    "localPaths": [
+      "public/assets/seals/seal-gold-tree.webp"
+    ],
+    "modifications": "Top seal only. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped. Paper fleck removed from the rim."
+  },
+  {
+    "name": "Wax seal photo: dark red wax seal with floral monogram (Unsplash)",
+    "creator": "Olha Vilkha",
+    "sourceUrl": "https://unsplash.com/photos/a-wax-stamp-sitting-on-top-of-a-piece-of-paper-94veBM1K1UI",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Olha Vilkha on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 2938482,
+    "optimisedFileSize": 64772,
+    "localPaths": [
+      "public/assets/seals/seal-maroon-floral.webp",
+      "public/assets/seals/seal-tint-maroon.webp",
+      "public/assets/seals/seal-tint-green.webp",
+      "public/assets/seals/seal-tint-gold.webp"
+    ],
+    "modifications": "Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped. Tint variants recoloured with a luminance gradient map to the palette: maroon #641D35, forest #203B30, champagne gold #D3B477."
+  },
+  {
+    "name": "Wax seal photo: red wax seal with clasped hands and stars (Unsplash)",
+    "creator": "SHAN LU",
+    "sourceUrl": "https://unsplash.com/photos/round-brown-stamp-_IBWeoe1VAA",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by SHAN LU on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 1448242,
+    "optimisedFileSize": 34266,
+    "localPaths": [
+      "public/assets/seals/seal-red-hands.webp"
+    ],
+    "modifications": "Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped."
+  },
+  {
+    "name": "FR-631136102 Pascal Scio Cui Credidi Wax Seal (Blaise Pascal's seal, red wax)",
+    "creator": "Clermont Auvergne Metropole",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FR-631136102_Pascal_Scio_Cui_Credidi_Wax_Seal.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "\"FR-631136102 Pascal Scio Cui Credidi Wax Seal\" by Clermont Auvergne Metropole, CC BY-SA 4.0, via Wikimedia Commons; cut out and resized (adaptation also CC BY-SA 4.0)",
+    "permittedUsage": "CC BY-SA 4.0: use and adapt with attribution; adaptations must be shared under the same licence and changes indicated.",
+    "originalFileSize": 293326,
+    "optimisedFileSize": 18054,
+    "localPaths": [
+      "public/assets/seals/seal-red-pascal.webp"
+    ],
+    "modifications": "960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped."
+  },
+  {
+    "name": "1842 wax seal of hat maker guild in Sombor",
+    "creator": "Unknown (scanned by Ravnoplov)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1842_wax_seal_of_hat_maker_guild_in_Sombor.jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "1842 wax seal of hat maker guild in Sombor, public domain, via Wikimedia Commons",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 438324,
+    "optimisedFileSize": 42332,
+    "localPaths": [
+      "public/assets/seals/seal-red-guild-1842.webp"
+    ],
+    "modifications": "960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped."
+  },
+  {
+    "name": "Late 18th century wax seal from municipality Sonta in Vojvodina",
+    "creator": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Late_18th_century_wax_seal_from_municipality_Sonta_in_Vojvodina.jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "Late 18th century wax seal from Sonta, public domain, via Wikimedia Commons",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 335199,
+    "optimisedFileSize": 32370,
+    "localPaths": [
+      "public/assets/seals/seal-vermilion-sonta.webp"
+    ],
+    "modifications": "960px Commons thumbnail. Wax seal cut out to a transparent background (hue/saturation segmentation, hole fill, 1px feathered edge), cropped square, resized to 360px, WebP with alpha, metadata stripped."
+  },
+  {
+    "name": "Blank beige textured parchment paper (Unsplash)",
+    "creator": "Safwan Thottoli",
+    "sourceUrl": "https://unsplash.com/photos/blank-beige-textured-parchment-paper-FZBoZOmI9hs",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Safwan Thottoli on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 644552,
+    "optimisedFileSize": 78673,
+    "localPaths": [
+      "public/assets/paper/parchment.webp",
+      "public/assets/paper/parchment.jpg"
+    ],
+    "modifications": "Illumination flattened (luminance only), centre square, made seamlessly tileable (half-offset blend), 1024px; WebP q78 + JPEG fallback, metadata stripped."
+  },
+  {
+    "name": "Light beige paper with fibrous texture (Unsplash)",
+    "creator": "Kiwihug",
+    "sourceUrl": "https://unsplash.com/photos/beige-paper-with-fibrous-texture-3gifzboyZk0",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Kiwihug on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 1318582,
+    "optimisedFileSize": 131932,
+    "localPaths": [
+      "public/assets/paper/letter-yellowed.webp",
+      "public/assets/paper/letter-yellowed.jpg"
+    ],
+    "modifications": "Illumination flattened, centre square, tileable, 1024px; WebP + JPEG, metadata stripped."
+  },
+  {
+    "name": "Plain beige cardboard / recycled paper texture (Unsplash)",
+    "creator": "Kiwihug",
+    "sourceUrl": "https://unsplash.com/photos/plain-beige-cardboard-or-recycled-paper-texture-qv05FvdE26k",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Kiwihug on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 1546224,
+    "optimisedFileSize": 200842,
+    "localPaths": [
+      "public/assets/paper/card-stock.webp",
+      "public/assets/paper/card-stock.jpg"
+    ],
+    "modifications": "Illumination flattened, centre square, tileable, 1024px; WebP + JPEG, metadata stripped."
+  },
+  {
+    "name": "An old paper with a grungy background (Unsplash)",
+    "creator": "Annie Spratt",
+    "sourceUrl": "https://unsplash.com/photos/an-old-paper-with-a-grungy-background-yorwIcw6IR0",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Annie Spratt on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 459397,
+    "optimisedFileSize": 236984,
+    "localPaths": [
+      "public/assets/paper/aged-sheet.webp",
+      "public/assets/paper/aged-sheet.jpg"
+    ],
+    "modifications": "Full sheet resized to 1600x1450; WebP + JPEG, metadata stripped."
+  },
+  {
+    "name": "An old piece of paper with torn edges (tea-stained sheet) (Unsplash)",
+    "creator": "Heather Green",
+    "sourceUrl": "https://unsplash.com/photos/an-old-piece-of-paper-with-torn-edges-sJAhA7oAkeY",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Heather Green on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 880507,
+    "optimisedFileSize": 209092,
+    "localPaths": [
+      "public/assets/paper/stained-sheet.webp",
+      "public/assets/paper/stained-sheet.jpg"
+    ],
+    "modifications": "Bottom strip (background beyond the paper edge) cropped off, resized to 1200px wide; WebP + JPEG, metadata stripped."
+  },
+  {
+    "name": "A piece of lined paper with red lines (Unsplash)",
+    "creator": "Heather Green",
+    "sourceUrl": "https://unsplash.com/photos/a-piece-of-lined-paper-with-red-lines-hKfKmfvPY44",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Heather Green on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 915127,
+    "optimisedFileSize": 160134,
+    "localPaths": [
+      "public/assets/paper/lined-ledger.webp",
+      "public/assets/paper/lined-ledger.jpg"
+    ],
+    "modifications": "Cropped to 3:4, resized to 1200x1600, white balance shifted to a yellowed ledger tone (ruling kept); WebP + JPEG, metadata stripped."
+  },
+  {
+    "name": "Old creased blank paper texture (Unsplash)",
+    "creator": "Heather Green",
+    "sourceUrl": "https://unsplash.com/photos/old-creased-blank-paper-texture-3ch06Zm4bV0",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Heather Green on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 892509,
+    "optimisedFileSize": 501464,
+    "localPaths": [
+      "public/assets/paper/creased-sheet.webp",
+      "public/assets/paper/creased-sheet.jpg",
+      "public/assets/paper/overlay-fold-creases.webp"
+    ],
+    "modifications": "creased-sheet: resized to 1200px wide and warmed. overlay-fold-creases: darkness relative to local paper converted to alpha (paper white transparent), single crease colour, edges feathered."
+  },
+  {
+    "name": "A group of rings sitting on top of a white surface (coffee rings) (Unsplash)",
+    "creator": "Glen Carrie",
+    "sourceUrl": "https://unsplash.com/photos/Sgsl-RlI9Dg",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Glen Carrie on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 262151,
+    "optimisedFileSize": 45432,
+    "localPaths": [
+      "public/assets/paper/overlay-coffee-rings.webp"
+    ],
+    "modifications": "Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha."
+  },
+  {
+    "name": "A couple of rings sitting on top of a piece of paper (coffee rings) (Unsplash)",
+    "creator": "Glen Carrie",
+    "sourceUrl": "https://unsplash.com/photos/feWpBrd3TT8",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Glen Carrie on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 626153,
+    "optimisedFileSize": 49254,
+    "localPaths": [
+      "public/assets/paper/overlay-coffee-rings-2.webp"
+    ],
+    "modifications": "Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha."
+  },
+  {
+    "name": "Off-white paper with brown water stains (Unsplash)",
+    "creator": "Annie Spratt",
+    "sourceUrl": "https://unsplash.com/photos/off-white-paper-with-brown-stains-xvU-X0GV9-o",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Annie Spratt on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 602022,
+    "optimisedFileSize": 126810,
+    "localPaths": [
+      "public/assets/paper/overlay-water-stain.webp"
+    ],
+    "modifications": "Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha."
+  },
+  {
+    "name": "Light beige paper texture with small dark specks (Unsplash)",
+    "creator": "Ayush Design",
+    "sourceUrl": "https://unsplash.com/photos/light-beige-paper-texture-aWBT9CO386c",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Ayush Design on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 487677,
+    "optimisedFileSize": 44520,
+    "localPaths": [
+      "public/assets/paper/overlay-foxing.webp"
+    ],
+    "modifications": "Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha. Specks recoloured foxing brown #7A4E2C; tileable 1024px."
+  },
+  {
+    "name": "Ink blot and spatter on paper (Unsplash)",
+    "creator": "FIA YANG",
+    "sourceUrl": "https://unsplash.com/photos/35QSeYHlMr8",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by FIA YANG on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 339855,
+    "optimisedFileSize": 82502,
+    "localPaths": [
+      "public/assets/paper/overlay-ink-blot.webp"
+    ],
+    "modifications": "Upper blot and spatter cropped. Converted to a multiply-friendly overlay: darkness relative to the local paper level becomes alpha (paper white fully transparent), single stain colour, low-level noise removed, edges feathered; WebP with alpha. Ink colour #1B1712."
+  },
+  {
+    "name": "Scattered dark particles on a light background (Unsplash)",
+    "creator": "Linus Belanger",
+    "sourceUrl": "https://unsplash.com/photos/scattered-dark-particles-on-a-light-background-TfD8K-fChbA",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Linus Belanger on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 518854,
+    "optimisedFileSize": 10588,
+    "localPaths": [
+      "public/assets/paper/grain.webp"
+    ],
+    "modifications": "Centre square to 512px, dark specks to alpha (multiply-friendly), seamlessly tileable."
+  },
+  {
+    "name": "Dark surface with scratches and dust particles (Unsplash)",
+    "creator": "mehdi shafaei",
+    "sourceUrl": "https://unsplash.com/photos/scratched-black-surface-texture-TDqtIst6SNg",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by mehdi shafaei on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 883219,
+    "optimisedFileSize": 112650,
+    "localPaths": [
+      "public/assets/paper/grain-light.webp"
+    ],
+    "modifications": "Centre square to 512px, light dust and scratches to alpha (ivory colour, for dark screens with normal or screen blending), seamlessly tileable."
+  },
+  {
+    "name": "Ordnance Survey Old Series sheet 90, Southport (Formby and Sefton coast)",
+    "creator": "Great Britain. Ordnance Survey (Mudge, Colby et al.); scan via David Rumsey Map Collection / Internet Archive",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:90._Southport._(IA_dr_90-southport-6916094).jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "Ordnance Survey Old Series sheet 90 (Southport), 19th century, public domain, via Wikimedia Commons (scan: David Rumsey Map Collection)",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 31085731,
+    "optimisedFileSize": 273952,
+    "localPaths": [
+      "public/assets/ephemera/map-coast-os90.webp"
+    ],
+    "modifications": "3840px Commons thumbnail; cropped to the Formby Point, Altcar, Ince Blundell, Crosby and Sefton coast; resized to 890x1200; WebP q78."
+  },
+  {
+    "name": "Penny Black, block of four (1840)",
+    "creator": "William Wyon (engraved die); The Metropolitan Museum of Art 2002.236.1",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/211407",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of Assunta Sommella Peluso, Ada Peluso, and Romano I. Peluso, in memory of Ignazio Peluso, 2002 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 4373499,
+    "optimisedFileSize": 85136,
+    "localPaths": [
+      "public/assets/ephemera/stamp-penny-black.webp"
+    ],
+    "modifications": "Single stamp (B-D) cropped from the block, resized to 600px tall, WebP."
+  },
+  {
+    "name": "Two Penny Blue, block of four (1840)",
+    "creator": "William Wyon; The Metropolitan Museum of Art",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/211425",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of the Peluso family, 2002 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 517011,
+    "optimisedFileSize": 51478,
+    "localPaths": [
+      "public/assets/ephemera/stamp-twopenny-blue.webp"
+    ],
+    "modifications": "Single stamp (M-E) cropped, resized to 600px tall, WebP."
+  },
+  {
+    "name": "Penny Red-Brown, block of twelve (1841)",
+    "creator": "William Wyon; The Metropolitan Museum of Art",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/211423",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of the Peluso family, 2002 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 322644,
+    "optimisedFileSize": 15534,
+    "localPaths": [
+      "public/assets/ephemera/stamp-penny-red.webp"
+    ],
+    "modifications": "Single stamp (Q-I) cropped at native size (296x346; source scan is small), WebP."
+  },
+  {
+    "name": "Penny Red with black Maltese Cross cancellation (1841)",
+    "creator": "Charles and Frederick Heath (engravers); crop by User:WissensDurster",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penny_Red_Black_Maltese_Cross.png",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "Penny Red Black Maltese Cross, public domain, via Wikimedia Commons",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 2818667,
+    "optimisedFileSize": 110182,
+    "localPaths": [
+      "public/assets/ephemera/stamp-penny-red-maltese-cancel.webp"
+    ],
+    "modifications": "960px Commons thumbnail, white margin trimmed, resized to 600px, WebP."
+  },
+  {
+    "name": "Great Britain 1840 1d Mulready envelope postmarked Leicester 4 May 1840",
+    "creator": "Design: William Mulready; engraving: John Thompson (Smithsonian National Postal Museum)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Britain_1840_1d_Mulready_envelope_postmarked_Leicester_4_May_1840.jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "Mulready envelope postmarked Leicester 1840, public domain, via Wikimedia Commons (Smithsonian National Postal Museum)",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 1291617,
+    "optimisedFileSize": 18648,
+    "localPaths": [
+      "public/assets/ephemera/postmark-maltese-cross.webp"
+    ],
+    "modifications": "1920px Commons thumbnail; the red Maltese Cross cancellation lifted off the envelope (red-ink hue mask to alpha, single red #B03428), WebP with alpha."
+  },
+  {
+    "name": "Penny Black cover, first ever First Day Cover from 6th May 1840",
+    "creator": "General Post Office",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penny_Black_cover,_first_ever_First_Day_Cover_from_6th_May_1840.jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "Penny Black first day cover 1840, public domain, via Wikimedia Commons",
+    "permittedUsage": "Public domain: no copyright restrictions; free to use and modify.",
+    "originalFileSize": 784642,
+    "optimisedFileSize": 24108,
+    "localPaths": [
+      "public/assets/ephemera/cover-penny-black-1840.webp"
+    ],
+    "modifications": "1280px Commons thumbnail resized to 900px wide, WebP q78."
+  },
+  {
+    "name": "Benefit Ticket for Joe Miller (Theatre Royal, Drury Lane)",
+    "creator": "Samuel Ireland (etcher), after William Hogarth; The Metropolitan Museum of Art 17.3.2746",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/396306",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1917 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 3697434,
+    "optimisedFileSize": 78276,
+    "localPaths": [
+      "public/assets/ephemera/ticket-drury-lane.webp"
+    ],
+    "modifications": "Trimmed, resized to 600px wide, WebP."
+  },
+  {
+    "name": "Ladies' Ticket of Admission to the Annual Caledonian Ball (1824)",
+    "creator": "Asher Brown Durand; The Metropolitan Museum of Art 30.15.51",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/394439",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of Mrs. Frederic F. Durand, 1930 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 3035818,
+    "optimisedFileSize": 29798,
+    "localPaths": [
+      "public/assets/ephemera/ticket-caledonian-ball.webp"
+    ],
+    "modifications": "Trimmed, resized to 600px wide, WebP."
+  },
+  {
+    "name": "Christmas card: 'Buy my holly green and gay' (robin with holly cart, 1874)",
+    "creator": "Anonymous; The Metropolitan Museum of Art 1981.1138.838",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/768558",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of Mrs. Richard Riddell, 1981 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 1569167,
+    "optimisedFileSize": 45410,
+    "localPaths": [
+      "public/assets/ephemera/card-robin-holly.webp"
+    ],
+    "modifications": "Trimmed, resized to 600px wide, WebP."
+  },
+  {
+    "name": "Merry Christmas and Happy New Year (Christmas pudding), New Years 1890 series (N227)",
+    "creator": "Kinney Brothers Tobacco Company; The Met, Jefferson R. Burdick Collection",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/726900",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, The Jefferson R. Burdick Collection, Gift of Jefferson R. Burdick (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 170397,
+    "optimisedFileSize": 25916,
+    "localPaths": [
+      "public/assets/ephemera/card-christmas-pudding.webp"
+    ],
+    "modifications": "Trimmed, resized to 600px wide, WebP."
+  },
+  {
+    "name": "Happy New Year, Mr. Holly and Miss Mistletoe, New Years 1890 series (N227)",
+    "creator": "Kinney Brothers Tobacco Company; The Met, Jefferson R. Burdick Collection",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/726843",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, The Jefferson R. Burdick Collection, Gift of Jefferson R. Burdick (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 201750,
+    "optimisedFileSize": 31138,
+    "localPaths": [
+      "public/assets/ephemera/card-holly-mistletoe.webp"
+    ],
+    "modifications": "Trimmed, resized to 600px wide, WebP."
+  },
+  {
+    "name": "Chamberlain's key (gilt, 18th century)",
+    "creator": "Unknown maker; The Metropolitan Museum of Art 87.11.637",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/187104",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-11-30",
+    "attribution": "The Metropolitan Museum of Art, Gift of Henry G. Marquand, 1887 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 1885223,
+    "optimisedFileSize": 25766,
+    "localPaths": [
+      "public/assets/ephemera/key-gilt.webp"
+    ],
+    "modifications": "Cut out from the grey studio background (saturation mask, 1px feather), cropped, resized to 600px tall, WebP with alpha."
+  },
+  {
+    "name": "A bundle of twine on a white background (raffia knot) (Unsplash)",
+    "creator": "Jurga Ka",
+    "sourceUrl": "https://unsplash.com/photos/_l-bUC-1HqU",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-11-30",
+    "attribution": "Photo by Jurga Ka on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 231632,
+    "optimisedFileSize": 31784,
+    "localPaths": [
+      "public/assets/ephemera/twine-knot.webp"
+    ],
+    "modifications": "Cut out from the white background (saturation mask), cut ends faded out, resized to 600px wide, WebP with alpha."
   }
 ]

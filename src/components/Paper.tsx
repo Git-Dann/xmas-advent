@@ -77,7 +77,20 @@ export function Paper({ children, className, as: Tag = 'section', curl = 'right'
   const style = useMemo(() => {
     const r = rng(key + 'fox');
     const spots = Array.from({ length: 4 }, () => `${Math.round(r() * 90 + 5)}% ${Math.round(r() * 90 + 5)}%`);
+    // One real stain per sheet, chosen by its seed: coffee rings, a water mark, an ink blot or none.
+    const stains = ['coffee-rings', 'coffee-rings-2', 'water-stain', 'ink-blot', 'none', 'none'];
+    const stain = variant === 'ticket' ? 'none' : stains[Math.floor(r() * stains.length)]!;
+    const stainVars: Record<string, string> =
+      stain === 'none'
+        ? {}
+        : {
+            '--stain': `url('/assets/paper/overlay-${stain}.webp')`,
+            '--stain-pos': `${Math.round(r() * 80 + 10)}% ${Math.round(r() * 70 + 15)}%`,
+            '--stain-size': stain === 'water-stain' ? '70%' : stain === 'ink-blot' ? '22%' : '46%',
+            '--stain-turn': `${Math.round(r() * 360)}deg`,
+          };
     return {
+      ...stainVars,
       '--deckle': deckle(key, curl, variant === 'note' ? 4 : variant === 'ticket' ? 1.2 : 2.6),
       '--fox-1': spots[0],
       '--fox-2': spots[1],
