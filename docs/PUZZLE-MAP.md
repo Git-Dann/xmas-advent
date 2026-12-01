@@ -108,7 +108,7 @@ flowchart TD
 | 14 | The House We Built | house | street (code) | - | House Key, Address Label |
 | 15 | The Curator's Mistake | - | correction (compare) | University Record, 2010 | Intercepted Correction |
 | 16 | The Chloe Collection | - | sort (sorting) | - | Maroon Ornament |
-| 17 | The Incident | clues | conclusion (fields) | - | Incident Report PORCH/001 |
+| 17 | The Incident | grille | conclusion (fields) | - | Incident Report PORCH/001 |
 | 18 | Home | - | slots (evidence-slots) | Address Label, Maroon Ornament, University Record, 2010 | Home Seal, The First Little Mystery, The Second Little Mystery |
 | 19 | The First Little Mystery | - | birthday (date) | The First Little Mystery | reveals family-record-1:day-value |
 | 20 | The Junior Investigators | media | match (placement) | The First Little Mystery, The Second Little Mystery | Investigators' Dossier |

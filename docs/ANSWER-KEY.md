@@ -89,7 +89,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 17: The Incident
 
 - **conclusion** (fields): **who**: option id `w-3d`; **what**: option id `v-4c`; **object**: option id `b-1d` **or** text, any of: "Dan crashed into the porch door", "Crashed into the porch door", "Dan crashed into the porch", "Crashed into the porch", "Dan hit the porch door", "Hit the porch door", "Dan drove into the porch door", "Drove into the porch door", "He crashed into the porch door", "Dan crashed into my parents porch door", "Dan crashed into the porch door at my parents house"
-- Hints: (1) Exhibit C is someone you know very well. Exhibit B is the victim. (2) It involves Dan and your parents' porch door. It did not end well for the door. (3) Dan crashed into the porch door.
+- Hints: (1) The statement is not to be trusted, but the template is. Lay it over the statement. (2) Keep the little door at the top left, over the door printed on the statement. The windows show six words, one after another. (3) Dan crashed into the porch door.
 
 ## Day 18: Home
 

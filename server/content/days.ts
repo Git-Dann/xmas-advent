@@ -832,16 +832,28 @@ export const DAYS: DayContent[] = [
     chapter: 3,
     intro: [
       'The Curator has received a confidential report concerning an incident at your parents\' house.',
-      'Three exhibits were recovered from the scene. The conclusion of the report has been redacted. Please restore it.',
+      'The conclusion has been redacted. The subject\'s own statement is attached, and is not to be trusted. Folded inside it is a card with windows, like the one from the first drawer, but with a small door printed in the corner.',
     ],
-    objective: 'Study the three exhibits and rebuild the report\'s conclusion.',
+    objective: 'Find the truth inside the statement, then restore the report\'s conclusion.',
     scene: {
-      kind: 'clues',
-      clues: [
-        { title: 'Exhibit A', text: 'A porch.', glyph: 'porch' },
-        { title: 'Exhibit B', text: 'A door, no longer entirely the shape it used to be.', glyph: 'door' },
-        { title: 'Exhibit C', text: 'A man, extremely embarrassed.', glyph: 'man' },
-      ],
+      kind: 'grille',
+      startTurns: 2,
+      base: {
+        title: 'Statement of the subject',
+        mark: 'door',
+        rows: [
+          ['Statement', 'of', 'the', 'subject,', 'Dan.', 'Nothing'],
+          ['crashed.', 'I', 'simply', 'walked', 'into', 'the'],
+          ['evening', 'air.', 'The', 'light', 'by', 'the'],
+          ['porch', 'was', 'dim.', 'Anyone', 'could', 'have'],
+          ['misjudged', 'a', 'closed', 'door.', 'Case', 'closed.'],
+        ],
+      },
+      card: {
+        title: 'The reading template',
+        mark: 'door',
+        holes: [[1, 5], [2, 1], [2, 5], [3, 3], [4, 1], [5, 4]],
+      },
     },
     stages: [
       {
@@ -879,8 +891,8 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'Exhibit C is someone you know very well. Exhibit B is the victim.',
-      'It involves Dan and your parents\' porch door. It did not end well for the door.',
+      'The statement is not to be trusted, but the template is. Lay it over the statement.',
+      'Keep the little door at the top left, over the door printed on the statement. The windows show six words, one after another.',
       'Dan crashed into the porch door.',
     ],
     reveal: {

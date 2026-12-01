@@ -38,13 +38,21 @@ export function GrilleScene({ scene, onReady }: SceneProps<'grille'>) {
     if (lamp && laid) onReady();
   }, [lamp, laid, onReady]);
 
+  // A square card turns a quarter at a time; an oblong one can only be turned upside down.
+  const square = n === cols;
+  const words = scene.base.rows.some((row) => row.some((cell) => cell.length > 1));
   const holes = new Set(
     scene.card.holes.map(([r, c]) => {
       let h: [number, number] = [r - 1, c - 1];
-      for (let i = 0; i < turns % 4; i++) h = turn(h, n);
+      if (square) for (let i = 0; i < turns % 4; i++) h = turn(h, n);
+      else if (turns % 4 === 2) h = [n - 1 - h[0], cols - 1 - h[1]];
       return `${h[0]},${h[1]}`;
     }),
   );
+  const tracks = {
+    gridTemplateColumns: `9fr repeat(${cols}, ${82 / cols}fr) 9fr`,
+    gridTemplateRows: `9fr repeat(${n}, ${82 / n}fr) 9fr`,
+  };
 
   function readWindows() {
     if (!lamp) {
@@ -62,13 +70,16 @@ export function GrilleScene({ scene, onReady }: SceneProps<'grille'>) {
 
   return (
     <div className="grille-scene">
-      <div className={`grille-stage${lamp ? ' is-lit' : ''}${laid ? ' is-laid' : ''}`}>
+      <div
+        className={`grille-stage${lamp ? ' is-lit' : ''}${laid ? ' is-laid' : ''}${words ? ' is-words' : ''}`}
+        style={square ? undefined : { aspectRatio: `${cols} / ${n * (words ? 0.62 : 1)}` }}
+      >
         <div className="grille-base" role="img" aria-label={`${scene.base.title}${lamp ? '' : ', too dark to read'}`}>
           {scene.base.mark ? <span className="grille-mark grille-mark-base"><Mark kind={scene.base.mark} /></span> : null}
-          <div className="grille-cells" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }} aria-hidden="true">
+          <div className="grille-cells" style={tracks} aria-hidden="true">
             {scene.base.rows.flatMap((row, r) =>
               row.map((cell, c) => (
-                <span key={`${r}-${c}`} className={`grille-cell${laid && holes.has(`${r},${c}`) ? ' is-window' : ''}`}>
+                <span key={`${r}-${c}`} style={{ gridRow: r + 2, gridColumn: c + 2 }} className={`grille-cell${laid && holes.has(`${r},${c}`) ? ' is-window' : ''}`}>
                   {cell}
                 </span>
               )),
@@ -80,10 +91,7 @@ export function GrilleScene({ scene, onReady }: SceneProps<'grille'>) {
           {/* The card is drawn cell by cell, margin included, so its windows are truly see-through. */}
           <div
             className="grille-card-cells"
-            style={{
-              gridTemplateColumns: `9fr repeat(${cols}, ${82 / cols}fr) 9fr`,
-              gridTemplateRows: `9fr repeat(${n}, ${82 / n}fr) 9fr`,
-            }}
+            style={tracks}
           >
             {Array.from({ length: (n + 2) * (cols + 2) }, (_, i) => {
               const r = Math.floor(i / (cols + 2));
@@ -125,7 +133,7 @@ export function GrilleScene({ scene, onReady }: SceneProps<'grille'>) {
           variant="secondary"
           sound={null}
           onClick={() => {
-            setTurns((t) => t + 1);
+            setTurns((t) => t + (square ? 1 : 2));
             void audio.play('object.rotate');
           }}
         >

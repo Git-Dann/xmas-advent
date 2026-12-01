@@ -2282,7 +2282,6 @@
 .grille-card {
   position: absolute;
   inset: 0;
-  padding: 9%;
 }
 
 .grille-cells {
@@ -2733,4 +2732,30 @@
   color: #3b2a14;
   border-color: rgba(90, 60, 30, 0.35);
   background: rgba(255, 255, 255, 0.35);
+}
+
+/* A statement of words rather than letters: smaller, plainer type in each cell. */
+.grille-stage.is-words {
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: calc(36% + 24px);
+}
+
+.grille-stage.is-words.is-laid {
+  margin-bottom: 0;
+}
+
+.grille-stage.is-words .grille-cell {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: clamp(0.56rem, 2.4vw, 0.78rem);
+  color: #2b1d14;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.grille-stage.is-words .grille-base {
+  filter: none;
+  background-color: #e6d8ba;
 }
