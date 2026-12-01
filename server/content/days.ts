@@ -914,14 +914,14 @@ export const DAYS: DayContent[] = [
     chapter: 3,
     intro: [
       'Deep in the Archive is a third lock, and it is different. It has no wheels at all, only three empty slots.',
-      'Their labels are written in holiday code. The Curator says you know the rule by now, and that your seals will tell you the rest.',
+      'Their labels are written in holiday code, but the tag tied to this lock reads a little differently. The Curator says you will know what to do.',
     ],
     objective: 'Bring each label home, then fill its slot with the right evidence, or type what that evidence shows.',
     scene: {
       kind: 'cipher',
       title: 'The third lock',
-      lines: ['First slot: YJGTG VJG HKTUV FQQT YCU', 'Second slot: VJG EQNQWT VJCV KU PGXGT ECMG', 'Third slot: YJGP VJG HKTUV UVCT YCU FTCYP'],
-      note: 'Move back once for every seal you hold.',
+      lines: ['First slot: UFCPC RFC DGPQR BMMP UYQ', 'Second slot: RFC AMJMSP RFYR GQ LCTCP AYIC', 'Third slot: UFCL RFC DGPQR QRYP UYQ BPYUL'],
+      note: 'This lock was coded the other way. Move forward once for every seal you hold.',
     },
     stages: [
       {
@@ -929,14 +929,14 @@ export const DAYS: DayContent[] = [
         id: 'slots',
         prompt: 'Fill each slot.',
         slots: [
-          { id: 's-1', label: 'First slot', hint: 'YJGTG VJG HKTUV FQQT YCU' },
-          { id: 's-2', label: 'Second slot', hint: 'VJG EQNQWT VJCV KU PGXGT ECMG' },
-          { id: 's-3', label: 'Third slot', hint: 'YJGP VJG HKTUV UVCT YCU FTCYP' },
+          { id: 's-1', label: 'First slot', hint: 'UFCPC RFC DGPQR BMMP UYQ' },
+          { id: 's-2', label: 'Second slot', hint: 'RFC AMJMSP RFYR GQ LCTCP AYIC' },
+          { id: 's-3', label: 'Third slot', hint: 'UFCL RFC DGPQR QRYP UYQ BPYUL' },
         ],
       },
     ],
     hints: [
-      'The labels are in holiday code. You hold two seals, so move each letter back two places, as on Day 13.',
+      'The labels are in holiday code, coded the other way this time. You hold two seals, so turn the ring two steps on, not back.',
       'They read WHERE THE FIRST DOOR WAS, THE COLOUR THAT IS NEVER CAKE, and WHEN THE FIRST STAR WAS DRAWN. That last star is on a record from Day 2.',
       'The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).',
     ],

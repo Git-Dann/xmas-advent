@@ -7,7 +7,7 @@ import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
-import { CipherWheel } from '../components/CipherWheel';
+import { CipherWheel, decodeLine, ringLabel, shiftUnder } from '../components/CipherWheel';
 import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
 import { HouseDrawing } from './HouseDrawing';
@@ -524,27 +524,48 @@ function SealsHeld() {
 
 /** Holiday code: the encoded lines, the instruction tag, and the cipher wheel to read them with. */
 function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
+  const [k, setK] = useState(0);
   useEffect(() => {
     onReady();
   }, [onReady]);
+  const under = shiftUnder(k);
   return (
     <div className="cipher-scene">
-      <Paper variant="ticket" seed={`cipher-${scene.title}`} curl="none" className="cipher-lines" label={scene.title}>
-        <p className="cipher-title">{scene.title}</p>
-        {scene.lines.map((line, i) => <p key={i} className="cipher-line">{line}</p>)}
-      </Paper>
-      {scene.note ? (
-        <div className="luggage-tag-wrap">
-          <div className="luggage-tag">
-            <span className="luggage-tag-hole" aria-hidden="true" />
-            <p className="luggage-tag-text">{scene.note}</p>
+      <div className="cipher-desk">
+        <Paper variant="ticket" seed={`cipher-${scene.title}`} curl="none" className="cipher-lines" label={scene.title}>
+          <p className="cipher-title">
+            {scene.title}
+            <span className="cipher-title-state">{k === 0 ? 'as written' : `read through the wheel, ${ringLabel(k)}`}</span>
+          </p>
+          <div aria-live="polite">
+            {scene.lines.map((line, i) => {
+              const d = decodeLine(line, k, under);
+              return (
+                <p key={i} className="cipher-line">
+                  {d.label ? <span className="cipher-readout-label">{d.label}</span> : null}
+                  {d.text}
+                </p>
+              );
+            })}
           </div>
-          <img className="luggage-tag-twine" src="/assets/ephemera/twine-knot.webp" alt="" aria-hidden="true" />
-        </div>
-      ) : null}
-      <SealsHeld />
-      <p className="cipher-instruction">Turn the inner ring. The lines under the wheel change as you turn it.</p>
-      <CipherWheel lines={scene.lines} />
+        </Paper>
+        {scene.note ? (
+          <div className="cipher-clues">
+            <div className="luggage-tag-wrap">
+              <div className="luggage-tag">
+                <span className="luggage-tag-hole" aria-hidden="true" />
+                <p className="luggage-tag-text">{scene.note}</p>
+              </div>
+              <img className="luggage-tag-twine" src="/assets/ephemera/twine-knot.webp" alt="" aria-hidden="true" />
+            </div>
+            <SealsHeld />
+          </div>
+        ) : null}
+      </div>
+      <div className="cipher-bench">
+        <CipherWheel lines={scene.lines} onTurn={setK} />
+        <p className="cipher-instruction">Turn the ring either way and watch the card change.</p>
+      </div>
     </div>
   );
 }

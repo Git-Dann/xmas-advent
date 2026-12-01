@@ -94,7 +94,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 18: Home
 
 - **slots** (evidence-slots): **s-1**: evidence "Address Label" or "House Key", or text, any of: "Foxglove Way", "Foxglove"; **s-2**: evidence "Maroon Ornament", or text, any of: "Maroon"; **s-3**: evidence "University Record, 2010" or "Intercepted Correction", or exact digits "2010" (leading zeros matter)
-- Hints: (1) The labels are in holiday code. You hold two seals, so move each letter back two places, as on Day 13. (2) They read WHERE THE FIRST DOOR WAS, THE COLOUR THAT IS NEVER CAKE, and WHEN THE FIRST STAR WAS DRAWN. That last star is on a record from Day 2. (3) The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).
+- Hints: (1) The labels are in holiday code, coded the other way this time. You hold two seals, so turn the ring two steps on, not back. (2) They read WHERE THE FIRST DOOR WAS, THE COLOUR THAT IS NEVER CAKE, and WHEN THE FIRST STAR WAS DRAWN. That last star is on a record from Day 2. (3) The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).
 
 ## Day 19: The First Little Mystery
 

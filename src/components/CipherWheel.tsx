@@ -1,23 +1,30 @@
-import { useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { audio } from '../audio/engine';
 
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const STEP = 360 / 26;
 
-/**
- * The cipher wheel: two alphabets, one inside the other. The outer ring is fixed; the inner ring
- * turns. With the inner ring turned k steps back, each outer letter sits over the letter k places
- * before it. It never decodes for the player: she reads across the rings herself.
- */
 /** Shift a coded line back by k, keeping any "Label: " prefix and punctuation as written. */
-function decodeLine(line: string, k: number, under: (l: string) => string) {
+export function decodeLine(line: string, k: number, under: (l: string) => string) {
   const m = /^([^:]+:\s)(.*)$/.exec(line);
   const label = m ? m[1]! : '';
   const body = m ? m[2]! : line;
   return { label, text: body.replace(/[A-Za-z]/g, (ch) => under(ch.toUpperCase())) };
 }
 
-export function CipherWheel({ lines }: { lines?: string[] }) {
+/** How far the inner ring is turned, in words: "2 back", "2 on" or "0". */
+export function ringLabel(k: number) {
+  return k === 0 ? 'not turned' : k <= 13 ? `${k} ${k === 1 ? 'step' : 'steps'} back` : `${26 - k} ${26 - k === 1 ? 'step' : 'steps'} on`;
+}
+
+export const shiftUnder = (k: number) => (letter: string) => ABC[(ABC.indexOf(letter) - k + 26) % 26]!;
+
+/**
+ * The cipher wheel: two alphabets, one inside the other. The outer ring is fixed; the inner ring
+ * turns either way. With the ring turned k steps back, each outer letter sits over the letter k
+ * places before it. With `onTurn`, the scene shows the coded lines changing itself.
+ */
+export function CipherWheel({ lines, onTurn }: { lines?: string[]; onTurn?: (k: number) => void }) {
   const [steps, setSteps] = useState(0);
   const [query, setQuery] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
@@ -25,7 +32,11 @@ export function CipherWheel({ lines }: { lines?: string[] }) {
   const id = useId();
 
   const k = ((steps % 26) + 26) % 26;
-  const under = (letter: string) => ABC[(ABC.indexOf(letter) - k + 26) % 26]!;
+  const under = shiftUnder(k);
+
+  useEffect(() => {
+    onTurn?.(k);
+  }, [k, onTurn]);
 
   function turnBy(delta: number) {
     setSteps((s) => s + delta);
@@ -86,15 +97,15 @@ export function CipherWheel({ lines }: { lines?: string[] }) {
           <circle cx="110" cy="46" r="2.4" className="cipher-inner-pip" />
         </g>
         <circle cx="110" cy="110" r="40" className="cipher-hub" />
-        <text x="110" y="106" textAnchor="middle" className="cipher-hub-count">{k}</text>
-        <text x="110" y="120" textAnchor="middle" className="cipher-hub-label">BACK</text>
+        <text x="110" y="106" textAnchor="middle" className="cipher-hub-count">{k <= 13 ? k : 26 - k}</text>
+        <text x="110" y="120" textAnchor="middle" className="cipher-hub-label">{k === 0 ? '' : k <= 13 ? 'BACK' : 'ON'}</text>
       </svg>
-      <p className="cipher-status" aria-live="polite">Inner ring turned {k} {k === 1 ? 'step' : 'steps'} back.</p>
+      <p className="cipher-status" aria-live="polite">Inner ring {ringLabel(k)}.</p>
       <div className="cipher-buttons">
         <button type="button" className="btn btn-secondary btn-small" onClick={() => turnBy(1)}>Turn back one step</button>
         <button type="button" className="btn btn-secondary btn-small" onClick={() => turnBy(-1)}>Turn on one step</button>
       </div>
-      {lines?.length ? (
+      {lines?.length && !onTurn ? (
         <div className="cipher-readout" aria-live="polite">
           <p className="cipher-readout-title">Read through the wheel</p>
           {lines.map((line, i) => {
@@ -107,7 +118,7 @@ export function CipherWheel({ lines }: { lines?: string[] }) {
             );
           })}
         </div>
-      ) : (
+      ) : onTurn ? null : (
         <div className="cipher-lookup">
           <label className="field-label" htmlFor={id}>Copy any coded words here to read them through the wheel</label>
           <textarea

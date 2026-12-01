@@ -3385,3 +3385,39 @@ html.reduce-motion .house-drawing-flip {
   text-align: center;
   color: rgba(244, 235, 221, 0.85);
 }
+
+/* Holiday code layout: the card and its clues on one side, the wheel on the other (wide screens). */
+.cipher-scene {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cipher-desk,
+.cipher-bench {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.cipher-clues {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.cipher-title-state {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #7a2232;
+}
+
+@media (min-width: 900px) {
+  .cipher-scene {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
