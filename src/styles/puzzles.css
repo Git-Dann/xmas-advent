@@ -3078,3 +3078,75 @@
   font-family: 'Special Elite', ui-monospace, monospace;
   letter-spacing: 0.06em;
 }
+
+/* The luggage tag: card stock, a reinforced punched hole and a real twine knot through it. */
+.luggage-tag-wrap {
+  position: relative;
+  width: min(100% - 40px, 420px);
+  margin: var(--s-2) 0 0 40px;
+  justify-self: center;
+  rotate: -1.2deg;
+}
+
+.luggage-tag {
+  position: relative;
+  width: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-4) 74px;
+  color: #2b1d14;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.24) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #e7d6b2;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 calc(100% - 30px), 0 30px);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.luggage-tag-hole {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #13211a 0 6px, #c9b088 6.5px 10px, rgba(90, 60, 30, 0.45) 10.5px, transparent 11px);
+}
+
+.luggage-tag-twine {
+  position: absolute;
+  left: -46px;
+  top: 50%;
+  width: 96px;
+  height: auto;
+  margin-top: -20px;
+  rotate: -8deg;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luggage-tag-text {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+.seals-held {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+}
+
+.seals-held-title {
+  margin: 0;
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.seals-held-row {
+  display: flex;
+  gap: var(--s-3);
+}

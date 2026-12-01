@@ -5,6 +5,7 @@ import { Glyph } from '../components/Glyph';
 import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
+import { useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
 import { CipherWheel } from '../components/CipherWheel';
 import { FoldScene } from './FoldScene';
@@ -515,6 +516,21 @@ export function Scene({ scene, onReady, ready }: { scene: SceneSpec; onReady: ()
   }
 }
 
+/** The chapter seals the player holds right now, so the holiday-code key can be counted in place. */
+function SealsHeld() {
+  const { calendar } = useGame();
+  if (!calendar) return null;
+  const held = (['star', 'moon', 'home', 'heart'] as const).filter((k) => calendar.chapterSeals[k]);
+  return (
+    <div className="seals-held" role="group" aria-label={`Seals in your keeping: ${held.length}`}>
+      <p className="seals-held-title">Seals in your keeping</p>
+      <div className="seals-held-row">
+        {held.map((k) => <Seal key={k} kind={k} size={58} label={`${k[0]!.toUpperCase()}${k.slice(1)} seal`} />)}
+      </div>
+    </div>
+  );
+}
+
 /** Holiday code: the encoded lines, the instruction tag, and the cipher wheel to read them with. */
 function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
   useEffect(() => {
@@ -527,10 +543,15 @@ function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
         {scene.lines.map((line, i) => <p key={i} className="cipher-line">{line}</p>)}
       </Paper>
       {scene.note ? (
-        <Paper variant="note" seed={`cipher-note-${scene.title}`} curl="none" tilt={-1.5} className="cipher-note">
-          <p>{scene.note}</p>
-        </Paper>
+        <div className="luggage-tag-wrap">
+          <div className="luggage-tag">
+            <span className="luggage-tag-hole" aria-hidden="true" />
+            <p className="luggage-tag-text">{scene.note}</p>
+          </div>
+          <img className="luggage-tag-twine" src="/assets/ephemera/twine-knot.webp" alt="" aria-hidden="true" />
+        </div>
       ) : null}
+      <SealsHeld />
       <p className="cipher-instruction">Turn the inner ring. The lines under the wheel change as you turn it.</p>
       <CipherWheel lines={scene.lines} />
     </div>
