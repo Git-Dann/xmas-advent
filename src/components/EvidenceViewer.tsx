@@ -97,38 +97,16 @@ export function EvidenceViewer({ id, onClose }: { id: string | null; onClose: ()
   );
 }
 
-/** A small gold ring with a single stone, drawn in code (a puzzle graphic, not artwork). */
-function RingDrawing() {
-  return (
-    <svg className="ring-drawing" viewBox="0 0 120 110" aria-hidden="true">
-      <defs>
-        <linearGradient id="ring-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f7e2a4" />
-          <stop offset="0.45" stopColor="#c99a3c" />
-          <stop offset="0.7" stopColor="#8a6420" />
-          <stop offset="1" stopColor="#e7c777" />
-        </linearGradient>
-        <linearGradient id="ring-stone" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.5" stopColor="#d9e6ef" />
-          <stop offset="1" stopColor="#9fb4c4" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="70" rx="38" ry="30" fill="none" stroke="url(#ring-gold)" strokeWidth="9" />
-      <ellipse cx="60" cy="70" rx="38" ry="30" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" transform="translate(-1 -2)" />
-      <path d="M48 40 L54 30 L66 30 L72 40 L60 50 Z" fill="url(#ring-stone)" stroke="#6f7f8c" strokeWidth="1" />
-      <path d="M54 30 L60 40 L66 30 M48 40 L72 40 M60 40 L60 50" fill="none" stroke="rgba(90,110,125,0.6)" strokeWidth="0.8" />
-      <path d="M50 42 L46 46 L74 46 L70 42" fill="url(#ring-gold)" />
-    </svg>
-  );
-}
-
 function Face({ face, layers, detail, which, hidden }: { face: EvidenceFace; layers: EvidenceDetail['layers']; detail: EvidenceDetail; which: 'front' | 'back'; hidden: boolean }) {
   return (
     <div className={`evidence-face face-${which}`} aria-hidden={hidden}>
       {detail.kind === 'seal' && which === 'front' ? <Seal kind={detail.glyph ?? 'star'} size={120} /> : null}
       {detail.kind === 'key' && detail.id === 'christmas-key' && which === 'front' ? <div className="gold-key" aria-hidden="true"><Glyph name="key" size={96} /></div> : null}
-      {detail.id === 'ring-token' && which === 'front' ? <RingDrawing /> : null}
+      {which === 'front' && !face.image && !face.mediaUrl && detail.kind !== 'seal' && detail.id !== 'christmas-key' ? (
+        <span className="evidence-emblem" aria-hidden="true">
+          <Glyph name={detail.glyph ?? 'note'} size={54} />
+        </span>
+      ) : null}
       {face.heading ? <h3 className="evidence-heading">{face.heading}</h3> : null}
       {face.image ? <img className="evidence-image" src={face.image} alt={face.imageAlt ?? ''} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
       {face.fields?.length ? (
