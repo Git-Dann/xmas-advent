@@ -959,3 +959,39 @@
 .door-cell-25 .door .door-number {
   color: #3a2810;
 }
+
+/* Victorian cards fanned on the mantelpiece below the letter: quiet decoration, not a focal point. */
+.christmas-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  margin: var(--s-5) auto var(--s-3);
+  max-width: 460px;
+  padding: 0 var(--s-3);
+}
+
+.christmas-cards img {
+  width: 34%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+  filter: sepia(0.15) saturate(0.9);
+}
+
+.christmas-cards img:nth-child(1) {
+  rotate: -7deg;
+  margin-right: -4%;
+  translate: 0 6px;
+}
+
+.christmas-cards img:nth-child(2) {
+  z-index: 1;
+  width: 38%;
+}
+
+.christmas-cards img:nth-child(3) {
+  rotate: 6deg;
+  margin-left: -4%;
+  translate: 0 8px;
+}

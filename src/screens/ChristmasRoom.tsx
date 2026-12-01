@@ -61,6 +61,12 @@ export function ChristmasRoom() {
         ) : null}
         {finale.closing ? <p className="christmas-closing"><Glyph name="gift" size={26} /> {finale.closing}</p> : null}
       </Paper>
+      {/* Three Victorian Christmas cards on the mantelpiece (public-domain scans, see the asset register). */}
+      <div className="christmas-cards" aria-hidden="true">
+        <img src="/assets/ephemera/card-christmas-pudding.webp" alt="" loading="lazy" />
+        <img src="/assets/ephemera/card-robin-holly.webp" alt="" loading="lazy" />
+        <img src="/assets/ephemera/card-holly-mistletoe.webp" alt="" loading="lazy" />
+      </div>
       <p className="christmas-after muted">Every memory in the collection is still here. <Link to="/archive">Open the Archive</Link> or <Link to="/">walk back through the village</Link> whenever you like.</p>
     </div>
   );

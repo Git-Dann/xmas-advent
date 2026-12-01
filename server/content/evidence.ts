@@ -261,6 +261,12 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'honeymoon-postcard', title: 'Honeymoon Postcard', kind: 'photo', day: 13, glyph: 'sun', mediaSlot: 'honeymoon-photo',
     description: 'Florida. Filed under "happiest".',
     front: { heading: 'Greetings from Florida', lines: ['Universal Studios.', 'No cares at all.'] },
+    back: {
+      heading: 'Reverse',
+      lines: ['Posted home, with a stamp in the corner and no message at all. There was nothing to add.'],
+      image: '/assets/ephemera/stamp-twopenny-blue.webp',
+      imageAlt: 'A blue postage stamp',
+    },
   },
   {
     id: 'house-key', title: 'House Key', kind: 'key', day: 14, glyph: 'key',
