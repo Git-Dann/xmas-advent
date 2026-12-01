@@ -56,7 +56,9 @@ export type StageSpec =
   | { kind: 'evidence-slots'; id: string; prompt: string; slots: { id: string; label: string; hint: string; inputMode?: 'text' | 'numeric' }[] }
   | { kind: 'key'; id: string; prompt: string }
   /** Thread a path across a grid, one orthogonal step at a time, from a fixed start cell. */
-  | { kind: 'grid'; id: string; prompt: string; rows: number; cols: number; start: string; cells: GridCellSpec[] };
+  | { kind: 'grid'; id: string; prompt: string; rows: number; cols: number; start: string; cells: GridCellSpec[] }
+  /** A cube face of lettered tiles (served scrambled, row by row); rows and columns slide with wrap-around. */
+  | { kind: 'twist'; id: string; prompt: string; size: number; tiles: OptionSpec[] };
 
 export interface GridCellSpec {
   id: string;

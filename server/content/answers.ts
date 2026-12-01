@@ -85,7 +85,20 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
       },
     },
   },
-  19: { birthday: { type: 'date', day: 1, month: 12 } },
+  19: {
+    cube: {
+      type: 'any',
+      of: [
+        { type: 'sequence', items: ['D', 'A', 'Y', 'O', 'N', 'E', 'D', 'E', 'C'], compare: 'text' },
+        { type: 'sequence', items: ['D', 'A', 'Y', 'D', 'E', 'C', 'O', 'N', 'E'], compare: 'text' },
+        { type: 'sequence', items: ['O', 'N', 'E', 'D', 'A', 'Y', 'D', 'E', 'C'], compare: 'text' },
+        { type: 'sequence', items: ['O', 'N', 'E', 'D', 'E', 'C', 'D', 'A', 'Y'], compare: 'text' },
+        { type: 'sequence', items: ['D', 'E', 'C', 'D', 'A', 'Y', 'O', 'N', 'E'], compare: 'text' },
+        { type: 'sequence', items: ['D', 'E', 'C', 'O', 'N', 'E', 'D', 'A', 'Y'], compare: 'text' },
+      ],
+    },
+    birthday: { type: 'date', day: 1, month: 12 },
+  },
   20: { match: { type: 'mapping', map: { 'slot-o': 'inv-a', 'slot-g': 'inv-b' } } },
   21: { birthday: { type: 'date', day: 30, month: 9 } },
   22: {

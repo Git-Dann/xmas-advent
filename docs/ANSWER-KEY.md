@@ -98,8 +98,9 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 19: The First Little Mystery
 
+- **cube** (twist): in order: D → A → Y → O → N → E → D → E → C **or** in order: D → A → Y → D → E → C → O → N → E **or** in order: O → N → E → D → A → Y → D → E → C **or** in order: O → N → E → D → E → C → D → A → Y **or** in order: D → E → C → D → A → Y → O → N → E **or** in order: D → E → C → O → N → E → D → A → Y
 - **birthday** (date): day 1, month 12 (structured, or text such as "1/12")
-- Hints: (1) Oliver's family record is in the Archive. (2) It is the very first day of a very important month. This calendar may have been designed around it. (3) 1 December.
+- Hints: (1) Every row should be a three-letter word. One row already is, but it is not one of the three you need. (2) The words are DAY, ONE and DEC. It takes only three slides. (3) Slide the top row right once, the right-hand column up once, and the middle row left once: DAY ONE DEC. Oliver arrived on 1 December.
 
 ## Day 20: The Junior Investigators
 
