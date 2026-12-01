@@ -490,7 +490,12 @@
 }
 
 .dialog-paper {
-  background-color: var(--ivory);
+  background-color: #efe3c8;
+  background-image:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.24) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.35), rgba(241, 230, 208, 0.35)),
+    url('/assets/paper/letter-yellowed.webp');
+  background-size: 100% 100%, cover, cover;
   color: var(--ink);
 }
 
@@ -648,20 +653,28 @@
   align-items: center;
   gap: var(--s-2);
   min-height: var(--touch);
-  padding: 0 var(--s-3);
+  padding: 0 var(--s-3) 0 26px;
   border: 0;
-  border-radius: var(--r-2);
-  background: var(--ivory);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.92rem;
+  border-radius: 0;
+  /* A luggage tag: card stock, a punched hole and a clipped point. */
+  background:
+    radial-gradient(circle at 13px 50%, #142019 0 3.5px, rgba(80, 55, 25, 0.5) 4px, transparent 5px),
+    url('/assets/paper/card-stock.webp') center / 260px,
+    #e9dcc1;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+  color: #2b1d14;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: var(--shadow-1);
-  transition: transform var(--t-press), box-shadow var(--t-ui);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  transition: transform var(--t-press), filter var(--t-ui);
 }
 
 .evidence-chip:hover {
-  box-shadow: var(--shadow-1), 0 0 0 2px var(--gold);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 1.5px var(--gold));
 }
 
 .evidence-chip:active {

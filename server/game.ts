@@ -164,7 +164,8 @@ async function openDay(ctx: GameContext, def: DayContent): Promise<void> {
 export function summarise(id: string): EvidenceSummary | null {
   const def = getEvidence(id);
   if (!def) return null;
-  return { id: def.id, title: def.title, kind: def.kind, day: def.day, ...(def.glyph ? { glyph: def.glyph } : {}) };
+  const thumb = def.thumb ?? def.front.image;
+  return { id: def.id, title: def.title, kind: def.kind, day: def.day, ...(def.glyph ? { glyph: def.glyph } : {}), ...(thumb ? { thumb } : {}) };
 }
 
 async function mediaForSlot(env: Env, slot: string): Promise<{ id: string; content_type: string; caption: string | null }[]> {

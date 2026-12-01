@@ -1804,13 +1804,19 @@
   align-items: center;
   gap: var(--s-2);
   min-height: 52px;
-  padding: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-3) var(--s-2) 28px;
   border: 0;
-  border-radius: var(--r-2);
-  background: #fffaf0;
-  color: var(--ink);
-  font-weight: 650;
-  box-shadow: 0 0 0 1px rgba(122, 95, 43, 0.35), var(--shadow-1);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 14px 50%, rgba(60, 40, 20, 0.75) 0 3.5px, rgba(80, 55, 25, 0.4) 4px, transparent 5px),
+    url('/assets/paper/card-stock.webp') center / 260px,
+    #efe5d0;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  color: #2b1d14;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  filter: drop-shadow(0 2px 3px rgba(60, 35, 10, 0.35));
   cursor: pointer;
 }
 
@@ -2676,6 +2682,54 @@
 
 .tool-open {
   margin-top: var(--s-2);
+}
+
+/* Archive tools: kept on an aged card, like everything else in the collection. */
+.tool-list .tool {
+  color: #2b1d14;
+  border-radius: 2px;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.22) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #eadcc0;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* The cipher wheel on paper: ink-coloured controls rather than the dark-page palette. */
+.tool-list .tool .cipher-status,
+.tool-list .tool .field-label,
+.tool-list .tool .cipher-lookup-result {
+  color: #3b2a14;
+}
+
+.tool-list .tool .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tool-list .tool .cipher-lookup-input {
+  color: #2b1d14;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(90, 60, 30, 0.45);
+}
+
+.tool-list .tool .muted {
+  color: #5a4632;
+}
+
+.tool-list .tool svg {
+  color: #7a2232;
+}
+
+.tool-list .tool .tool-title {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.15rem;
+}
+
+.tool-list .tool-open summary {
+  color: #7a2232;
 }
 
 .tool-open summary {

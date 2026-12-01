@@ -166,6 +166,8 @@ export interface EvidenceSummary {
   kind: EvidenceKind;
   day: number;
   glyph?: string;
+  /** Public image of the object, for the Archive card (no secrets: a picture of the thing). */
+  thumb?: string;
 }
 
 export type EvidenceAction = 'rotate' | 'turn' | 'zoom' | 'inspect' | 'overlay' | 'reveal' | 'listen' | 'combine';

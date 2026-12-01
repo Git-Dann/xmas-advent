@@ -288,11 +288,18 @@
   display: grid;
   place-items: center;
   border-radius: var(--arch);
+  /* Painted planks over real wood grain, with a raised panel and a worn edge. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.28)),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 18%, rgba(0, 0, 0, 0.16) 18% 19%),
-    #24432f;
-  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.25);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.3)),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 18%, rgba(0, 0, 0, 0.22) 18% 18.8%, rgba(255, 255, 255, 0.05) 18.8% 19.4%),
+    image-set(url('/assets/textures/wood-table.webp') type('image/webp'), url('/assets/textures/wood-table.jpg') type('image/jpeg')) center / 220px,
+    #2a4a34;
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow:
+    inset 0 -10px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.035),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.22);
   transform-origin: left center;
   transition: transform var(--t-object) var(--ease-out), background var(--t-ui);
   backface-visibility: hidden;
@@ -313,11 +320,19 @@
 
 .door-number {
   margin-top: -14%;
+  min-width: 2.1em;
+  padding: 0.18em 0.42em 0.12em;
+  border-radius: 999px;
+  /* A small brass plate, engraved. */
+  background: linear-gradient(160deg, #f3dca0, #c59b4f 45%, #8e6a2c 80%, #d6b56d);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 6.2vw, 2rem);
-  font-weight: 600;
+  font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+  font-weight: 700;
   line-height: 1;
-  color: var(--ivory);
+  text-align: center;
+  color: #3a2810;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
   font-variant-numeric: lining-nums;
 }
 
@@ -474,8 +489,7 @@
 
 .door-cell-25 .door-number {
   margin-top: 0;
-  font-size: clamp(2.1rem, 8vw, 2.7rem);
-  color: var(--gold);
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
 }
 
 .door-key {
@@ -622,13 +636,48 @@
   color: var(--ink-soft);
 }
 
-.evidence-card.kind-seal {
-  background: radial-gradient(circle at 50% 35%, #2b4d3f, #13241d);
-  color: var(--ivory);
+/* Archive cards: aged catalogue cards, each with a typed accession stamp. */
+.evidence-card {
+  border-radius: 2px;
+  background-color: #eadcc0;
+  background-image:
+    radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.26) 100%),
+    url('/assets/paper/card-stock.webp');
+  background-size: 100% 100%, 320px;
+  background-blend-mode: normal, multiply;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  clip-path: polygon(0 1px, 18% 0, 41% 1.5px, 66% 0, 87% 1px, 100% 0, calc(100% - 1px) 32%, 100% 68%, calc(100% - 1.5px) 100%, 72% calc(100% - 1px), 47% 100%, 21% calc(100% - 1.5px), 0 100%, 1px 61%, 0 28%);
 }
 
-.evidence-card.kind-seal .evidence-card-day {
-  color: var(--mist);
+.evidence-card-art {
+  min-height: 72px;
+}
+
+.evidence-card-thumb {
+  max-width: 96px;
+  max-height: 72px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.25) contrast(1.05);
+}
+
+.evidence-card-title {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-weight: 400;
+  color: #2b1d14;
+}
+
+.evidence-card-day {
+  margin-top: 2px;
+  padding: 1px 6px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  color: #7a2232;
+  border: 1px solid rgba(122, 34, 50, 0.55);
+  border-radius: 2px;
+  rotate: -3deg;
+  opacity: 0.85;
 }
 
 /* ---------- Vault ---------- */
@@ -895,4 +944,18 @@
 
 .christmas-letter .sheet-body {
   padding: var(--s-6) var(--s-5) var(--s-7);
+}
+
+/* Doors not yet open keep a tarnished plate; today's and finished doors shine. */
+.door.is-future .door-number,
+.door.is-locked .door-number {
+  color: #3a2810;
+  filter: saturate(0.35) brightness(0.5);
+}
+
+.door.is-available .door-number,
+.door.is-in_progress .door-number,
+.door.is-complete .door-number,
+.door-cell-25 .door .door-number {
+  color: #3a2810;
 }

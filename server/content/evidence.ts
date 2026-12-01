@@ -25,6 +25,8 @@ export interface EvidenceDef {
   layers?: LayerDef[];
   /** Media slot that, when uploaded by the admin, attaches to this evidence. */
   mediaSlot?: string;
+  /** Picture for the Archive card; defaults to the front image. */
+  thumb?: string;
 }
 
 export const EVIDENCE: EvidenceDef[] = [
