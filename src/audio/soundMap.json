@@ -209,7 +209,6 @@
   "evidence.collect": {
     "channel": "narrative",
     "files": [
-      "/assets/audio/cues/chime-1.m4a",
       "/assets/audio/cues/collect-1.m4a",
       "/assets/audio/cues/collect-2.m4a",
       "/assets/audio/cues/mk-wood-chime-1.m4a"

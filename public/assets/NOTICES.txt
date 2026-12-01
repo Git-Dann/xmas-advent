@@ -120,7 +120,6 @@ SOFTWARE.
 - "Closing an old door" by ezwa (Public domain), https://commons.wikimedia.org/wiki/File:Closing_an_old_door.ogg -> /assets/audio/fx/door-close-1.m4a
 - "Door handle creaking" by stephan (Public domain), https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg -> /assets/audio/fx/door-handle-1.m4a
 - "Watch tick" by Marble Toast (CC0), https://commons.wikimedia.org/wiki/File:Watch_tick.ogg -> /assets/audio/fx/dial-tick-4.m4a
-- "Chime" by Walechon24 (CC0), https://commons.wikimedia.org/wiki/File:Chime.wav -> /assets/audio/cues/chime-1.m4a
 - "Chime (1) Sample" by UnKnownrNone (CC0), https://commons.wikimedia.org/wiki/File:Chime_(1)_Sample.wav -> /assets/audio/cues/chime-2.m4a
 - "Windglockenspiel.Koshi" by Membeth. (CC0), https://commons.wikimedia.org/wiki/File:Windglockenspiel.Koshi.ogg -> /assets/audio/cues/wind-chime-1.m4a
 - "Stille Nacht" by unbekannt, tot seit über 70 Jahren (Public domain), https://commons.wikimedia.org/wiki/File:Stille_Nacht.ogg -> /assets/audio/cues/finale-music-box-1.m4a

@@ -731,18 +731,26 @@
   padding: var(--s-5);
   border-radius: var(--r-1);
   color: var(--ink);
-  background-color: var(--ivory);
-  background-image: linear-gradient(rgba(244, 235, 221, 0.8), rgba(244, 235, 221, 0.8)),
-    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
-  background-size: cover, 512px;
-  box-shadow: var(--shadow-paper);
+  --face-paper: url('/assets/paper/letter-yellowed.webp');
+  background-color: #efe3c8;
+  background-image:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.28) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.35), rgba(241, 230, 208, 0.35)),
+    var(--face-paper);
+  background-size: 100% 100%, cover, cover;
+  border-radius: 2px;
+  /* A softly torn outline: aged stock, never a clean white card. */
+  clip-path: polygon(0 1.5px, 9% 0, 23% 2px, 41% 0.5px, 58% 2.5px, 77% 0, 92% 2px, 100% 0.5px, calc(100% - 2px) 18%, 100% 37%, calc(100% - 1.5px) 61%, 100% 83%, calc(100% - 2px) 100%, 81% calc(100% - 2px), 63% 100%, 44% calc(100% - 1.5px), 26% 100%, 8% calc(100% - 2.5px), 0 100%, 2px 79%, 0 58%, 1.5px 36%, 0 17%);
+  box-shadow: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
   display: grid;
   gap: var(--s-2);
   justify-items: start;
 }
 
 .evidence-face > .seal,
-.evidence-face > .gold-key {
+.evidence-face > .gold-key,
+.evidence-face > .ring-drawing {
   justify-self: center;
   margin-bottom: var(--s-3);
 }
@@ -751,9 +759,26 @@
   transform: rotateY(180deg);
 }
 
+.kind-record .evidence-face,
+.kind-map .evidence-face,
+.kind-menu .evidence-face {
+  --face-paper: url('/assets/paper/stained-sheet.webp');
+}
+
+.kind-note .evidence-face {
+  --face-paper: url('/assets/paper/creased-sheet.webp');
+}
+
+.kind-seal .evidence-face,
+.kind-object .evidence-face,
+.kind-key .evidence-face,
+.kind-tool .evidence-face,
+.kind-ornament .evidence-face {
+  --face-paper: url('/assets/paper/card-stock.webp');
+}
+
 .kind-ticket .evidence-face {
-  background-image: linear-gradient(rgba(244, 235, 221, 0.86), rgba(244, 235, 221, 0.86)),
-    image-set(url('/assets/textures/paper-crumpled.webp') type('image/webp'), url('/assets/textures/paper-crumpled.jpg') type('image/jpeg'));
+  --face-paper: url('/assets/paper/card-stock.webp');
   border-radius: 0;
   padding-left: calc(var(--s-5) + 10px);
 }
@@ -1227,4 +1252,16 @@ html::after {
   background: url('/assets/fx/grain.webp') repeat;
   background-size: 256px;
   opacity: 0.5;
+}
+
+.ring-drawing {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(60, 35, 10, 0.4));
+}
+
+.evidence-face .record-fields dt {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
 }

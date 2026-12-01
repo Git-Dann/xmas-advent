@@ -425,22 +425,6 @@
     "modifications": "Downloaded as Wikimedia Commons MP3 transcode of the original (originals were rate-limited); trimmed, silence removed, mixed to mono, resampled to 44.1 kHz, short fades added, loudness-normalised (approx. -18 LUFS one-shots / -28 to -32 LUFS loops, light peak limiting where needed), encoded AAC .m4a, metadata stripped."
   },
   {
-    "name": "Chime.wav",
-    "creator": "Walechon24",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chime.wav",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "downloadDate": "2026-11-26",
-    "attribution": "None required",
-    "permittedUsage": "Public domain / CC0: unrestricted use, modification and redistribution, including on a private website.",
-    "originalFileSize": 198956,
-    "optimisedFileSize": 7505,
-    "localPaths": [
-      "/assets/audio/cues/chime-1.m4a"
-    ],
-    "modifications": "Downloaded as Wikimedia Commons MP3 transcode of the original (originals were rate-limited); trimmed, silence removed, mixed to mono, resampled to 44.1 kHz, short fades added, loudness-normalised (approx. -18 LUFS one-shots / -28 to -32 LUFS loops, light peak limiting where needed), encoded AAC .m4a, metadata stripped."
-  },
-  {
     "name": "Chime (1) Sample.wav",
     "creator": "UnKnownrNone",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chime_(1)_Sample.wav",
@@ -474,7 +458,7 @@
   },
   {
     "name": "Stille Nacht.ogg",
-    "creator": "unbekannt, tot seit \u00fcber 70 Jahren",
+    "creator": "unbekannt, tot seit über 70 Jahren",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stille_Nacht.ogg",
     "licence": "Public domain",
     "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",

@@ -176,8 +176,11 @@ export const EVIDENCE: EvidenceDef[] = [
   },
   {
     id: 'ring-token', title: 'Ring Token', kind: 'object', day: 8, glyph: 'ring',
-    description: 'A very small ring-shaped token.',
-    front: { heading: 'Ring Token', lines: ['Small. Round. Important.'] },
+    description: 'Found with the squirrel, in the windiest place on the coast.',
+    front: {
+      heading: 'Ring Token',
+      lines: ['Found where the squirrel was hiding, on the windiest day of the year.', 'Small. Round. The most important thing anyone has ever been nervous about.'],
+    },
   },
   {
     id: 'wedding-invitation', title: 'Wedding Invitation', kind: 'letter', day: 9, glyph: 'envelope',

@@ -292,18 +292,6 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Modifications: Downloaded as Wikimedia Commons MP3 transcode of the original (originals were rate-limited); trimmed, silence removed, mixed to mono, resampled to 44.1 kHz, short fades added, loudness-normalised (approx. -18 LUFS one-shots / -28 to -32 LUFS loops, light peak limiting where needed), encoded AAC .m4a, metadata stripped.
 - Files: `/assets/audio/fx/dial-tick-4.m4a`
 
-## Chime.wav
-
-- Creator: Walechon24
-- Source: https://commons.wikimedia.org/wiki/File:Chime.wav
-- Licence: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
-- Downloaded: 2026-11-26
-- Attribution: None required
-- Permitted usage: Public domain / CC0: unrestricted use, modification and redistribution, including on a private website.
-- Size: 198956 bytes original, 7505 bytes optimised
-- Modifications: Downloaded as Wikimedia Commons MP3 transcode of the original (originals were rate-limited); trimmed, silence removed, mixed to mono, resampled to 44.1 kHz, short fades added, loudness-normalised (approx. -18 LUFS one-shots / -28 to -32 LUFS loops, light peak limiting where needed), encoded AAC .m4a, metadata stripped.
-- Files: `/assets/audio/cues/chime-1.m4a`
-
 ## Chime (1) Sample.wav
 
 - Creator: UnKnownrNone
