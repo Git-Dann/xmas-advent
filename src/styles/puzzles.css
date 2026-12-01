@@ -2965,6 +2965,69 @@
   font-size: 0.85rem;
 }
 
+/* ---------- Coloured pieces (Day 21): race cars with their numbers ---------- */
+.placement-pool-swatches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.placement-swatches .placement-slot-wrap {
+  align-content: start;
+}
+
+.placement-pool-swatches .piece,
+.placement-swatches .placement-slot {
+  min-height: 108px;
+  padding: var(--s-2) 4px;
+  gap: 6px;
+}
+
+.placement-swatches .placement-slot {
+  height: 108px;
+}
+
+.placement-swatches .placement-slot:not(.is-filled) .slot-name {
+  font-size: 0.95rem;
+}
+
+.piece-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--swatch);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+.piece-roundel {
+  position: absolute;
+  right: -10px;
+  top: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 0 0 0 2.5px var(--swatch), 0 1px 3px rgba(0, 0, 0, 0.35);
+  color: #1b1b1b;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.placement-pool-swatches .piece-label,
+.placement-swatches .piece-label {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .placement-pool-swatches .piece-label,
+  .placement-swatches .piece-label {
+    font-size: 0.88rem;
+  }
+}
+
 /* ---------- Evidence board (Day 23): pinned cards with filing stamps ---------- */
 .thread-cell.terrain-card {
   background: #efe5d0 url('/assets/paper/card-stock.webp') center / 240px;

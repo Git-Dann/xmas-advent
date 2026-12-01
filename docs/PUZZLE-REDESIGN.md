@@ -941,7 +941,7 @@ Bins: `bin-a` "Things Chloe loves", `bin-b` "Things Chloe dislikes".
 (Unique order: red, blue, silver, green. Numbers 3, 0, 0, 9: 30 09.)
 
 **Stage 1:** `placement`, id `race`. Prompt: "Put the cars in finishing order."
-- Pieces: `hw-5k` "Red car, number 3", `hw-2p` "Blue car, number 0", `hw-8d` "Silver car, number 0", `hw-1t` "Green car, number 9".
+- Pieces (race cars with numbered roundels): `hw-5k` red 3, `hw-2p` blue 0, `hw-8d` silver 0, `hw-1t` green 9.
 - Slots: `place-1` "First", `place-2` "Second", `place-3` "Third", `place-4` "Fourth".
 - Matcher: `mapping`, `{ place-1: hw-5k, place-2: hw-2p, place-3: hw-8d, place-4: hw-1t }`.
 

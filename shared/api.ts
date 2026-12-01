@@ -39,6 +39,10 @@ export interface OptionSpec {
   image?: string;
   /** Optional programmatic glyph key rendered by the client. */
   glyph?: string;
+  /** Optional colour for the glyph (for example a car's paint), as a CSS colour. */
+  swatch?: string;
+  /** Optional short mark shown on a roundel beside the label (for example a racing number). */
+  badge?: string;
 }
 
 export type StageSpec =

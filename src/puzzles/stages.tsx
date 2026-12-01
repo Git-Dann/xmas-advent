@@ -432,6 +432,19 @@ function OptionFace({ option }: { option: OptionSpec }) {
       </>
     );
   }
+  if (option.swatch) {
+    // A coloured object with a mark on a roundel: a race car and its number.
+    return (
+      <>
+        <span className="piece-swatch" style={{ '--swatch': option.swatch } as React.CSSProperties} aria-hidden="true">
+          <Glyph name={option.glyph ?? 'car'} size={46} />
+          {option.badge ? <span className="piece-roundel">{option.badge}</span> : null}
+        </span>
+        <span className="piece-label">{option.label}</span>
+        {option.description ? <span className="visually-hidden">, {option.description}</span> : null}
+      </>
+    );
+  }
   return (
     <>
       {option.glyph ? (['star', 'moon', 'home', 'heart'].includes(option.glyph) ? <Seal kind={option.glyph} size={52} /> : <Glyph name={option.glyph} />) : null}
@@ -447,6 +460,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
   const byId = useMemo(() => new Map(spec.pieces.map((p) => [p.id, p])), [spec.pieces]);
   const emblem = spec.slots.every((s) => s.glyph);
   const ticket = spec.pieces.every((p) => p.glyph?.startsWith('edge:'));
+  const swatches = spec.pieces.every((p) => p.swatch);
   const assign = useCallback((pieceId: string, slotId: string) => {
     setMapping((prev) => {
       const next: Record<string, string> = {};
@@ -467,7 +481,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
   return (
     <form className="stage-form" onSubmit={onSubmit}>
       <p className="stage-instruction">{selected ? `Now choose where "${byId.get(selected)?.label}" goes.` : 'Choose a piece, then choose its place. You can also drag.'}</p>
-      <ul className={`placement-slots${emblem ? ' placement-emblem' : ''}${ticket ? ' placement-ticket' : ''}${!emblem && !ticket ? ` placement-count-${spec.slots.length}` : ''}`} aria-label="Places">
+      <ul className={`placement-slots${swatches ? ' placement-swatches' : ''}${emblem ? ' placement-emblem' : ''}${ticket ? ' placement-ticket' : ''}${!emblem && !ticket ? ` placement-count-${spec.slots.length}` : ''}`} aria-label="Places">
         {spec.slots.map((slot) => {
           const piece = mapping[slot.id] ? byId.get(mapping[slot.id]!) : undefined;
           return (
@@ -498,7 +512,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
         })}
         {emblem ? <li className="emblem-centre" aria-hidden="true"><Glyph name="key" size={28} /></li> : null}
       </ul>
-      <ul className={`placement-pool${ticket ? ' placement-pool-ticket' : ''}`} aria-label="Pieces">
+      <ul className={`placement-pool${ticket ? ' placement-pool-ticket' : ''}${swatches ? ' placement-pool-swatches' : ''}`} aria-label="Pieces">
         {spec.pieces.map((piece) => (
           <li key={piece.id}>
             <button

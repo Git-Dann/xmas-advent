@@ -38,6 +38,7 @@ const MAP = {
   vault: ['game', 'locked-chest'],
   village: ['game', 'village'],
   gift: ['game', 'present'],
+  car: ['game', 'race-car'],
   tree: ['game', 'pine-tree'],
   snow: ['game', 'snowflake-1'],
   sound: ['ph', 'speaker-high'],
