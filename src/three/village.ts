@@ -3,7 +3,8 @@ import * as THREE from 'three';
 /**
  * The village: a stylised miniature diorama built from the Kenney Holiday Kit (CC0), with
  * procedural geometry as a fallback if the models cannot load.
- * - 24 houses (one per day) ringed around a central Christmas tree (day 25).
+ * - 24 house plots ringed around a central Christmas tree (day 25). A house is built on its plot
+ *   when that day is solved, so the village grows through December.
  * - Instanced houses, roofs, windows, trees and tree lights: a handful of draw calls.
  * - Unlit emissive windows plus additive halos instead of real-time lights and shadows.
  * - GPU snowfall (shader-driven, no per-frame CPU work).
@@ -192,6 +193,46 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
   });
   scene.add(bodies, roofs, eaves, chimneys, windows);
 
+  // ---------- One house per completed day ----------
+  // Every instanced piece that belongs to a house is registered here with its built matrix, so a
+  // house can be hidden (an empty plot), shown, or grown out of the snow when its day is solved.
+  type Part = { mesh: THREE.InstancedMesh; index: number; matrix: THREE.Matrix4 };
+  const houseParts: Part[][] = housePositions.map(() => []);
+  const register = (house: number, mesh: THREE.InstancedMesh, index: number) => {
+    const matrix = new THREE.Matrix4();
+    mesh.getMatrixAt(index, matrix);
+    houseParts[house]!.push({ mesh, index, matrix });
+  };
+  housePositions.forEach((_, i) => {
+    for (const mesh of [bodies, roofs, eaves, chimneys]) register(i, mesh, i);
+    for (let k = 0; k < 3; k++) register(i, windows, i * 3 + k);
+  });
+  const haloHome = haloSprites.map((sprite) => sprite.position.clone());
+  // Until the player's progress arrives, the square is empty (in the Christmas Room it is full).
+  const houseScale: number[] = housePositions.map(() => (options.mode === 'christmas' ? 1 : 0));
+  const pivot = new THREE.Matrix4();
+  const pivotBack = new THREE.Matrix4();
+  const grow = new THREE.Matrix4();
+  const scaled = new THREE.Matrix4();
+  function setHouseScale(i: number, k: number) {
+    houseScale[i] = k;
+    const p = housePositions[i]!;
+    pivot.makeTranslation(p.x, 0, p.z);
+    pivotBack.makeTranslation(-p.x, 0, -p.z);
+    // Grow from the ground: full width quickly, height easing in, so it rises rather than inflates.
+    const kx = Math.max(0.0001, Math.min(1, k * 1.15));
+    grow.makeScale(kx, Math.max(0.0001, k), kx);
+    const touched = new Set<THREE.InstancedMesh>();
+    for (const part of houseParts[i]!) {
+      if (k >= 0.9999) scaled.copy(part.matrix);
+      else scaled.copy(pivot).multiply(grow).multiply(pivotBack).multiply(part.matrix);
+      part.mesh.setMatrixAt(part.index, scaled);
+      touched.add(part.mesh);
+    }
+    touched.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
+  }
+  houseScale.forEach((k, i) => setHouseScale(i, k));
+
   // ---------- Trees around the rim ----------
   const coneGeo = track(new THREE.ConeGeometry(1, 1, 7));
   coneGeo.translate(0, 0.5, 0);
@@ -333,10 +374,11 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
         return;
       }
       kitMaterial = kit.material;
-      const placements = new Map<string, THREE.Matrix4[]>();
+      const placements = new Map<string, { matrix: THREE.Matrix4; house: number | null }[]>();
+      let currentHouse: number | null = null;
       const place = (piece: string, matrix: THREE.Matrix4) => {
         const list = placements.get(piece) ?? [];
-        list.push(matrix.clone());
+        list.push({ matrix: matrix.clone(), house: currentHouse });
         placements.set(piece, list);
       };
       const local = (x: number, y: number, z: number, rotY: number, scale = 1) =>
@@ -346,6 +388,7 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
       const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
 
       housePositions.forEach((p, i) => {
+        currentHouse = i;
         // Fronts face the Christmas tree, so lit doorways read across the square.
         const house = local(p.x, 0, p.z, p.angle + Math.PI, HOUSE_SCALE);
         const at = (m2: THREE.Matrix4) => house.clone().multiply(m2);
@@ -367,8 +410,15 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
         windows.setMatrixAt(i * 3 + 1, sideWindow ? at(local(0, 0, 0, Math.PI / 2).multiply(local(0, 0.55, 0.69, 0)).multiply(new THREE.Matrix4().makeScale(1.8, 1.75, 1))) : hidden);
         windows.setMatrixAt(i * 3 + 2, backWindow ? at(local(0, 0, 0, Math.PI).multiply(local(0, 0.55, 0.69, 0)).multiply(new THREE.Matrix4().makeScale(1.8, 1.75, 1))) : hidden);
         haloSprites[i]!.position.copy(new THREE.Vector3(0, 0.55, 1.15).applyMatrix4(house));
+        haloHome[i]!.copy(haloSprites[i]!.position);
       });
+      currentHouse = null;
       windows.instanceMatrix.needsUpdate = true;
+      // The kit replaces the procedural houses: re-register each house's windows with their new matrices.
+      houseParts.forEach((parts) => parts.splice(0, parts.length));
+      housePositions.forEach((_, i) => {
+        for (let k = 0; k < 3; k++) register(i, windows, i * 3 + k);
+      });
 
       // Snowy pines around the rim.
       const RIM_TREES = 40;
@@ -431,7 +481,10 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
         const geometry = kit.geometries[piece as keyof typeof kit.geometries];
         if (!geometry) continue;
         const mesh = new THREE.InstancedMesh(geometry, kit.material, matrices.length);
-        matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
+        matrices.forEach((entry, index) => {
+          mesh.setMatrixAt(index, entry.matrix);
+          if (entry.house !== null) houseParts[entry.house]!.push({ mesh, index, matrix: entry.matrix });
+        });
         mesh.instanceMatrix.needsUpdate = true;
         scene.add(mesh);
         kitMeshes.push(mesh);
@@ -439,9 +492,12 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
       // Geometries that were loaded but not placed (for example presents outside Christmas).
       for (const [piece, geometry] of Object.entries(kit.geometries)) if (!placements.has(piece)) geometry.dispose();
       kitLoaded = true;
+      // Re-apply each house's current scale to the freshly built kit meshes.
+      houseScale.forEach((k, i) => setHouseScale(i, k));
     })
     .catch(() => {
       procedural.forEach((o) => (o.visible = true));
+      houseScale.forEach((k, i) => setHouseScale(i, k));
     })
     .finally(() => {
       if (disposed) return;
@@ -462,19 +518,70 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
   let frameAvg = 16;
   let frames = 0;
   const pulseIndex = { day: -1 };
+  // Viewing angle for a plot: from across the square, offset so the Christmas tree is not in the way.
+  const ACROSS = Math.PI - 0.95;
+  // Houses growing out of the snow: house index -> start time (ms).
+  const growing = new Map<number, number>();
+  let firstApply = true;
+  let statesReceived = options.mode === 'christmas';
+  const BUILT_KEY = 'k25.village.built.v1';
+  const readBuilt = () => {
+    try {
+      return Number(localStorage.getItem(BUILT_KEY) ?? '') || 0;
+    } catch {
+      return 0;
+    }
+  };
+  const writeBuilt = (n: number) => {
+    try {
+      localStorage.setItem(BUILT_KEY, String(n));
+    } catch {
+      /* cosmetic only */
+    }
+  };
 
   function applyStates() {
     const complete = states.filter((st) => st === 'complete').length;
     pulseIndex.day = states.findIndex((st) => st === 'available' || st === 'in_progress');
+    // Houses already seen built on this device appear at once; newer ones rise out of the snow.
+    const first = firstApply && statesReceived;
+    const seen = first ? readBuilt() : -1;
+    let builtCount = 0;
     for (let i = 0; i < HOUSES; i++) {
       const st = states[i] ?? 'future';
-      const lit = st === 'complete' || options.mode === 'christmas';
+      const built = st === 'complete' || options.mode === 'christmas';
+      if (built) builtCount++;
+      if (!built) {
+        growing.delete(i);
+        setHouseScale(i, 0);
+      } else if (houseScale[i]! < 1 && !growing.has(i)) {
+        const animate = statesReceived && !reduced && options.mode !== 'christmas' && (first ? i >= seen : true);
+        if (animate) {
+          growing.set(i, performance.now() + growing.size * 350);
+          setHouseScale(i, 0);
+        } else setHouseScale(i, 1);
+      }
+      const lit = built;
       const colour = lit ? WINDOW_WARM : st === 'available' || st === 'in_progress' ? WINDOW_GOLD : WINDOW_DARK;
       for (let k = 0; k < 3; k++) windows.setColorAt(i * 3 + k, colour);
       const sprite = haloSprites[i]!;
       sprite.visible = lit || st === 'available' || st === 'in_progress';
       sprite.material = lit ? haloWarmMat : haloGoldMat;
+      // An empty plot for today's door: a soft glow on the snow where the next house will stand.
+      const p = housePositions[i]!;
+      if (built) sprite.position.copy(haloHome[i]!);
+      else sprite.position.set(p.x, 0.25, p.z);
     }
+    if (statesReceived) {
+      if (first && options.mode !== 'christmas') {
+        // Open facing the newest house (or today's empty plot), across the square.
+        const newest = growing.size ? Math.min(...growing.keys()) : builtCount > 0 ? builtCount - 1 : Math.max(0, pulseIndex.day);
+        if (newest < HOUSES) orbit = housePositions[newest]!.angle + ACROSS;
+      }
+      if (options.mode !== 'christmas') writeBuilt(builtCount);
+      firstApply = false;
+    }
+    if (growing.size) start();
     if (windows.instanceColor) windows.instanceColor.needsUpdate = true;
     const ratio = options.mode === 'christmas' ? 1 : complete / 24;
     const litBulbs = Math.round(ratio * LIGHTS);
@@ -522,8 +629,21 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
       orbit += dt * 0.035;
     }
     snowMatShader.uniforms.uTime!.value = elapsed;
+    for (const [i, begin] of growing) {
+      const t = (now - begin) / 1100;
+      if (t < 0) continue;
+      if (t >= 1) {
+        growing.delete(i);
+        setHouseScale(i, 1);
+        continue;
+      }
+      // Ease out with a little settle, like a model being set down.
+      const e = 1 - Math.pow(1 - t, 3);
+      setHouseScale(i, Math.min(1.04, e * 1.04 - Math.max(0, t - 0.8) * 0.2));
+    }
     if (pulseIndex.day >= 0 && pulseIndex.day < HOUSES) {
       const k = 0.65 + 0.35 * Math.sin(elapsed * 2.4);
+      haloGoldMat.opacity = 0.32 + 0.28 * Math.sin(elapsed * 1.6);
       const c = WINDOW_GOLD.clone().multiplyScalar(k);
       for (let j = 0; j < 3; j++) windows.setColorAt(pulseIndex.day * 3 + j, c);
       if (windows.instanceColor) windows.instanceColor.needsUpdate = true;
@@ -589,12 +709,15 @@ export function createVillage(canvas: HTMLCanvasElement, options: VillageOptions
     setStates(next, key) {
       states = next;
       hasKey = key;
+      statesReceived = true;
       applyStates();
     },
     focus(day) {
       if (day === null) return;
       if (day >= 25) orbitTarget = orbit;
-      else orbitTarget = housePositions[day - 1]!.angle;
+      // Look at the plot from across the square, so the house (which faces the tree) shows its
+      // lit front rather than hiding behind the rim trees nearest the camera.
+      else orbitTarget = housePositions[day - 1]!.angle + ACROSS;
       if (reduced) {
         orbit = orbitTarget;
         orbitTarget = null;
