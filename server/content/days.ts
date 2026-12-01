@@ -73,7 +73,8 @@ export const DAYS: DayContent[] = [
     title: 'The Invitation',
     chapter: 1,
     intro: [
-      'An envelope has arrived, sealed in maroon wax. It is addressed to you, in handwriting you almost recognise.',
+      'The first snow of December has settled on the village, and with it, an envelope. It is sealed in maroon wax and addressed to you, in handwriting you almost recognise.',
+      'There is no stamp. Whoever left it came to the door themselves, and did not stay to be thanked.',
     ],
     objective: 'Open the envelope. The register has lost the name of the place where the story began. The letter has not.',
     scene: {
@@ -126,8 +127,8 @@ export const DAYS: DayContent[] = [
     title: 'A Glimpse of You',
     chapter: 1,
     intro: [
-      'Every collection has a first sighting. This one was recorded on six small windows, and the windows have frosted over with the cold of a long time ago.',
-      'The glazier, a tidy sort, etched a few stars into every frame.',
+      'Every collection has a first sighting. This one was set down on six small windows a long time ago, and the cold has kept it ever since.',
+      'The glazier was a tidy sort. He etched a few stars into every frame, and never once explained why.',
     ],
     objective: 'Clear the frost and find the year the story began.',
     scene: {
@@ -165,8 +166,8 @@ export const DAYS: DayContent[] = [
     title: 'Admit Two',
     chapter: 1,
     intro: [
-      'The next object arrived in four pieces, which is not how cinema tickets are supposed to arrive.',
-      'Someone has been careless with the collection. Or careful, depending on how you look at it.',
+      'The next object came in an envelope marked FRAGILE, which was optimistic. It is a cinema ticket, and it is in four pieces.',
+      'The Curator insists he found it like this. The Curator also has glue on his fingers.',
     ],
     objective: 'Put the ticket back together, then name the film.',
     scene: { kind: 'none' },
@@ -211,8 +212,8 @@ export const DAYS: DayContent[] = [
     title: 'The Two Strangers',
     chapter: 1,
     intro: [
-      'Two records have been found in the same drawer, although they were never filed together. Each describes a stranger. Each is missing the end of a year.',
-      'The Curator suspects you know both of these strangers rather well. In case you do not, the records have left you a way in.',
+      'Two records turned up in the same drawer, although nobody ever filed them together. Each describes a stranger. Each has lost the end of a year.',
+      'The Curator suspects you know both strangers rather well. Just in case, the records have left you a way in.',
     ],
     objective: 'Complete both birth years.',
     scene: {
@@ -254,8 +255,8 @@ export const DAYS: DayContent[] = [
     title: 'After Midnight',
     chapter: 1,
     intro: [
-      'This clock stopped a long time ago, at some unreasonable hour of the night. Someone has replaced its numbers with letters.',
-      'A note is tied to the key, in the Curator\'s hand: “The little hand wanders. The long hand never lies.”',
+      'Somewhere in the collection is a clock that stopped at an unreasonable hour of the night and has refused to go again. Someone has taken its numbers off and painted letters in their place.',
+      'A note hangs from the winding key, in the Curator\'s hand: “The little hand wanders. The long hand never lies.”',
     ],
     objective: 'Wind the clock through the night. Then say what these two did for hours.',
     scene: {
@@ -295,8 +296,8 @@ export const DAYS: DayContent[] = [
     title: 'The First Lock',
     chapter: 1,
     intro: [
-      'The first lock in the collection is a small brass thing with four wheels and a great deal of self-importance. It guards a drawer.',
-      'It will open for anyone who reads the records properly.',
+      'At the back of the Archive stands a desk with one locked drawer. The lock is small, brass, four wheels wide, and full of its own importance.',
+      'It will open for anyone who reads the records properly. It is in no hurry to help anyone who does not.',
     ],
     objective: 'Find what the lock is asking for in the Archive, then set the combination.',
     scene: {
@@ -333,8 +334,8 @@ export const DAYS: DayContent[] = [
     title: 'The Wind',
     chapter: 2,
     intro: [
-      'The next object is a postcard, and it will not keep still. Wherever this was, the wind was in charge.',
-      'It has blown the name of the place clean off the front, and taken a letter from every line on the back for good measure.',
+      'Chapter two begins with a postcard that has blown in under the door, and it will not keep still. Wherever this was, the wind was in charge.',
+      'It has torn the name of the place clean off the front, and taken a letter from every line on the back for good measure.',
     ],
     objective: 'Hold the postcard steady, put every letter back where it came from, and name the place.',
     scene: {
@@ -387,7 +388,7 @@ export const DAYS: DayContent[] = [
     title: 'The Squirrel\'s Secret',
     chapter: 2,
     intro: [
-      'The map points into the pinewoods. The Curator has gone ahead and reports, a little out of breath, that there are three squirrels up there.',
+      'Yesterday\'s map points into the pinewoods. The Curator went ahead at first light and has come back a little out of breath, with pine needles in his hair, to report that there are three squirrels up there.',
       'Unhelpfully, in an engraving, every squirrel looks grey.',
     ],
     objective: 'Start at the gate and thread a trail to the squirrel the map means.',
@@ -450,8 +451,8 @@ export const DAYS: DayContent[] = [
     title: 'The Other Side',
     chapter: 2,
     intro: [
-      'A new tool has arrived in the Archive: a small lamp that shows what ordinary light cannot.',
-      'The Curator recommends using it on something with an unexplained marking on the back. He also asks whether you kept everything from the first drawer. He hopes you did.',
+      'A parcel has arrived for the Archive: a small lamp, still warm, that shows what ordinary light cannot.',
+      'The Curator suggests trying it on something with an unexplained marking on the back. He also asks whether you kept everything from the first drawer. He very much hopes you did.',
     ],
     objective: 'Light the back of the ticket, find a use for the windowed card, and set the hidden words in order.',
     scene: {
@@ -517,8 +518,8 @@ export const DAYS: DayContent[] = [
     title: 'Something Small',
     chapter: 2,
     intro: [
-      'A music box. Wind it, and nothing plays: the song card inside has been taken out and creased three times.',
-      'The Curator would very much like to know what it used to play, and who used to sing it.',
+      'On a shelf in the Archive sits a music box with a velvet lining. Wind it, and nothing plays.',
+      'The song card inside has been taken out, creased three times and put back the wrong way. The Curator would dearly like to know what it used to play, and who used to sing it.',
     ],
     objective: 'Fold the song card the right way, rebuild the title, then name the artist.',
     scene: {
@@ -583,8 +584,8 @@ export const DAYS: DayContent[] = [
     title: 'An Unusual Breakfast',
     chapter: 2,
     intro: [
-      'The kitchen\'s bill for the wedding breakfast has been found, but someone has spilled tea over every dish name.',
-      'The Curator, who has strong opinions about weddings, insists the wedding breakfast must have been cake. The Curator is often wrong.',
+      'The kitchen\'s bill for the wedding breakfast has turned up in an old cookery book, used as a bookmark. Somebody has since spilled tea over every dish name.',
+      'The Curator, who has strong opinions about weddings, insists the breakfast must have been cake. The Curator is often wrong.',
     ],
     objective: 'Work out what was really served.',
     scene: {
@@ -630,8 +631,8 @@ export const DAYS: DayContent[] = [
     title: 'One Promise',
     chapter: 2,
     intro: [
-      'The wedding invitation is fastened with a lock of its own. Four wheels again.',
-      'The proposal, the promise, the song and the breakfast are all in the Archive. Only one thing is missing: the date.',
+      'The wedding invitation has been found at last, but it is fastened with a lock of its own. Four wheels again.',
+      'The proposal, the promise, the song and the breakfast are all safe in the Archive. Only one thing is missing: the date.',
     ],
     objective: 'Find the day someone was counting down to, and set it on the lock.',
     scene: {
@@ -666,8 +667,8 @@ export const DAYS: DayContent[] = [
     title: 'Two Tickets to Paradise',
     chapter: 3,
     intro: [
-      'A travel wallet, emptied out on the Curator\'s desk: two ticket stubs and a luggage tag.',
-      'The stubs are written in what the Curator calls holiday code. A new tool has appeared in your Archive to help with that.',
+      'Chapter three begins with a travel wallet, emptied out across the Curator\'s desk: two ticket stubs, a little sand, and a luggage tag.',
+      'The stubs are written in what the Curator calls holiday code. A new tool has appeared in your Archive to help with it, and the tag tells you how to use it.',
     ],
     objective: 'Bring the stubs home, then fill in where you went and what you went to see.',
     scene: {
@@ -709,8 +710,8 @@ export const DAYS: DayContent[] = [
     title: 'The House We Built',
     chapter: 3,
     intro: [
-      'A tiny model house sits on the Curator\'s desk. The Curator would like it to be clear that this is only a model, not a portrait of anywhere in particular.',
-      'The street sign has lost its words. The house, however, has kept a few things for you.',
+      'A tiny model house has appeared on the Curator\'s desk, no taller than a teacup. He would like it to be clear that it is only a model, not a portrait of anywhere in particular.',
+      'The street sign on its side has lost its words. The house, however, has kept a few things for you.',
     ],
     objective: 'Turn the house, put two of its objects together, and name the street.',
     scene: {
@@ -746,8 +747,8 @@ export const DAYS: DayContent[] = [
     title: 'The Curator\'s Mistake',
     chapter: 3,
     intro: [
-      'The Curator has been copying the collection in a hurry, and has, apparently, made a small error.',
-      'He would like to point out that most of the differences are just his shorthand. He would prefer you did not look too closely at the rest.',
+      'The Curator has been copying out the collection by candlelight, in a hurry, and has, apparently, made a small error.',
+      'He would like it noted that most of the differences are just his shorthand. He would prefer you did not look too closely at the rest.',
     ],
     objective: 'Find the one line where a fact has changed, and restore it.',
     scene: { kind: 'none' },
@@ -783,7 +784,7 @@ export const DAYS: DayContent[] = [
     title: 'The Chloe Collection',
     chapter: 3,
     intro: [
-      'Eight objects have been delivered to the Curator in a single box marked \u201cC\u201d. He has catalogued them without once writing down what they are.',
+      'A box marked “C” has been delivered to the Archive. Inside are eight objects, which the Curator has catalogued with great care, without once writing down what any of them are.',
       'Some of them belong in a collection about you. Some of them very much do not.',
     ],
     objective: 'Work out what each object is, then sort all eight: things you love, and things you dislike.',
@@ -831,8 +832,8 @@ export const DAYS: DayContent[] = [
     title: 'The Incident',
     chapter: 3,
     intro: [
-      'The Curator has received a confidential report concerning an incident at your parents\' house.',
-      'The conclusion has been redacted. The subject\'s own statement is attached, and is not to be trusted. Folded inside it is a card with windows, like the one from the first drawer, but with a small door printed in the corner.',
+      'A confidential report has reached the Curator concerning an incident at your parents\' house. It is stamped, sealed and, in places, redacted.',
+      'The subject\'s own statement is attached, and is not to be trusted. Folded inside it is a card with windows, like the one from the first drawer, but with a small door printed in the corner.',
     ],
     objective: 'Find the truth inside the statement, then restore the report\'s conclusion.',
     scene: {
@@ -912,8 +913,8 @@ export const DAYS: DayContent[] = [
     title: 'Home',
     chapter: 3,
     intro: [
-      'The third lock is different. It has no wheels, only three empty slots.',
-      'Their labels are written in holiday code. The Curator says you know the rule by now.',
+      'Deep in the Archive is a third lock, and it is different. It has no wheels at all, only three empty slots.',
+      'Their labels are written in holiday code. The Curator says you know the rule by now, and that your seals will tell you the rest.',
     ],
     objective: 'Bring each label home, then fill its slot with the right evidence, or type what that evidence shows.',
     scene: {
@@ -957,8 +958,8 @@ export const DAYS: DayContent[] = [
     title: 'The First Little Mystery',
     chapter: 4,
     intro: [
-      'The first family record breaks its seal.',
-      '\u201cAnalytical. Thoughtful. Inquisitive. Never far from a puzzle, a fidget or a Rubik\'s cube, and suspected of doing actual magic.\u201d',
+      'Chapter four. The drawer that was never there before is still open, and the first of its two family records has broken its seal.',
+      '“Analytical. Thoughtful. Inquisitive. Never far from a puzzle, a fidget or a Rubik\'s cube, and suspected of doing actual magic.”',
       'The record has a name: Oliver. The date of his arrival has been locked in exactly the kind of puzzle he would approve of.',
     ],
     objective: 'Slide the rows and columns until every row is a word. Then find Oliver\'s birthday.',
@@ -1005,7 +1006,7 @@ export const DAYS: DayContent[] = [
     title: 'The Junior Investigators',
     chapter: 4,
     intro: [
-      'The Junior Investigators have been leaving notes all month. Today they have left their case files, and the contents of their desks.',
+      'The Junior Investigators have been leaving pencilled notes in the collection all month. Today they have left their case files, and the contents of their desks.',
       'The case files are anonymous. The family records in your Archive are not.',
     ],
     objective: 'Return each object to the right desk, then match each investigator to a name.',
@@ -1072,9 +1073,9 @@ export const DAYS: DayContent[] = [
     title: 'The Second Little Mystery',
     chapter: 4,
     intro: [
-      'The second family record breaks its seal.',
-      '\u201cEnergetic. Funny. Imaginative. Superheroes and Hot Wheels, often at the same time.\u201d',
-      'The name on it: George. Where his date of arrival should be, someone has pinned the results of a race instead.',
+      'The second family record breaks its seal, rather loudly.',
+      '“Energetic. Funny. Imaginative. Superheroes and Hot Wheels, often at the same time.”',
+      'The name on it: George. Where his date of arrival should be, someone has pinned up the results of a race instead.',
     ],
     objective: 'Work out the finishing order, then read George\'s birthday from the cars.',
     scene: {
@@ -1129,7 +1130,7 @@ export const DAYS: DayContent[] = [
     title: 'Our Language',
     chapter: 4,
     intro: [
-      'Every family has words that mean more than they say.',
+      'Every family has words that mean more than they say. This one has a few.',
       'The Curator has left a small card in a heart-shaped box, in holiday code. He notes, for the record, that you hold one more seal than last time.',
     ],
     objective: 'Bring the card home, do exactly what it says, and put the two words together.',
@@ -1178,7 +1179,7 @@ export const DAYS: DayContent[] = [
     title: 'Who Is the Curator?',
     chapter: 4,
     intro: [
-      'It is time to look at the evidence properly.',
+      'Two days to go, and it is time to look at the evidence properly.',
       'The Curator has pinned sixteen cards to a board, which is either very brave or very careless. Two new notes went up overnight. Every card carries a small stamped letter in its corner, from the Archive\'s filing system.',
     ],
     objective: 'Tie a thread through every card that describes one man, and nobody else. Then name him.',
@@ -1235,8 +1236,8 @@ export const DAYS: DayContent[] = [
     title: 'The Christmas Key',
     chapter: 4,
     intro: [
-      'Christmas Eve. Everything in the collection has led here.',
-      'One last lock, and four sockets around it. Whatever outlines they once had have been worn perfectly smooth.',
+      'Christmas Eve. The village is lit from end to end, and everything in the collection has led here.',
+      'One last lock waits in the Vault, with four sockets around it. Whatever outlines they once had have been worn perfectly smooth.',
     ],
     objective: 'Bring the Final Instruction home and set the last combination. Then return the four seals so that they agree with it.',
     scene: {
@@ -1287,7 +1288,7 @@ export const DAYS: DayContent[] = [
     chapter: 5,
     intro: [
       'Merry Christmas.',
-      'The vault is waiting, and you are holding the key.',
+      'The snow has stopped, the village is awake, and the Vault is waiting. You are holding the key.',
     ],
     objective: 'Take the Christmas Key from the Archive and open the vault.',
     scene: { kind: 'vault' },
