@@ -490,7 +490,12 @@
 }
 
 .dialog-paper {
-  background-color: var(--ivory);
+  background-color: #efe3c8;
+  background-image:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.24) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.35), rgba(241, 230, 208, 0.35)),
+    url('/assets/paper/letter-yellowed.webp');
+  background-size: 100% 100%, cover, cover;
   color: var(--ink);
 }
 
@@ -572,32 +577,65 @@
   position: relative;
 }
 
-.seal-gold .seal-rim {
-  background: radial-gradient(circle at 32% 28%, #f6e2b0, #d3b477 38%, #a07d3c 72%, #6e5221);
-  box-shadow: inset 0 0 0 3px rgba(110, 82, 33, 0.55), inset 0 0 0 6px rgba(246, 226, 176, 0.35), 0 3px 10px rgba(0, 0, 0, 0.4);
+/* Photographed wax with the emblem pressed into a smooth, slightly sunken centre. */
+.seal-photo-img {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  user-select: none;
 }
 
-.seal-gold .seal-glyph {
-  color: #5b431a;
+.seal-face {
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--wax-hi), var(--wax) 60%, var(--wax-lo));
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 
-.seal-silver .seal-rim {
-  background: radial-gradient(circle at 32% 28%, #ffffff, #cfd4d8 38%, #8f979d 72%, #5a6166);
-  box-shadow: inset 0 0 0 3px rgba(80, 86, 90, 0.5), inset 0 0 0 6px rgba(255, 255, 255, 0.35), 0 3px 10px rgba(0, 0, 0, 0.4);
+.seal-photo .seal-glyph {
+  color: var(--wax-ink);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.28)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.5));
 }
 
-.seal-silver .seal-glyph {
-  color: #3a4044;
+.seal-wax-gold {
+  --wax-hi: #9a7a3a;
+  --wax: #6e5428;
+  --wax-lo: #4a3716;
+  --wax-ink: #2e210b;
 }
 
-.seal-wax .seal-rim {
-  background: radial-gradient(circle at 34% 30%, #a3405f, var(--maroon) 50%, #3e0f20);
-  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25), inset 0 0 0 7px rgba(255, 255, 255, 0.06), 0 3px 10px rgba(0, 0, 0, 0.45);
-  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+.seal-wax-green .seal-photo-img {
+  filter: brightness(1.9) saturate(1.25) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
 }
 
-.seal-wax .seal-glyph {
-  color: #e8c58a;
+.seal-wax-green {
+  --wax-hi: #3d6650;
+  --wax: #22412f;
+  --wax-lo: #132519;
+  --wax-ink: #0a160f;
+}
+
+.seal-wax-maroon .seal-photo-img {
+  filter: brightness(1.5) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+.seal-wax-maroon {
+  --wax-hi: #7a2a35;
+  --wax: #4e161d;
+  --wax-lo: #2e0b10;
+  --wax-ink: #1c0507;
+}
+
+.seal-wax-red {
+  --wax-hi: #b0302c;
+  --wax: #7d1312;
+  --wax-lo: #4e0808;
+  --wax-ink: #330404;
 }
 
 .seal-empty .seal-rim {
@@ -615,20 +653,28 @@
   align-items: center;
   gap: var(--s-2);
   min-height: var(--touch);
-  padding: 0 var(--s-3);
+  padding: 0 var(--s-3) 0 26px;
   border: 0;
-  border-radius: var(--r-2);
-  background: var(--ivory);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.92rem;
+  border-radius: 0;
+  /* A luggage tag: card stock, a punched hole and a clipped point. */
+  background:
+    radial-gradient(circle at 13px 50%, #142019 0 3.5px, rgba(80, 55, 25, 0.5) 4px, transparent 5px),
+    url('/assets/paper/card-stock.webp') center / 260px,
+    #e9dcc1;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+  color: #2b1d14;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: var(--shadow-1);
-  transition: transform var(--t-press), box-shadow var(--t-ui);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  transition: transform var(--t-press), filter var(--t-ui);
 }
 
 .evidence-chip:hover {
-  box-shadow: var(--shadow-1), 0 0 0 2px var(--gold);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 1.5px var(--gold));
 }
 
 .evidence-chip:active {
@@ -698,18 +744,28 @@
   padding: var(--s-5);
   border-radius: var(--r-1);
   color: var(--ink);
-  background-color: var(--ivory);
-  background-image: linear-gradient(rgba(244, 235, 221, 0.8), rgba(244, 235, 221, 0.8)),
-    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
-  background-size: cover, 512px;
-  box-shadow: var(--shadow-paper);
+  --face-paper: url('/assets/paper/letter-yellowed.webp');
+  background-color: #efe3c8;
+  background-image:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.28) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.35), rgba(241, 230, 208, 0.35)),
+    var(--face-paper);
+  background-size: 100% 100%, cover, cover;
+  border-radius: 2px;
+  /* A softly torn outline: aged stock, never a clean white card. */
+  clip-path: polygon(0 1.5px, 9% 0, 23% 2px, 41% 0.5px, 58% 2.5px, 77% 0, 92% 2px, 100% 0.5px, calc(100% - 2px) 18%, 100% 37%, calc(100% - 1.5px) 61%, 100% 83%, calc(100% - 2px) 100%, 81% calc(100% - 2px), 63% 100%, 44% calc(100% - 1.5px), 26% 100%, 8% calc(100% - 2.5px), 0 100%, 2px 79%, 0 58%, 1.5px 36%, 0 17%);
+  box-shadow: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
   display: grid;
   gap: var(--s-2);
   justify-items: start;
+  /* Both faces share one grid cell; keep content at the top rather than spread to the taller face. */
+  align-content: start;
 }
 
 .evidence-face > .seal,
-.evidence-face > .gold-key {
+.evidence-face > .gold-key,
+.evidence-face > .evidence-emblem {
   justify-self: center;
   margin-bottom: var(--s-3);
 }
@@ -718,9 +774,26 @@
   transform: rotateY(180deg);
 }
 
+.kind-record .evidence-face,
+.kind-map .evidence-face,
+.kind-menu .evidence-face {
+  --face-paper: url('/assets/paper/stained-sheet.webp');
+}
+
+.kind-note .evidence-face {
+  --face-paper: url('/assets/paper/creased-sheet.webp');
+}
+
+.kind-seal .evidence-face,
+.kind-object .evidence-face,
+.kind-key .evidence-face,
+.kind-tool .evidence-face,
+.kind-ornament .evidence-face {
+  --face-paper: url('/assets/paper/card-stock.webp');
+}
+
 .kind-ticket .evidence-face {
-  background-image: linear-gradient(rgba(244, 235, 221, 0.86), rgba(244, 235, 221, 0.86)),
-    image-set(url('/assets/textures/paper-crumpled.webp') type('image/webp'), url('/assets/textures/paper-crumpled.jpg') type('image/jpeg'));
+  --face-paper: url('/assets/paper/card-stock.webp');
   border-radius: 0;
   padding-left: calc(var(--s-5) + 10px);
 }
@@ -735,11 +808,24 @@
   background: radial-gradient(circle, rgba(100, 29, 53, 0.4) 1.6px, transparent 2px) 0 0 / 4px 9px repeat-y;
 }
 
-.kind-note .evidence-face p,
 .kind-letter .evidence-face p {
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.45;
+}
+
+/* Notes are pencil handwriting; tickets are typed. */
+.kind-note .evidence-face p {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+.kind-ticket .evidence-face p,
+.kind-ticket .evidence-heading {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  letter-spacing: 0.04em;
 }
 
 .evidence-heading {
@@ -751,6 +837,14 @@
   max-height: 220px;
   mix-blend-mode: multiply;
   justify-self: center;
+}
+
+.evidence-image.is-print {
+  mix-blend-mode: normal;
+  border: 6px solid #f4ecdc;
+  box-shadow: 0 1px 2px rgb(40 26 14 / 0.25), 0 6px 18px rgb(40 26 14 / 0.18);
+  filter: sepia(0.12);
+  transform: rotate(-1deg);
 }
 
 .evidence-photo {
@@ -906,4 +1000,336 @@ html.reduce-motion *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+/* ---------- Paper sheets: aged, torn, curled ---------- */
+.sheet {
+  --curl: 40px;
+  --stock: #f1e6d0;
+  --ink-colour: #2b1d14;
+  position: relative;
+  display: block;
+  color: var(--ink-colour);
+  filter: drop-shadow(0 1px 1px rgba(51, 18, 31, 0.22)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.34));
+  transition: transform var(--t-object) var(--ease-spring);
+}
+
+.sheet-body {
+  --paper: url('/assets/paper/letter-yellowed.webp');
+  --paper-size: 520px;
+  position: relative;
+  isolation: isolate;
+  /* Keeps the turned stain layer from widening the page; the torn outline clips it anyway. */
+  overflow: hidden;
+  padding: var(--s-5) var(--s-5) calc(var(--s-4) + 40px);
+  background-color: var(--stock);
+  background-image:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.26) 100%),
+    linear-gradient(rgba(241, 230, 208, 0.38), rgba(241, 230, 208, 0.38)),
+    var(--paper);
+  background-size: 100% 100%, cover, var(--paper-size);
+  clip-path: var(--deckle);
+  transition: clip-path var(--t-object) var(--ease-out);
+}
+
+/* Foxing spots and a faint fold crease, unique per sheet. */
+/* A real stain, placed and turned per sheet. */
+.sheet-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--stain, none) no-repeat var(--stain-pos, 50% 50%) / var(--stain-size, 40%) auto;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+  rotate: var(--stain-turn, 0deg);
+  scale: 1.1;
+}
+
+.sheet-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--fox-1), rgba(150, 96, 40, 0.28) 0 1.2px, rgba(150, 96, 40, 0.08) 2.5px, transparent 6px),
+    radial-gradient(circle at var(--fox-2), rgba(150, 96, 40, 0.22) 0 0.8px, transparent 3.5px),
+    radial-gradient(circle at var(--fox-3), rgba(140, 90, 40, 0.07) 0 14px, transparent 34px),
+    radial-gradient(circle at var(--fox-4), rgba(150, 96, 40, 0.25) 0 1px, rgba(150, 96, 40, 0.07) 2px, transparent 5px),
+    linear-gradient(180deg, transparent calc(50% - 1px), rgba(90, 60, 30, 0.07) 50%, rgba(255, 255, 255, 0.22) calc(50% + 1px), transparent calc(50% + 3px));
+  mix-blend-mode: multiply;
+}
+
+.sheet-body h2,
+.sheet-body h3 {
+  color: var(--burgundy);
+}
+
+/* The visible flap lives inside the body, so it is clipped to the paper outline and can never
+   show a box edge. The button is only an invisible touch target over the corner. */
+.sheet-flap {
+  position: absolute;
+  bottom: 0;
+  width: var(--curl);
+  height: var(--curl);
+  pointer-events: none;
+  filter: drop-shadow(-2px -2px 3px rgba(60, 35, 10, 0.28));
+  transition: width 420ms var(--ease-spring), height 420ms var(--ease-spring);
+}
+
+.sheet-flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sheet-curl-right .sheet-flap {
+  right: 0;
+}
+
+.sheet-curl-right .sheet-flap::before {
+  background:
+    linear-gradient(315deg, transparent 50%, rgba(80, 50, 18, 0.42) 50%, rgba(80, 50, 18, 0) 57%),
+    linear-gradient(315deg, transparent 60%, rgba(255, 251, 238, 0.6) 70%, transparent 84%),
+    linear-gradient(315deg, #c9b38a 50%, #e4d5b5 66%, #d6c29c 92%, #c8b18a 100%),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 300px;
+  background-blend-mode: normal, screen, multiply, normal;
+  clip-path: polygon(0 0, 18% 1px, 34% 0, 52% 2px, 70% 0.5px, 86% 1.5px, 100% 0, 0 100%, 1.5px 84%, 0 68%, 2px 50%, 0.5px 33%, 1.5px 16%);
+}
+
+.sheet-curl-left .sheet-flap {
+  left: 0;
+}
+
+.sheet-curl-left .sheet-flap::before {
+  background:
+    linear-gradient(45deg, transparent 50%, rgba(80, 50, 18, 0.42) 50%, rgba(80, 50, 18, 0) 57%),
+    linear-gradient(45deg, transparent 60%, rgba(255, 251, 238, 0.6) 70%, transparent 84%),
+    linear-gradient(45deg, #c9b38a 50%, #e4d5b5 66%, #d6c29c 92%, #c8b18a 100%),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 300px;
+  background-blend-mode: normal, screen, multiply, normal;
+  clip-path: polygon(0 0, 14% 1.5px, 30% 0.5px, 48% 2px, 66% 0, 82% 1px, 100% 0, calc(100% - 1.5px) 16%, 100% 33%, calc(100% - 2px) 50%, calc(100% - 0.5px) 68%, calc(100% - 1.5px) 84%, 100% 100%);
+}
+
+.sheet-fold {
+  position: absolute;
+  bottom: 0;
+  width: max(44px, var(--curl));
+  height: max(44px, var(--curl));
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-curl-right .sheet-fold {
+  right: 0;
+}
+
+.sheet-curl-left .sheet-fold {
+  left: 0;
+}
+
+/* Keyboard focus lifts the corner and darkens the flap rather than drawing a box. */
+.sheet-fold:focus-visible {
+  outline: none;
+}
+
+.sheet:has(.sheet-fold:focus-visible) {
+  --curl: 72px;
+}
+
+.sheet:has(.sheet-fold:focus-visible) .sheet-flap {
+  filter: drop-shadow(0 0 0.5px var(--maroon)) drop-shadow(0 0 0.5px var(--maroon)) drop-shadow(-3px -3px 4px rgba(60, 35, 10, 0.4));
+}
+
+/* While dragging, follow the finger exactly; the shadow under the lifted page deepens. */
+.sheet.is-peeling {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sheet.is-peeling .sheet-flap,
+.sheet.is-peeling .sheet-body {
+  transition: none;
+}
+
+.sheet.is-peeling .sheet-fold {
+  cursor: grabbing;
+}
+
+.sheet.is-peeling .sheet-flap {
+  filter: drop-shadow(-6px -6px 10px rgba(40, 20, 5, 0.4));
+}
+
+.sheet-body {
+  transition: clip-path 420ms var(--ease-spring);
+}
+
+.sheet:hover,
+.sheet:active {
+  --curl: 54px;
+}
+
+/* Letter: cream writing paper, ink-brown text, a handwritten signature. */
+.sheet-letter .letter-signature,
+.sheet-letter .christmas-signature {
+  font-family: 'Homemade Apple', cursive;
+  font-style: normal;
+  font-size: 1.05rem;
+  color: #3d1424;
+}
+
+/* Record: ledger stock with faint ruling, old printer's type for entries. */
+.sheet-record {
+  --stock: #ece0c6;
+}
+
+.sheet-record .sheet-body {
+  --paper: url('/assets/paper/stained-sheet.webp');
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(70, 90, 120, 0.12) 27px 28px),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.24) 100%),
+    linear-gradient(rgba(236, 224, 198, 0.42), rgba(236, 224, 198, 0.42)),
+    var(--paper);
+  background-size: 100% 28px, 100% 100%, cover, cover;
+}
+
+.sheet-record h3,
+.sheet-record .record-fields dd,
+.sheet-record .record-line-value {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+}
+
+/* Figures must be unambiguous in puzzle records: IM Fell's old-style 5 reads like a long s,
+   so values use Cormorant with lining figures. */
+.sheet-record .record-fields dd,
+.sheet-record .record-line-value {
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+.sheet-record .record-fields dt,
+.sheet-record .record-line-label,
+.sheet-record .record-kicker {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+/* Note: a torn scrap, pencil handwriting. */
+.sheet-note {
+  --stock: #efe3c4;
+  --ink-colour: #3a3a3f;
+}
+
+.sheet-note .sheet-body {
+  --paper: url('/assets/paper/creased-sheet.webp');
+  --paper-size: cover;
+}
+
+.sheet-note .sheet-body .clue-title {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #4a3a2a;
+  letter-spacing: 0.04em;
+}
+
+.sheet-note .sheet-body p {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+/* Ticket: heavier card stock, typewriter print. */
+.sheet-ticket {
+  --stock: #e8d4ab;
+  font-family: 'Special Elite', ui-monospace, monospace;
+}
+
+.sheet-ticket .sheet-body {
+  --paper: url('/assets/paper/card-stock.webp');
+}
+
+.sheet-card {
+  --stock: #efe5d2;
+}
+
+.sheet-card .sheet-body {
+  --paper: url('/assets/paper/parchment.webp');
+}
+
+/* ---------- The wash of age: grain and vignette over everything ---------- */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(20, 10, 4, 0.42) 100%);
+}
+
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: url('/assets/fx/grain.webp') repeat;
+  background-size: 256px;
+  opacity: 0.5;
+}
+
+
+
+.evidence-face .record-fields dt {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.evidence-cipher {
+  width: 100%;
+  margin-top: var(--s-2);
+}
+
+.evidence-cipher summary {
+  cursor: pointer;
+  color: #7a2232;
+  font-weight: 600;
+}
+
+.evidence-cipher .cipher-status {
+  color: #3b2a14;
+}
+
+.evidence-cipher .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Every card shows its object: a library icon printed like a bookplate stamp, until a photo exists. */
+.evidence-emblem {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  color: #7a2232;
+  box-shadow: inset 0 0 0 1.5px rgba(122, 34, 50, 0.55), inset 0 0 0 5px rgba(122, 34, 50, 0.08), inset 0 0 0 6px rgba(122, 34, 50, 0.35);
+  opacity: 0.9;
+  mix-blend-mode: multiply;
 }

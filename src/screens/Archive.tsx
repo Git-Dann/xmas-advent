@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ArchiveResponse } from '../../shared/api';
 import { EvidenceViewer } from '../components/EvidenceViewer';
+import { CipherWheel } from '../components/CipherWheel';
 import { Glyph } from '../components/Glyph';
 import { Seal } from '../components/Seal';
 import { Spinner } from '../components/ui';
@@ -43,8 +44,17 @@ export function ArchiveScreen({ selected }: { selected: string | null }) {
           <ul className="tool-list">
             {archive.tools.filter((t) => t.id !== 'archive').map((tool) => (
               <li key={tool.id} className="tool">
-                <Glyph name={tool.id === 'lamp' ? 'lamp' : 'key'} />
-                <div><p className="tool-title">{tool.title}</p><p className="muted">{tool.description}</p></div>
+                <Glyph name={tool.id === 'lamp' ? 'lamp' : tool.id === 'cipher-wheel' ? 'turn' : 'key'} />
+                <div>
+                  <p className="tool-title">{tool.title}</p>
+                  <p className="muted">{tool.description}</p>
+                  {tool.id === 'cipher-wheel' ? (
+                    <details className="tool-open">
+                      <summary>Open the wheel</summary>
+                      <CipherWheel />
+                    </details>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>
@@ -62,7 +72,13 @@ export function ArchiveScreen({ selected }: { selected: string | null }) {
                   <li key={item.id}>
                     <button type="button" className={`evidence-card kind-${item.kind}`} onClick={() => navigate(`/archive/${item.id}`)}>
                       <span className="evidence-card-art" aria-hidden="true">
-                        {item.kind === 'seal' ? <Seal kind={item.glyph ?? 'star'} size={52} /> : <Glyph name={item.glyph ?? 'note'} size={30} />}
+                        {item.kind === 'seal' ? (
+                          <Seal kind={item.glyph ?? 'star'} size={64} />
+                        ) : item.thumb ? (
+                          <img className="evidence-card-thumb" src={item.thumb} alt="" loading="lazy" />
+                        ) : (
+                          <Glyph name={item.glyph ?? 'note'} size={30} />
+                        )}
                       </span>
                       <span className="evidence-card-title">{item.title}</span>
                       <span className="evidence-card-day">Day {item.day}</span>

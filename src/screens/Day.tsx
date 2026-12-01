@@ -3,6 +3,7 @@ import type { AttemptResponse, HintResponse, PuzzleResponse, RevealView, StageVi
 import { audio } from '../audio/engine';
 import { EvidenceViewer } from '../components/EvidenceViewer';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button, Dialog, Notice, Spinner, announce } from '../components/ui';
 import { ApiFailure, api } from '../lib/api';
@@ -10,6 +11,8 @@ import { formatDay, useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
 import { Link, navigate } from '../lib/router';
 import { KeyStage } from '../puzzles/KeyStage';
+import { GridStage } from '../puzzles/GridStage';
+import { TwistStage } from '../puzzles/TwistStage';
 import {
   ChoiceStage, CodeStage, CompareStage, DateStage, DialsStage, EvidenceSlotsStage, FieldsStage, PlacementStage, SelectManyStage,
   SortingStage, TextStage, TilesStage,
@@ -42,7 +45,6 @@ export function DayScreen({ day }: { day: number }) {
 
   useEffect(() => {
     void load();
-    void audio.play('door.open');
   }, [load]);
 
   const submit = useCallback(async (stageId: string, answer: unknown): Promise<boolean> => {
@@ -84,7 +86,7 @@ export function DayScreen({ day }: { day: number }) {
   if (error) {
     return (
       <div className="day day-unavailable">
-        <Link to="/" className="back-link"><Glyph name="back" size={18} /> The Village</Link>
+        <Link to="/" className="back-link" onClick={() => void audio.play('ui.back')}><Glyph name="back" size={18} /> The Village</Link>
         <h1>{error.code === 'not_yet' ? 'Not yet' : error.code === 'locked' ? 'One at a time' : 'This door will not open'}</h1>
         <p className="lede">{error.message}</p>
         <Link to="/" className="btn btn-secondary">Back to the village</Link>
@@ -98,7 +100,7 @@ export function DayScreen({ day }: { day: number }) {
 
   return (
     <article className={`day day-${day} chapter-${puzzle.chapter}`} aria-labelledby="day-title">
-      <Link to="/" className="back-link"><Glyph name="back" size={18} /> The Village</Link>
+      <Link to="/" className="back-link" onClick={() => void audio.play('ui.back')}><Glyph name="back" size={18} /> The Village</Link>
       <header className="day-header">
         <p className="eyebrow">Day {day} · {formatDay(puzzle.date)}</p>
         <h1 id="day-title">{puzzle.title}</h1>
@@ -205,6 +207,8 @@ function StageInput({ spec, day, puzzle, busy, submit }: { spec: StageView['spec
     case 'compare': return <CompareStage spec={spec} {...props} />;
     case 'evidence-slots': return <EvidenceSlotsStage spec={spec} {...props} />;
     case 'key': return <KeyStage spec={spec} {...props} />;
+    case 'grid': return <GridStage spec={spec} {...props} />;
+    case 'twist': return <TwistStage spec={spec} {...props} />;
   }
 }
 
@@ -259,14 +263,16 @@ function Rewards({ reveal, onView }: { reveal: RevealView; onView: (id: string) 
 
 function RevealSection({ reveal, day, onView }: { reveal: RevealView; day: number; onView: (id: string) => void }) {
   return (
-    <section className="reveal-section paper" aria-labelledby="reveal-title">
+    <Paper variant="card" className="reveal-section" curl="right">
+      <div aria-labelledby="reveal-title">
       <p className="record-kicker">Solved</p>
       <h2 id="reveal-title">{reveal.title}</h2>
       <div className="prose">{reveal.body.map((p, i) => <p key={i}>{p}</p>)}</div>
       <Rewards reveal={reveal} onView={onView} />
       {day === 24 ? <ChristmasCountdown /> : null}
       {day === 25 ? <Link to="/christmas" className="btn btn-primary">Go to the Christmas Room</Link> : null}
-    </section>
+      </div>
+    </Paper>
   );
 }
 
@@ -298,7 +304,7 @@ function RevealDialog({ reveal, day, onClose, onView }: { reveal: RevealView | n
           <Rewards reveal={reveal} onView={onView} />
           {day === 24 ? <ChristmasCountdown /> : null}
           <div className="reveal-actions">
-            <Button variant="paper" onClick={() => { onClose(); navigate('/'); }}>Back to the village</Button>
+            <Button variant="paper" sound="door.close" onClick={() => { onClose(); navigate('/'); }}>Back to the village</Button>
             {reveal.rewards.length > 0 ? <Button variant="quiet" onClick={() => { onClose(); navigate('/archive'); }}>Open the Archive</Button> : null}
           </div>
         </div>

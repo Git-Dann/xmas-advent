@@ -140,36 +140,15 @@
 }
 
 /* Non-WebGL fallback: an illustrated night village built from CSS (interface graphics). */
+/* Without 3D: a still render of the same village (our own render of the CC0 Kenney models), with a
+   dark wash at the foot so the title always reads. */
 .village-fallback {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 22% 18%, rgba(245, 240, 226, 0.9) 0 2.2%, rgba(245, 240, 226, 0.15) 2.4% 6%, transparent 9%),
-    radial-gradient(1px 1px at 12% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 68% 12%, #fff, transparent),
-    radial-gradient(1px 1px at 82% 28%, #fff, transparent),
-    radial-gradient(1px 1px at 44% 8%, #fff, transparent),
-    linear-gradient(to bottom, #0b1713, #15291f 70%, #1d3529);
-}
-
-.village-fallback::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 22% 0;
-  height: 30%;
-  background:
-    linear-gradient(135deg, transparent 49%, #0e1915 50%) 0 0 / 70px 70px repeat-x,
-    linear-gradient(225deg, transparent 49%, #0e1915 50%) 35px 0 / 70px 70px repeat-x;
-  opacity: 0.9;
-}
-
-.village-fallback::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 24%;
-  background: linear-gradient(to bottom, #dfe7ea, #b9c6c9);
-  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+    linear-gradient(to bottom, rgba(12, 24, 20, 0) 35%, rgba(12, 24, 20, 0.6) 62%, #0c1814 88%),
+    url('/assets/textures/village-still.webp') center 18% / min(100%, 1100px) auto no-repeat,
+    #0c1814;
 }
 
 .village-fallback.is-christmas {
@@ -288,11 +267,18 @@
   display: grid;
   place-items: center;
   border-radius: var(--arch);
+  /* Painted planks over real wood grain, with a raised panel and a worn edge. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.28)),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 18%, rgba(0, 0, 0, 0.16) 18% 19%),
-    #24432f;
-  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.25);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.3)),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 18%, rgba(0, 0, 0, 0.22) 18% 18.8%, rgba(255, 255, 255, 0.05) 18.8% 19.4%),
+    image-set(url('/assets/textures/wood-table.webp') type('image/webp'), url('/assets/textures/wood-table.jpg') type('image/jpeg')) center / 220px,
+    #2a4a34;
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow:
+    inset 0 -10px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.035),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.22);
   transform-origin: left center;
   transition: transform var(--t-object) var(--ease-out), background var(--t-ui);
   backface-visibility: hidden;
@@ -313,11 +299,19 @@
 
 .door-number {
   margin-top: -14%;
+  min-width: 2.1em;
+  padding: 0.18em 0.42em 0.12em;
+  border-radius: 999px;
+  /* A small brass plate, engraved. */
+  background: linear-gradient(160deg, #f3dca0, #c59b4f 45%, #8e6a2c 80%, #d6b56d);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 6.2vw, 2rem);
-  font-weight: 600;
+  font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+  font-weight: 700;
   line-height: 1;
-  color: var(--ivory);
+  text-align: center;
+  color: #3a2810;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
   font-variant-numeric: lining-nums;
 }
 
@@ -396,13 +390,54 @@
   transform: rotateY(-32deg) scale(0.97);
 }
 
+/* Opening: a quick latch jolt, then a fast swing with warm light spilling out (about 340ms). */
+.door.is-opening {
+  z-index: 2;
+}
+
 .door.is-opening .door-light {
   opacity: 1;
+  transition-duration: 120ms;
 }
 
 .door.is-opening .door-leaf {
-  transform: rotateY(-105deg);
-  transition-duration: 480ms;
+  animation: door-swing 340ms cubic-bezier(0.3, 0.7, 0.15, 1) forwards;
+}
+
+.door.is-opening::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 150, 0.55), rgba(234, 162, 76, 0.18) 45%, transparent 70%);
+  pointer-events: none;
+  animation: door-spill 340ms ease-out forwards;
+}
+
+@keyframes door-swing {
+  0% {
+    transform: rotateY(0deg) scale(0.97);
+  }
+  18% {
+    transform: rotateY(-6deg) scale(0.985);
+  }
+  28% {
+    transform: rotateY(-3deg) scale(1);
+  }
+  100% {
+    transform: rotateY(-112deg);
+  }
+}
+
+@keyframes door-spill {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Christmas: a wide double door */
@@ -433,8 +468,7 @@
 
 .door-cell-25 .door-number {
   margin-top: 0;
-  font-size: clamp(2.1rem, 8vw, 2.7rem);
-  color: var(--gold);
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
 }
 
 .door-key {
@@ -524,9 +558,22 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  /* Centred rows of equal cards: a short last row sits in the middle, never leaving a gap. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--s-3);
+}
+
+.evidence-grid > li {
+  display: flex;
+  width: calc((100% - var(--s-3)) / 2);
+  max-width: 190px;
+}
+
+.evidence-grid > li > .evidence-card {
+  height: 100%;
+  min-height: 176px;
 }
 
 .evidence-card {
@@ -581,13 +628,48 @@
   color: var(--ink-soft);
 }
 
-.evidence-card.kind-seal {
-  background: radial-gradient(circle at 50% 35%, #2b4d3f, #13241d);
-  color: var(--ivory);
+/* Archive cards: aged catalogue cards, each with a typed accession stamp. */
+.evidence-card {
+  border-radius: 2px;
+  background-color: #eadcc0;
+  background-image:
+    radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(122, 78, 30, 0.26) 100%),
+    url('/assets/paper/card-stock.webp');
+  background-size: 100% 100%, 320px;
+  background-blend-mode: normal, multiply;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  clip-path: polygon(0 1px, 18% 0, 41% 1.5px, 66% 0, 87% 1px, 100% 0, calc(100% - 1px) 32%, 100% 68%, calc(100% - 1.5px) 100%, 72% calc(100% - 1px), 47% 100%, 21% calc(100% - 1.5px), 0 100%, 1px 61%, 0 28%);
 }
 
-.evidence-card.kind-seal .evidence-card-day {
-  color: var(--mist);
+.evidence-card-art {
+  min-height: 72px;
+}
+
+.evidence-card-thumb {
+  max-width: 96px;
+  max-height: 72px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.25) contrast(1.05);
+}
+
+.evidence-card-title {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-weight: 400;
+  color: #2b1d14;
+}
+
+.evidence-card-day {
+  margin-top: 2px;
+  padding: 1px 6px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  color: #7a2232;
+  border: 1px solid rgba(122, 34, 50, 0.55);
+  border-radius: 2px;
+  rotate: -3deg;
+  opacity: 0.85;
 }
 
 /* ---------- Vault ---------- */
@@ -746,7 +828,6 @@
   z-index: 2;
   max-width: 40rem;
   margin: -90px auto 0;
-  padding: var(--s-6) var(--s-5);
   animation: letter-rise 1.4s var(--ease-out) 0.6s both;
 }
 
@@ -851,4 +932,58 @@
     margin: 0;
     border-radius: 0 0 var(--r-3) var(--r-3);
   }
+}
+
+.christmas-letter .sheet-body {
+  padding: var(--s-6) var(--s-5) var(--s-7);
+}
+
+/* Doors not yet open keep a tarnished plate; today's and finished doors shine. */
+.door.is-future .door-number,
+.door.is-locked .door-number {
+  color: #3a2810;
+  filter: saturate(0.35) brightness(0.5);
+}
+
+.door.is-available .door-number,
+.door.is-in_progress .door-number,
+.door.is-complete .door-number,
+.door-cell-25 .door .door-number {
+  color: #3a2810;
+}
+
+/* Victorian cards fanned on the mantelpiece below the letter: quiet decoration, not a focal point. */
+.christmas-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  margin: var(--s-5) auto var(--s-3);
+  max-width: 460px;
+  padding: 0 var(--s-3);
+}
+
+.christmas-cards img {
+  width: 34%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+  filter: sepia(0.15) saturate(0.9);
+}
+
+.christmas-cards img:nth-child(1) {
+  rotate: -7deg;
+  margin-right: -4%;
+  translate: 0 6px;
+}
+
+.christmas-cards img:nth-child(2) {
+  z-index: 1;
+  width: 38%;
+}
+
+.christmas-cards img:nth-child(3) {
+  rotate: 6deg;
+  margin-left: -4%;
+  translate: 0 8px;
 }

@@ -1,0 +1,393 @@
+{
+  "generated": "2026-11-30",
+  "note": "Aged paper, wax seals, stains and ephemera. Licences and sources: docs/asset-register.json and public/assets/NOTICES.txt.",
+  "files": [
+    {
+      "path": "/assets/seals/seal-gold-tree.webp",
+      "kind": "seal",
+      "dominantColour": "#A37758",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 37526,
+      "description": "Gold/bronze wax seal, emblem: a tree; photographed modern seal, top-down."
+    },
+    {
+      "path": "/assets/seals/seal-maroon-floral.webp",
+      "kind": "seal",
+      "dominantColour": "#321214",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 12936,
+      "description": "Deep maroon wax seal, emblem: ornate floral scroll monogram (no legible letter); base of the tint variants."
+    },
+    {
+      "path": "/assets/seals/seal-red-hands.webp",
+      "kind": "seal",
+      "dominantColour": "#AF4C33",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 34266,
+      "description": "Bright red-orange wax seal, emblem: two clasped hands under three stars, laurel sprigs below."
+    },
+    {
+      "path": "/assets/seals/seal-red-pascal.webp",
+      "kind": "seal",
+      "dominantColour": "#6D0909",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 18054,
+      "description": "Glossy crimson wax seal of Blaise Pascal, emblem: radiant sun over a figure, motto SCIO CUI CREDIDI (CC BY-SA 4.0)."
+    },
+    {
+      "path": "/assets/seals/seal-red-guild-1842.webp",
+      "kind": "seal",
+      "dominantColour": "#B83832",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 42332,
+      "description": "Cracked vermilion 1842 guild wax seal (Sombor), emblem: crowned double-headed eagle with shield, partial lettering."
+    },
+    {
+      "path": "/assets/seals/seal-vermilion-sonta.webp",
+      "kind": "seal",
+      "dominantColour": "#984C32",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 32370,
+      "description": "Worn late-18th-century orange-red municipal wax seal (Sonta), emblem: standing saint with ladder, circular Latin legend; dark age spots."
+    },
+    {
+      "path": "/assets/seals/seal-tint-maroon.webp",
+      "kind": "seal",
+      "dominantColour": "#3F1121",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 15316,
+      "description": "Floral monogram seal recoloured to palette maroon #641D35."
+    },
+    {
+      "path": "/assets/seals/seal-tint-green.webp",
+      "kind": "seal",
+      "dominantColour": "#102019",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 13270,
+      "description": "Floral monogram seal recoloured to palette forest green #203B30."
+    },
+    {
+      "path": "/assets/seals/seal-tint-gold.webp",
+      "kind": "seal",
+      "dominantColour": "#6D5528",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "bytes": 23250,
+      "description": "Floral monogram seal recoloured to champagne gold wax #D3B477."
+    },
+    {
+      "path": "/assets/paper/parchment.webp",
+      "kind": "paper",
+      "dominantColour": "#D6CAAD",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 18786,
+      "description": "Tileable blank beige parchment, soft mottling and faint creases.",
+      "fallback": "/assets/paper/parchment.jpg"
+    },
+    {
+      "path": "/assets/paper/letter-yellowed.webp",
+      "kind": "paper",
+      "dominantColour": "#DFC8A2",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 46840,
+      "description": "Tileable yellowed letter paper, warm tan, fine fibres.",
+      "fallback": "/assets/paper/letter-yellowed.jpg"
+    },
+    {
+      "path": "/assets/paper/card-stock.webp",
+      "kind": "paper",
+      "dominantColour": "#D3CDBD",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 92116,
+      "description": "Tileable grey-beige card stock with fine speckle, for tickets and labels.",
+      "fallback": "/assets/paper/card-stock.jpg"
+    },
+    {
+      "path": "/assets/paper/aged-sheet.webp",
+      "kind": "paper",
+      "dominantColour": "#C5BAAD",
+      "width": 1600,
+      "height": 1450,
+      "alpha": false,
+      "bytes": 72040,
+      "description": "Full sheet of old paper: darkened edges, foxing haze, faint top fold.",
+      "fallback": "/assets/paper/aged-sheet.jpg"
+    },
+    {
+      "path": "/assets/paper/stained-sheet.webp",
+      "kind": "paper",
+      "dominantColour": "#E3CCA5",
+      "width": 1200,
+      "height": 1335,
+      "alpha": false,
+      "bytes": 69508,
+      "description": "Full tea-stained sheet: amber tide marks, water runs along the bottom, creases.",
+      "fallback": "/assets/paper/stained-sheet.jpg"
+    },
+    {
+      "path": "/assets/paper/lined-ledger.webp",
+      "kind": "paper",
+      "dominantColour": "#EADCBD",
+      "width": 1200,
+      "height": 1600,
+      "alpha": false,
+      "bytes": 36468,
+      "description": "Full ruled sheet, pale blue rules and a red margin line on yellowed paper.",
+      "fallback": "/assets/paper/lined-ledger.jpg"
+    },
+    {
+      "path": "/assets/paper/creased-sheet.webp",
+      "kind": "paper",
+      "dominantColour": "#E3D6BB",
+      "width": 1200,
+      "height": 1810,
+      "alpha": false,
+      "bytes": 93280,
+      "description": "Full cream sheet with diagonal fold creases.",
+      "fallback": "/assets/paper/creased-sheet.jpg"
+    },
+    {
+      "path": "/assets/paper/overlay-coffee-rings.webp",
+      "kind": "overlay",
+      "dominantColour": "#BB845E",
+      "width": 1024,
+      "height": 682,
+      "alpha": true,
+      "bytes": 45432,
+      "description": "Transparent overlay: overlapping coffee cup rings (multiply)."
+    },
+    {
+      "path": "/assets/paper/overlay-coffee-rings-2.webp",
+      "kind": "overlay",
+      "dominantColour": "#C29972",
+      "width": 683,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 49254,
+      "description": "Transparent overlay: row of coffee cup rings with a drip spot (multiply)."
+    },
+    {
+      "path": "/assets/paper/overlay-water-stain.webp",
+      "kind": "overlay",
+      "dominantColour": "#988A7D",
+      "width": 756,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 126810,
+      "description": "Transparent overlay: water stain tide line down the left edge and corner blooms (multiply)."
+    },
+    {
+      "path": "/assets/paper/overlay-foxing.webp",
+      "kind": "overlay",
+      "dominantColour": "#7A4E2B",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 44520,
+      "description": "Tileable transparent overlay: scattered small foxing specks (multiply)."
+    },
+    {
+      "path": "/assets/paper/overlay-fold-creases.webp",
+      "kind": "overlay",
+      "dominantColour": "#A9976D",
+      "width": 679,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 221060,
+      "description": "Transparent overlay: fold and crease shadows (multiply)."
+    },
+    {
+      "path": "/assets/paper/overlay-ink-blot.webp",
+      "kind": "overlay",
+      "dominantColour": "#1A1711",
+      "width": 900,
+      "height": 523,
+      "alpha": true,
+      "bytes": 82502,
+      "description": "Transparent overlay: black ink blot with spatter drops and dry-brush wash (multiply or normal)."
+    },
+    {
+      "path": "/assets/paper/grain.webp",
+      "kind": "grain",
+      "dominantColour": "#2B2119",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "bytes": 10588,
+      "description": "Tileable 512px dust/grain overlay, dark specks on transparent (multiply, low opacity)."
+    },
+    {
+      "path": "/assets/paper/grain-light.webp",
+      "kind": "grain",
+      "dominantColour": "#F6EBDC",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "bytes": 112650,
+      "description": "Tileable 512px light dust and scratch overlay for dark screens (normal or screen, low opacity)."
+    },
+    {
+      "path": "/assets/ephemera/map-coast-os90.webp",
+      "kind": "ephemera",
+      "dominantColour": "#EAE5CA",
+      "width": 890,
+      "height": 1200,
+      "alpha": false,
+      "bytes": 273952,
+      "description": "Ordnance Survey Old Series sheet 90 detail: Formby Point, Formby, Altcar, Ince Blundell, Crosby and Sefton coast (19th century)."
+    },
+    {
+      "path": "/assets/ephemera/stamp-penny-black.webp",
+      "kind": "ephemera",
+      "dominantColour": "#54524B",
+      "width": 496,
+      "height": 600,
+      "alpha": false,
+      "bytes": 85136,
+      "description": "Penny Black, 1840, unused (corner letters B-D)."
+    },
+    {
+      "path": "/assets/ephemera/stamp-twopenny-blue.webp",
+      "kind": "ephemera",
+      "dominantColour": "#6789A7",
+      "width": 517,
+      "height": 600,
+      "alpha": false,
+      "bytes": 51478,
+      "description": "Two Penny Blue, 1840, unused (M-E)."
+    },
+    {
+      "path": "/assets/ephemera/stamp-penny-red.webp",
+      "kind": "ephemera",
+      "dominantColour": "#976848",
+      "width": 296,
+      "height": 346,
+      "alpha": false,
+      "bytes": 15534,
+      "description": "Penny Red-Brown, 1841, unused (Q-I); small source."
+    },
+    {
+      "path": "/assets/ephemera/stamp-penny-red-maltese-cancel.webp",
+      "kind": "ephemera",
+      "dominantColour": "#896447",
+      "width": 511,
+      "height": 600,
+      "alpha": false,
+      "bytes": 110182,
+      "description": "Penny Red, 1841, used with black Maltese Cross cancellation (R-A)."
+    },
+    {
+      "path": "/assets/ephemera/postmark-maltese-cross.webp",
+      "kind": "ephemera",
+      "dominantColour": "#AF3427",
+      "width": 304,
+      "height": 309,
+      "alpha": true,
+      "bytes": 18648,
+      "description": "Transparent red Maltese Cross cancellation (1840) lifted from a Mulready envelope."
+    },
+    {
+      "path": "/assets/ephemera/cover-penny-black-1840.webp",
+      "kind": "ephemera",
+      "dominantColour": "#D2C8BB",
+      "width": 900,
+      "height": 556,
+      "alpha": false,
+      "bytes": 24108,
+      "description": "1840 letter cover with Penny Black and handwritten London address."
+    },
+    {
+      "path": "/assets/ephemera/ticket-drury-lane.webp",
+      "kind": "ephemera",
+      "dominantColour": "#CCC6B6",
+      "width": 600,
+      "height": 438,
+      "alpha": false,
+      "bytes": 78276,
+      "description": "Engraved Theatre Royal Drury Lane benefit ticket, 1790s (after Hogarth)."
+    },
+    {
+      "path": "/assets/ephemera/ticket-caledonian-ball.webp",
+      "kind": "ephemera",
+      "dominantColour": "#E3D6C1",
+      "width": 600,
+      "height": 425,
+      "alpha": false,
+      "bytes": 29798,
+      "description": "Engraved Ladies' Ticket of Admission to the Annual Caledonian Ball, 1824."
+    },
+    {
+      "path": "/assets/ephemera/card-robin-holly.webp",
+      "kind": "ephemera",
+      "dominantColour": "#D8C5B7",
+      "width": 600,
+      "height": 382,
+      "alpha": false,
+      "bytes": 45410,
+      "description": "Victorian Christmas card, 1874: boy and robin pulling a holly cart in snow, red patterned border."
+    },
+    {
+      "path": "/assets/ephemera/card-christmas-pudding.webp",
+      "kind": "ephemera",
+      "dominantColour": "#D9C8B7",
+      "width": 600,
+      "height": 326,
+      "alpha": false,
+      "bytes": 25916,
+      "description": "Christmas pudding with holly, 'A Merrie Christmas and Happy New Year', 1889-90."
+    },
+    {
+      "path": "/assets/ephemera/card-holly-mistletoe.webp",
+      "kind": "ephemera",
+      "dominantColour": "#E8D9C9",
+      "width": 600,
+      "height": 329,
+      "alpha": false,
+      "bytes": 31138,
+      "description": "'Mr. Holly and Miss Mistletoe' Happy New Year card, 1889-90."
+    },
+    {
+      "path": "/assets/ephemera/key-gilt.webp",
+      "kind": "ephemera",
+      "dominantColour": "#947132",
+      "width": 171,
+      "height": 600,
+      "alpha": true,
+      "bytes": 25766,
+      "description": "Cut-out 18th-century gilt chamberlain's key with crowned openwork bow."
+    },
+    {
+      "path": "/assets/ephemera/twine-knot.webp",
+      "kind": "ephemera",
+      "dominantColour": "#CEB293",
+      "width": 600,
+      "height": 229,
+      "alpha": true,
+      "bytes": 31784,
+      "description": "Cut-out knot of natural raffia twine, ends faded."
+    }
+  ]
+}

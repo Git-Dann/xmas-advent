@@ -84,12 +84,24 @@
 }
 
 .stage {
+  position: relative;
   display: grid;
   gap: var(--s-3);
   padding: var(--s-5) var(--s-4);
-  border-radius: var(--r-3);
-  background: linear-gradient(180deg, rgba(27, 47, 39, 0.9), rgba(21, 38, 31, 0.9));
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+  border-radius: 6px;
+  /* A green leather desk blotter: leather grain, darkened edges, a tooled gold inner rule. */
+  background-color: #1b3328;
+  background-image:
+    radial-gradient(140% 100% at 50% 30%, rgba(43, 77, 63, 0.35), transparent 70%),
+    radial-gradient(120% 120% at 50% 50%, transparent 60%, rgba(5, 12, 9, 0.55) 100%),
+    linear-gradient(rgba(27, 51, 40, 0.86), rgba(27, 51, 40, 0.86)),
+    image-set(url('/assets/textures/leather-brown.webp') type('image/webp'), url('/assets/textures/leather-brown.jpg') type('image/jpeg'));
+  background-size: 100% 100%, 100% 100%, cover, 420px;
+  box-shadow:
+    inset 0 0 0 5px rgba(10, 20, 15, 0.55),
+    inset 0 0 0 6px rgba(211, 180, 119, 0.32),
+    inset 0 2px 14px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.4);
   animation: stage-in var(--t-object) var(--ease-out);
 }
 
@@ -101,8 +113,8 @@
 }
 
 .stage.is-complete {
-  padding: var(--s-3) var(--s-4);
-  background: rgba(211, 180, 119, 0.06);
+  padding: var(--s-4) var(--s-4);
+  opacity: 0.85;
 }
 
 .stage-count {
@@ -176,12 +188,44 @@
 }
 
 .lock-plate {
+  position: relative;
   display: flex;
   gap: var(--s-4);
-  padding: var(--s-4) var(--s-4);
-  border-radius: var(--r-3);
-  background: linear-gradient(180deg, #e0c48b, #b8955a 50%, #8a6b30);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: var(--s-5) var(--s-5);
+  border-radius: 10px;
+  /* Brushed brass: fine horizontal grain over a warm metallic gradient, with a bevelled edge. */
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
+    radial-gradient(120% 80% at 30% 20%, rgba(255, 240, 200, 0.55), transparent 55%),
+    linear-gradient(160deg, #e4c88f, #b8955a 45%, #8a6b30 80%, #a7864c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 190, 0.5),
+    inset 0 0 0 3px rgba(90, 66, 24, 0.35),
+    inset 0 -6px 14px rgba(60, 40, 12, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Screw heads in each corner. */
+.lock-plate::before,
+.lock-plate::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 44%, rgba(50, 34, 10, 0.75) 44% 56%, transparent 56%),
+    radial-gradient(circle at 35% 35%, #f3dfae, #9c7c45 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 calc(100% + 0px) 0 0 transparent;
+}
+
+.lock-plate::before {
+  left: 9px;
+}
+
+.lock-plate::after {
+  right: 9px;
 }
 
 .lock-group {
@@ -621,10 +665,12 @@
   box-shadow: inset 0 0 0 2px rgba(211, 180, 119, 0.3), 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
-.placement-emblem .slot-glyph-star { grid-area: n; }
-.placement-emblem .slot-glyph-moon { grid-area: e; }
-.placement-emblem .slot-glyph-home { grid-area: s; }
-.placement-emblem .slot-glyph-heart { grid-area: w; }
+/* Sockets are served top, right, bottom, left. */
+.placement-emblem > li:nth-child(1) { grid-area: n; }
+.placement-emblem > li:nth-child(2) { grid-area: e; }
+.placement-emblem > li:nth-child(3) { grid-area: s; }
+.placement-emblem > li:nth-child(4) { grid-area: w; }
+.placement-emblem > li { min-width: 0; }
 
 .placement-emblem .placement-slot {
   border-radius: 50%;
@@ -1011,10 +1057,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
-  max-height: 260px;
-  overflow: auto;
   border-radius: var(--r-2);
   background: rgba(0, 0, 0, 0.25);
+}
+
+.evidence-slot .btn-quiet {
+  padding-inline: 0;
 }
 
 .evidence-chip.is-placed {
@@ -1056,8 +1104,8 @@
     var(--ivory);
   clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
   display: grid;
-  place-items: end center;
-  padding-bottom: 14%;
+  place-items: end start;
+  padding: 0 0 7% 8%;
 }
 
 .envelope-address {
@@ -1149,7 +1197,7 @@
 }
 
 .record-enclosure {
-  transform: rotate(-1deg);
+  transform: rotate(-0.8deg);
   animation: unfold var(--t-reveal) var(--ease-out) 0.3s both;
 }
 
@@ -1170,8 +1218,59 @@
   gap: var(--s-3);
 }
 
+.frost-panes:has(.has-stars) {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Stars etched into the top rail of the frame, visible through the frost. */
+.frost-pane.has-stars {
+  padding-top: 40px;
+  min-height: 190px;
+  box-shadow: inset 0 0 0 8px #3a271c, inset 0 30px 0 0 #3a271c, inset 0 0 0 9px rgba(211, 180, 119, 0.3), var(--shadow-1);
+}
+
+.frost-pane.has-stars .frost-canvas {
+  top: 30px;
+  height: calc(100% - 38px);
+}
+
+.frost-stars {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  z-index: 3;
+}
+
+.frost-stars svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #d3b477;
+  stroke-width: 0.9;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
+}
+
+.frost-pane.has-stars .frost-text {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.frost-pane.is-figure .frost-text {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  font-size: 4.2rem;
+  line-height: 1;
+  font-weight: 500;
+}
+
 @media (min-width: 700px) {
-  .frost-panes {
+  .frost-panes,
+  .frost-panes:has(.has-stars) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -1265,6 +1364,25 @@
   fill: var(--gold);
 }
 
+.clock-minute-tick {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+
+.clock-letter {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 19px;
+  fill: var(--ink);
+}
+
+.clock-rim-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ivory-dim, rgba(244, 235, 221, 0.75));
+  text-align: center;
+}
+
 .clock-scene .field-label {
   justify-self: stretch;
 }
@@ -1294,10 +1412,12 @@
 }
 
 .postcard {
+  position: relative;
   width: min(100%, 460px);
   padding: var(--s-5);
+  padding-right: calc(var(--s-5) + 64px);
   border-radius: 4px;
-  background: linear-gradient(160deg, #e7eef0, #f6f1e6 60%);
+  background: linear-gradient(160deg, rgba(231, 238, 240, 0.55), rgba(246, 241, 230, 0.35) 60%), url('/assets/paper/card-stock.webp') center / 420px;
   color: var(--ink);
   box-shadow: var(--shadow-paper);
   animation: windy 1.4s var(--ease-in-out) infinite;
@@ -1348,19 +1468,18 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--r-2);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 110%, rgba(231, 222, 200, 0.95), transparent 60%),
-    linear-gradient(to bottom, #efe6d3, #e2d6bd 55%, #cfc2a3);
+  background-color: #f1e8d6;
+  background-image: linear-gradient(rgba(241, 232, 214, 0.86), rgba(241, 232, 214, 0.86)),
+    image-set(url('/assets/textures/paper-fine.webp') type('image/webp'), url('/assets/textures/paper-fine.jpg') type('image/jpeg'));
+  background-size: cover, 512px;
   box-shadow: var(--shadow-paper);
 }
 
 .woodland-pines {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(135deg, transparent 47%, rgba(42, 33, 28, 0.22) 48% 52%, transparent 53%) 0 20% / 60px 120px,
-    linear-gradient(225deg, transparent 47%, rgba(42, 33, 28, 0.22) 48% 52%, transparent 53%) 0 20% / 60px 120px;
-  opacity: 0.6;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(122, 95, 43, 0.18) 100%);
+  pointer-events: none;
 }
 
 .woodland-object {
@@ -1380,6 +1499,8 @@
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  /* Lift each plate's paper towards white so it disappears into the page under multiply. */
+  filter: grayscale(0.2) contrast(1.35) brightness(1.12);
   pointer-events: none;
 }
 
@@ -1489,9 +1610,21 @@
 }
 
 .clues {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  /* Notes pinned in centred rows: an odd one out sits in the middle, never leaving a hole. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: var(--s-3);
+}
+
+.clues > .clue {
+  flex: 1 1 200px;
+  max-width: min(100%, 300px);
+}
+
+.clues > .record {
+  flex: 1 1 100%;
 }
 
 .clue {
@@ -1500,9 +1633,6 @@
   align-content: start;
 }
 
-.clue:nth-child(2n) {
-  transform: rotate(0.8deg);
-}
 
 .clue-glyph {
   color: var(--maroon);
@@ -1606,7 +1736,7 @@
 }
 
 /* ---------- Reveal ---------- */
-.reveal-section {
+.reveal-section .sheet-body {
   display: grid;
   gap: var(--s-3);
 }
@@ -1688,13 +1818,19 @@
   align-items: center;
   gap: var(--s-2);
   min-height: 52px;
-  padding: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-3) var(--s-2) 28px;
   border: 0;
-  border-radius: var(--r-2);
-  background: #fffaf0;
-  color: var(--ink);
-  font-weight: 650;
-  box-shadow: 0 0 0 1px rgba(122, 95, 43, 0.35), var(--shadow-1);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 14px 50%, rgba(60, 40, 20, 0.75) 0 3.5px, rgba(80, 55, 25, 0.4) 4px, transparent 5px),
+    url('/assets/paper/card-stock.webp') center / 260px,
+    #efe5d0;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  color: #2b1d14;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  filter: drop-shadow(0 2px 3px rgba(60, 35, 10, 0.35));
   cursor: pointer;
 }
 
@@ -1805,4 +1941,1772 @@
   font-size: 1.3rem;
   font-weight: 700;
   box-shadow: var(--shadow-1);
+}
+
+/* ---------- Day 1: the cracking seal. No decorated capitals: the acrostic must be found, not shown. ---------- */
+
+.envelope-seal {
+  width: 76px;
+  height: 76px;
+}
+
+.seal-half {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 520ms cubic-bezier(0.3, 0.6, 0.2, 1), opacity 520ms ease-in;
+}
+
+.seal-half-left {
+  /* Overlaps the right half by a pixel so no hairline shows until the seal actually breaks. */
+  clip-path: polygon(0 0, calc(54% + 1.5px) 0, calc(44% + 1.5px) 38%, calc(56% + 1.5px) 61%, calc(46% + 1.5px) 100%, 0 100%);
+}
+
+.seal-half-right {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 56% 61%, 44% 38%);
+}
+
+.envelope-scene.is-opening .envelope-seal,
+.envelope-scene.is-opening .envelope-seal:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.envelope-scene.is-opening .seal-half-left {
+  transform: translate(-26px, 34px) rotate(-24deg);
+  opacity: 0;
+}
+
+.envelope-scene.is-opening .seal-half-right {
+  transform: translate(24px, 40px) rotate(19deg);
+  opacity: 0;
+}
+
+.seal-crumbs i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #7d2744;
+  opacity: 0;
+}
+
+.envelope-scene.is-opening .seal-crumbs i {
+  animation: crumb 600ms cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+
+.envelope-scene.is-opening .seal-crumbs i:nth-child(1) { --dx: -30px; --dy: 30px; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(2) { --dx: 26px; --dy: 22px; animation-delay: 30ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(3) { --dx: -8px; --dy: 46px; animation-delay: 60ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(4) { --dx: 14px; --dy: 50px; animation-delay: 20ms; }
+.envelope-scene.is-opening .seal-crumbs i:nth-child(5) { --dx: -20px; --dy: 12px; animation-delay: 45ms; }
+
+@keyframes crumb {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(160deg); }
+}
+
+/* Letters resolve line by line from a soft blur (after Animata's Focus Blur Resolve, MIT). */
+.letter .sheet-body > p {
+  animation: focus-resolve 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.letter .sheet-body > p:nth-child(1) { animation-delay: 150ms; }
+.letter .sheet-body > p:nth-child(2) { animation-delay: 420ms; }
+.letter .sheet-body > p:nth-child(3) { animation-delay: 690ms; }
+.letter .sheet-body > p:nth-child(4) { animation-delay: 960ms; }
+.letter .sheet-body > p:nth-child(5) { animation-delay: 1230ms; }
+.letter .sheet-body > p:nth-child(6) { animation-delay: 1500ms; }
+.letter .sheet-body > p:nth-child(7) { animation-delay: 1770ms; }
+.letter .sheet-body > p:nth-child(8) { animation-delay: 2040ms; }
+.letter .sheet-body > p:nth-child(9) { animation-delay: 2310ms; }
+
+@keyframes focus-resolve {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- Day 3: torn ticket pieces, matched by their edges ---------- */
+.ticket-piece {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ticket-piece-body {
+  fill: #e8d4ab;
+  stroke: rgba(90, 60, 30, 0.35);
+  stroke-width: 0.6;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.ticket-piece-line,
+.ticket-piece-title {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  fill: #5b2330;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.ticket-piece-title {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 15px;
+  fill: #2b1d14;
+  letter-spacing: 0.02em;
+}
+
+/* Assembled, the four slots sit edge to edge like one ticket. */
+.placement-ticket {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.placement-ticket .placement-slot {
+  min-height: 64px;
+  padding: 0;
+  border-radius: 0;
+}
+
+.placement-ticket .placement-slot.is-filled {
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Overlap neighbours by the depth of the tear so matching edges interlock. */
+.placement-ticket .placement-slot-wrap + .placement-slot-wrap .ticket-piece {
+  margin-left: -5px;
+  width: calc(100% + 5px);
+}
+
+.placement-ticket .placement-slot-wrap {
+  gap: 2px;
+}
+
+.placement-pool-ticket {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.placement-pool-ticket .piece {
+  padding: var(--s-2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.placement-ticket .slot-caption {
+  display: none;
+}
+
+.placement-ticket .placement-slot:not(.is-filled) {
+  border-radius: 7px;
+}
+
+/* The lock's self-check: an engraved running total under the wheels. */
+.lock-sum {
+  margin: var(--s-2) 0 0;
+  text-align: center;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 235, 221, 0.72);
+}
+
+.lock-sum strong {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-left: 0.3em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #e9cf95;
+  font-weight: 400;
+}
+
+/* A letter the wind took: a small pencilled box on the line. */
+.postcard-gap {
+  display: inline-block;
+  min-width: 0.62em;
+  height: 0.95em;
+  margin: 0 1px;
+  vertical-align: -0.12em;
+  border-bottom: 1.5px solid currentColor;
+  background: rgba(120, 80, 40, 0.1);
+  opacity: 0.85;
+}
+
+.postcard-word {
+  white-space: nowrap;
+}
+
+/* ---------- Thread grid (Day 8, Day 23): a red thread across squares ---------- */
+.thread-grid-wrap {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 4px;
+  background: #2a1d12;
+  box-shadow: inset 0 0 0 1px rgba(211, 180, 119, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.thread-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.thread-row,
+.thread-gridcell {
+  display: contents;
+}
+
+.thread-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  background: #e9dcc0;
+  color: #2b1d14;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.thread-cell:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+/* Open sand: warm, speckled. */
+.thread-cell.terrain-sand {
+  background-color: #e6d3a8;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(120, 85, 40, 0.28) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 70% 60%, rgba(120, 85, 40, 0.22) 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 45% 80%, rgba(120, 85, 40, 0.2) 0 0.6px, transparent 1.2px);
+  background-size: 9px 9px, 11px 11px, 7px 7px;
+}
+
+/* Pinewood: inked green paper. */
+.thread-cell.terrain-pine {
+  background-color: #c9d1b0;
+  background-image: linear-gradient(160deg, rgba(40, 70, 40, 0.18), rgba(20, 40, 25, 0.28));
+}
+
+.thread-cell-pine {
+  width: 62%;
+  height: 62%;
+  fill: #2f4a2e;
+  opacity: 0.85;
+}
+
+.thread-cell-image {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.05);
+  pointer-events: none;
+}
+
+.thread-cell.terrain-gate {
+  background: #d9c49a;
+}
+
+.thread-cell-gate {
+  width: 60%;
+  height: 46%;
+  border: 2px solid #4a3220;
+  border-bottom: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, #4a3220 5px 7px);
+  border-radius: 1px;
+}
+
+.thread-cell-stamp {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #7a2232;
+}
+
+.thread-cell.is-threaded {
+  box-shadow: inset 0 0 0 2px rgba(140, 28, 40, 0.55);
+}
+
+.thread-cell.is-end {
+  box-shadow: inset 0 0 0 3px #8c1c28;
+}
+
+.thread-cell.is-shaking {
+  animation: thread-shake 360ms ease;
+}
+
+@keyframes thread-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.thread-line {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.thread-line polyline {
+  fill: none;
+  stroke: #a3192b;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 4px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- The windowed card (Day 9, Day 17) ---------- */
+.grille-scene {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  justify-items: center;
+}
+
+.grille-stage {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  /* Room for the card lying beneath, sized from the stage itself, not the column. */
+  margin-bottom: calc(min(100cqi, 340px) * 0.55 + 24px);
+  transition: margin-bottom 450ms var(--ease-out);
+}
+
+.grille-stage.is-laid {
+  margin-bottom: 0;
+}
+
+.grille-base,
+.grille-card {
+  position: absolute;
+  inset: 0;
+}
+
+.grille-cells {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+/* The back of the ticket: dull in ordinary light, the hidden ink glows under the lamp. */
+.grille-base {
+  border-radius: 3px;
+  background: #b9a37a image-set(url('/assets/textures/paper-crumpled.webp') type('image/webp'), url('/assets/textures/paper-crumpled.jpg') type('image/jpeg')) center / 360px;
+  background-blend-mode: multiply;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  filter: brightness(0.55) saturate(0.7);
+  transition: filter 500ms ease;
+}
+
+.grille-stage.is-lit .grille-base {
+  filter: none;
+  background-color: #d7c39c;
+}
+
+.grille-stage.is-lit .grille-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(150, 110, 255, 0.28), rgba(80, 40, 160, 0.12) 55%, transparent 80%);
+  mix-blend-mode: screen;
+}
+
+.grille-cell {
+  display: grid;
+  place-items: center;
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: clamp(1rem, 5.4vw, 1.45rem);
+  color: transparent;
+  transition: color 500ms ease, text-shadow 500ms ease;
+}
+
+.grille-stage.is-lit .grille-cell {
+  color: #3b2a7a;
+  text-shadow: 0 0 6px rgba(140, 100, 255, 0.55);
+}
+
+.grille-mark {
+  position: absolute;
+  top: 2.2%;
+  left: 2.2%;
+  width: 5.5%;
+  height: 5.5%;
+}
+
+.grille-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.grille-mark-base svg {
+  fill: rgba(90, 40, 30, 0.75);
+}
+
+/* The card: stiff stock with square windows. Laid, it sits exactly on the ticket's grid. */
+.grille-card {
+  --turns: 0;
+  z-index: 2;
+  padding: 0;
+  transform-origin: 50% 50%;
+  transform: translateY(calc(77.5% + 16px)) scale(0.55) rotate(calc(var(--turns) * 90deg));
+  transition: transform 450ms var(--ease-spring);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+}
+
+.grille-stage.is-laid .grille-card {
+  transform: rotate(calc(var(--turns) * 90deg));
+}
+
+.grille-card-cells {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.grille-solid {
+  background: #ece1c9;
+  /* Overlap neighbours by half a pixel so the card reads as one sheet, with no seams. */
+  box-shadow: 0 0 0 0.6px #ece1c9;
+}
+
+.grille-hole {
+  background: transparent;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(80, 50, 20, 0.45);
+}
+
+/* Lying beside the ticket, the windows show the dark table beneath. */
+.grille-stage:not(.is-laid) .grille-hole {
+  background: #1d140c;
+}
+
+.grille-mark-card {
+  z-index: 1;
+}
+
+.grille-mark-card svg {
+  fill: #7a2232;
+}
+
+.grille-caption {
+  margin: 0;
+  max-width: 34ch;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(244, 235, 221, 0.75);
+}
+
+.grille-controls {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+/* A real Penny Red, perforations and all, with a Maltese Cross cancel across its corner. */
+.postcard-stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 50px;
+  rotate: 3deg;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.postcard-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.postcard-postmark {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 58px;
+  height: auto;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  rotate: -14deg;
+  pointer-events: none;
+}
+
+/* ---------- Fold-in card (Day 10) ---------- */
+.fold-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s-3);
+}
+
+.fold-card {
+  width: 100%;
+}
+
+.fold-card .sheet-body {
+  padding-bottom: var(--s-5);
+}
+
+.fold-title {
+  margin: 0 0 var(--s-3);
+  text-align: center;
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.15rem;
+  color: var(--burgundy);
+}
+
+.fold-grid {
+  display: grid;
+  row-gap: 10px;
+  align-items: start;
+  justify-content: center;
+}
+
+.fold-seg {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: #2b1d14;
+  min-width: 0;
+}
+
+.fold-crease {
+  align-self: stretch;
+  justify-self: center;
+  width: 0;
+  border-left: 1.5px dashed rgba(90, 60, 30, 0.45);
+}
+
+.fold-crease.is-fold {
+  width: 6px;
+  border-left: 0;
+  background: linear-gradient(90deg, rgba(60, 35, 15, 0.38), rgba(255, 250, 235, 0.5) 50%, rgba(60, 35, 15, 0.3));
+  border-radius: 2px;
+}
+
+.fold-crease-button {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  width: 44px;
+  min-height: 44px;
+  margin-bottom: 2px;
+  padding: 2px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(90, 60, 30, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(90, 60, 30, 0.35);
+  color: #5b2330;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.fold-arrow {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.fold-crease-button:hover:not(:disabled) {
+  background: rgba(90, 60, 30, 0.2);
+}
+
+.fold-crease-button.is-chosen {
+  background: var(--maroon);
+  color: #f6eedc;
+  box-shadow: 0 0 0 3px rgba(122, 34, 50, 0.3);
+  animation: crease-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes crease-pulse {
+  50% { box-shadow: 0 0 0 6px rgba(122, 34, 50, 0.15); }
+}
+
+.fold-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.fold-option.is-on {
+  background: var(--gold);
+  color: #2b1d0e;
+}
+
+.fold-crease-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.fold-scene.is-folded .fold-card {
+  animation: fold-squeeze 520ms var(--ease-spring);
+}
+
+.fold-scene.is-instant .fold-card {
+  animation: none;
+}
+
+@keyframes fold-squeeze {
+  0% { transform: scaleX(1.06); }
+  40% { transform: scaleX(0.94); }
+  100% { transform: scaleX(1); }
+}
+
+.fold-caption {
+  margin: 0;
+  max-width: 36ch;
+  text-align: center;
+  font-size: 0.95rem;
+  color: rgba(244, 235, 221, 0.85);
+}
+
+/* ---------- Holiday code and the cipher wheel (Day 13 onwards) ---------- */
+.cipher-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  justify-items: center;
+}
+
+.cipher-lines,
+.cipher-note {
+  width: 100%;
+}
+
+.cipher-title {
+  margin: 0 0 var(--s-2);
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.1rem;
+  color: var(--burgundy);
+}
+
+.cipher-line {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  word-break: break-word;
+}
+
+.cipher-line + .cipher-line {
+  margin-top: var(--s-2);
+}
+
+.cipher-lines .sheet-body {
+  padding-bottom: var(--s-5);
+}
+
+.cipher-wheel {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.cipher-wheel-svg {
+  width: min(86vw, 300px);
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cipher-outer-disc {
+  fill: #e9dcc0;
+  stroke: #8a6b30;
+  stroke-width: 2;
+}
+
+.cipher-outer-letter,
+.cipher-inner-letter {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 13px;
+  fill: #2b1d14;
+}
+
+.cipher-inner {
+  transform-origin: 110px 110px;
+  transition: transform 260ms var(--ease-spring);
+}
+
+.cipher-inner-disc {
+  fill: #c9ae7a;
+  stroke: #6e5221;
+  stroke-width: 1.5;
+}
+
+.cipher-inner-letter {
+  font-size: 12px;
+  fill: #5b2330;
+}
+
+.cipher-inner-pip {
+  fill: #7a2232;
+}
+
+.cipher-hub {
+  fill: #3a271c;
+  stroke: #d3b477;
+  stroke-width: 1;
+}
+
+.cipher-hub-count {
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-variant-numeric: lining-nums;
+  font-size: 22px;
+  fill: #f1e3c0;
+}
+
+.cipher-hub-label {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  fill: rgba(241, 227, 192, 0.7);
+}
+
+.cipher-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(244, 235, 221, 0.75);
+}
+
+.cipher-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.cipher-lookup {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-1);
+}
+
+.cipher-lookup-input {
+  width: 4.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cipher-lookup-result {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+}
+
+.tool-open {
+  margin-top: var(--s-2);
+}
+
+/* Archive tools: kept on an aged card, like everything else in the collection. */
+.tool-list .tool {
+  color: #2b1d14;
+  border-radius: 2px;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.22) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #eadcc0;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* The cipher wheel on paper: ink-coloured controls rather than the dark-page palette. */
+.tool-list .tool .cipher-status,
+.tool-list .tool .field-label,
+.tool-list .tool .cipher-lookup-result {
+  color: #3b2a14;
+}
+
+.tool-list .tool .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tool-list .tool .cipher-lookup-input {
+  color: #2b1d14;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(90, 60, 30, 0.45);
+}
+
+.tool-list .tool .muted {
+  color: #5a4632;
+}
+
+.tool-list .tool svg {
+  color: #7a2232;
+}
+
+.tool-list .tool .tool-title {
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.15rem;
+}
+
+.tool-list .tool-open summary {
+  color: #7a2232;
+}
+
+.tool-open summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+
+/* ---------- Letter wheels: a brass cryptex (Day 14, Day 23) ---------- */
+.lock-plate-letters {
+  padding: var(--s-4) var(--s-3);
+  justify-content: center;
+}
+
+.lock-plate-letters .lock-group {
+  gap: 3px;
+}
+
+.wheel-letters.wheel-small .wheel-window {
+  width: 32px;
+  height: 78px;
+}
+
+.wheel-letters .wheel-btn {
+  width: 32px;
+}
+
+.wheel-letters .wheel-current {
+  font-size: 1.6rem;
+}
+
+.wheel-letters .wheel-prev,
+.wheel-letters .wheel-next {
+  font-size: 0.85rem;
+}
+
+/* Catalogue tags: each object to sort is a small aged card, typed by the Curator. */
+.sort-item {
+  border-radius: 3px;
+  background: #e8dcc2 url('/assets/paper/card-stock.webp') center / 360px;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(90, 60, 30, 0.2);
+  color: #2b1d14;
+}
+
+.sort-item-name {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.sort-item-name svg {
+  flex: none;
+  color: #7a2232;
+}
+
+.sort-item .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.35);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* A statement of words rather than letters: smaller, plainer type in each cell. */
+.grille-stage.is-words {
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: calc(min(100cqi, 440px) * 0.3 + 24px);
+}
+
+.grille-stage.is-words.is-laid {
+  margin-bottom: 0;
+}
+
+.grille-stage.is-words .grille-cell {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  /* Whole words only: scale the type with the card rather than breaking a word in two. */
+  font-size: clamp(0.5rem, 2.1vw, 0.82rem);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #2b1d14;
+  text-shadow: none;
+  text-align: center;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.grille-stage.is-words .grille-base {
+  filter: none;
+  background-color: #e6d8ba;
+}
+
+.evidence-slot-hint {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.evidence-slots-lede {
+  color: var(--mist);
+  margin: 0;
+}
+
+.evidence-slot-hint {
+  font-size: 1rem;
+  color: var(--ivory);
+}
+
+.evidence-slot-actions,
+.evidence-slot-placed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.evidence-slot-type {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.evidence-slot-type .input {
+  width: 100%;
+}
+
+/* ---------- Cube face (Day 19): slide rows and columns like a Rubik's layer ---------- */
+.twist {
+  display: grid;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  gap: 4px;
+}
+
+.twist-arrow {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(211, 180, 119, 0.12);
+  color: var(--gold);
+  cursor: pointer;
+  align-self: center;
+  justify-self: center;
+}
+
+.twist-arrow:active {
+  background: rgba(211, 180, 119, 0.28);
+}
+
+.twist-face {
+  display: grid;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #121212;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.twist-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-size: clamp(1.6rem, 8vw, 2.3rem);
+  font-weight: 700;
+  color: #141414;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  animation: digit-in var(--t-press) var(--ease-out);
+}
+
+/* No orphaned cells: two, three or four places always sit in a single complete row. */
+.placement-count-2 { grid-template-columns: repeat(2, 1fr); }
+.placement-count-3 { grid-template-columns: repeat(3, 1fr); }
+.placement-count-4 { grid-template-columns: repeat(4, 1fr); }
+
+.placement-count-4 .placement-slot {
+  min-height: 84px;
+  padding: var(--s-1);
+  font-size: 0.85rem;
+}
+
+/* ---------- Coloured pieces (Day 21): race cars with their numbers ---------- */
+.placement-pool-swatches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.placement-swatches .placement-slot-wrap {
+  align-content: start;
+}
+
+.placement-pool-swatches .piece,
+.placement-swatches .placement-slot {
+  min-height: 108px;
+  padding: var(--s-2) 4px;
+  gap: 6px;
+}
+
+.placement-swatches .placement-slot {
+  height: 108px;
+}
+
+.placement-swatches .placement-slot:not(.is-filled) .slot-name {
+  font-size: 0.95rem;
+}
+
+.piece-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--swatch);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+.piece-roundel {
+  position: absolute;
+  right: -10px;
+  top: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 0 0 0 2.5px var(--swatch), 0 1px 3px rgba(0, 0, 0, 0.35);
+  color: #1b1b1b;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.placement-pool-swatches .piece-label,
+.placement-swatches .piece-label {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .placement-pool-swatches .piece-label,
+  .placement-swatches .piece-label {
+    font-size: 0.88rem;
+  }
+}
+
+/* ---------- Evidence board (Day 23): pinned cards with filing stamps ---------- */
+.thread-cell.terrain-card {
+  background: #efe5d0 url('/assets/paper/card-stock.webp') center / 240px;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  align-content: center;
+  padding: 14px 4px 4px;
+}
+
+.thread-cell.terrain-card::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e46a6a, #8c1c28 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.thread-cell-title {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: clamp(0.5rem, 2.3vw, 0.68rem);
+  line-height: 1.15;
+  text-align: center;
+  color: #2b1d14;
+  overflow-wrap: anywhere;
+}
+
+.terrain-card .thread-cell-stamp {
+  top: 2px;
+  left: 4px;
+  right: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.thread-legend {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.thread-legend li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  column-gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: 3px;
+  background: rgba(244, 235, 221, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.thread-legend li.is-threaded {
+  box-shadow: inset 0 0 0 1.5px rgba(163, 25, 43, 0.75);
+}
+
+.thread-legend-stamp {
+  grid-row: span 2;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  color: #e48b95;
+  font-size: 1rem;
+}
+
+.thread-legend-title {
+  font-weight: 600;
+}
+
+.thread-legend-detail {
+  font-size: 0.88rem;
+  color: rgba(244, 235, 221, 0.78);
+}
+
+/* Hints arrive as slips of card from the Curator's desk. Plain, readable type for instructions. */
+.hint {
+  border-radius: 2px;
+  color: #2b1d14;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.2) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #ebdfc5;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  clip-path: polygon(0 1px, 22% 0, 48% 1.5px, 73% 0, 100% 1px, calc(100% - 1px) 50%, 100% 100%, 76% calc(100% - 1.5px), 51% 100%, 24% calc(100% - 1px), 0 100%, 1px 50%);
+}
+
+.hint:nth-child(even) {
+  rotate: 0.35deg;
+}
+
+.hint:nth-child(odd) {
+  rotate: -0.25deg;
+}
+
+.hint .hint-num {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  color: #7a2232;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(122, 34, 50, 0.5);
+}
+
+.cipher-instruction {
+  margin: 0;
+  max-width: 34ch;
+  text-align: center;
+  color: rgba(244, 235, 221, 0.85);
+}
+
+/* What the stubs say through the wheel at the current setting: a typed slip under the rings. */
+.cipher-readout {
+  width: 100%;
+  margin-top: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: 2px;
+  color: #2b1d14;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.2) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #ebdfc5;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cipher-readout-title {
+  margin: 0 0 var(--s-2);
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.05rem;
+  color: #7a2232;
+}
+
+.cipher-readout-line {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.cipher-readout-line + .cipher-readout-line {
+  margin-top: var(--s-1);
+}
+
+.cipher-readout-label {
+  color: #6b5a46;
+}
+
+.cipher-lookup {
+  width: 100%;
+}
+
+.cipher-lookup .cipher-lookup-input {
+  width: 100%;
+  text-align: left;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* The luggage tag: card stock, a reinforced punched hole and a real twine knot through it. */
+.luggage-tag-wrap {
+  position: relative;
+  width: min(100% - 40px, 420px);
+  margin: var(--s-2) 0 0 40px;
+  justify-self: center;
+  rotate: -1.2deg;
+}
+
+.luggage-tag {
+  position: relative;
+  width: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-4) 74px;
+  color: #2b1d14;
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 60%, rgba(122, 78, 30, 0.24) 100%),
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #e7d6b2;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 calc(100% - 30px), 0 30px);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.luggage-tag-hole {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #13211a 0 6px, #c9b088 6.5px 10px, rgba(90, 60, 30, 0.45) 10.5px, transparent 11px);
+}
+
+.luggage-tag-twine {
+  position: absolute;
+  left: -46px;
+  top: 50%;
+  width: 96px;
+  height: auto;
+  margin-top: -20px;
+  rotate: -8deg;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luggage-tag-text {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+.seals-held {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+}
+
+.seals-held-title {
+  margin: 0;
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.seals-held-row {
+  display: flex;
+  gap: var(--s-3);
+}
+
+/* ---------- Day 14: the model house, one photographic plate per side ---------- */
+.house-plate {
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+
+.house-plate .sheet-body {
+  padding: var(--s-3);
+}
+
+.house-view {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  animation: plate-turn 420ms var(--ease-out);
+}
+
+.house-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.18) saturate(0.9) contrast(1.02);
+}
+
+/* Rectangular photographs sit in a print mount; the cut-out model stands straight on the paper. */
+.house-view-back .house-photo,
+.house-view-roof .house-photo {
+  object-fit: cover;
+  mix-blend-mode: normal;
+  border: 6px solid #f4ecdc;
+  box-shadow: 0 1px 2px rgb(40 26 14 / 0.25), 0 6px 18px rgb(40 26 14 / 0.18);
+}
+
+/* A close-up in a brass loupe, bottom right. */
+.house-loupe {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fbf5e8, #e9dcc2);
+  box-shadow: 0 0 0 3px #b08a4a, 0 0 0 5px #6e5124, 0 8px 20px rgb(30 20 10 / 0.35);
+  overflow: hidden;
+}
+
+.house-loupe img {
+  position: absolute;
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  filter: sepia(0.15);
+}
+
+/* The wordless street sign: white enamel with a blue ring, the engraving set in. */
+.enamel-sign {
+  position: absolute;
+  inset: 6% 26%;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fbfaf6, #ecebe4);
+  box-shadow: inset 0 0 0 6px #fbfaf6, inset 0 0 0 10px #1f3f73, 0 1px 2px rgb(20 20 30 / 0.3), 0 8px 18px rgb(20 20 30 / 0.2);
+}
+
+.enamel-sign img {
+  position: absolute;
+  inset: 9% 12%;
+  width: 76%;
+  height: 82%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@keyframes plate-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-28deg);
+  }
+}
+
+html.reduce-motion .house-view {
+  animation: none;
+}
+
+/* ---------- Sorting: a card catalogue with two drawers ---------- */
+.drawers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.drawer {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.drawer-front {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: var(--s-3) var(--s-2) var(--s-2);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #2b1d0e;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.25)),
+    image-set(url('/assets/textures/wood-table.webp') type('image/webp'), url('/assets/textures/wood-table.jpg') type('image/jpeg')) center / 300px,
+    #5a3a22;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 0 0 5px rgba(255, 255, 255, 0.05), inset 0 0 0 6px rgba(0, 0, 0, 0.3), 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform var(--t-press), box-shadow var(--t-ui);
+}
+
+.drawer-front:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.drawer-front:disabled {
+  cursor: default;
+}
+
+/* Brass label holder */
+.drawer-label {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  width: 92%;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: #efe5d0;
+  box-shadow: 0 0 0 3px #b98f45, 0 0 0 4px #6e5221, 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: 'IM Fell English', 'Cormorant Garamond Variable', serif;
+  font-size: 0.98rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.drawer-pull {
+  width: 44px;
+  height: 12px;
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(180deg, #f3dca0, #b98f45 55%, #6e5221);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.drawer-count {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: rgba(244, 235, 221, 0.8);
+}
+
+.drawer-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.drawer-tab {
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 2px;
+  text-align: left;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: #2b1d14;
+  background: #e9dcc1 url('/assets/paper/card-stock.webp') 0 0 / 512px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.drawer-tab:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1.5px var(--gold);
+}
+
+.catalogue {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.catalogue-count {
+  margin: 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: rgba(244, 235, 221, 0.8);
+}
+
+/* The index card: ruled stock, a red header line, typed text. */
+.catalogue-card {
+  position: relative;
+  width: min(100%, 380px);
+  min-height: 150px;
+  padding: 30px var(--s-4) var(--s-4);
+  border-radius: 2px;
+  color: #2b1d14;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 23px, rgba(70, 90, 120, 0.16) 23px 24px) 0 44px / 100% calc(100% - 44px) no-repeat,
+    url('/assets/paper/card-stock.webp') 0 0 / 512px,
+    #f1e7d2;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  cursor: grab;
+  animation: card-deal 360ms var(--ease-out);
+  transition: transform 320ms var(--ease-in-out), opacity 320ms var(--ease-in-out);
+}
+
+.catalogue-card-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 1.5px;
+  background: rgba(163, 25, 43, 0.6);
+}
+
+.catalogue-card-text {
+  margin: 6px 0 0;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 1.08rem;
+  line-height: 24px;
+}
+
+.catalogue-card.is-filing-left {
+  transform: translate(-45%, -60%) rotate(-12deg) scale(0.5);
+  opacity: 0;
+}
+
+.catalogue-card.is-filing-right {
+  transform: translate(45%, -60%) rotate(12deg) scale(0.5);
+  opacity: 0;
+}
+
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-2deg);
+  }
+}
+
+.catalogue-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 380px);
+  gap: var(--s-2);
+}
+
+.catalogue-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: var(--s-2);
+  white-space: nowrap;
+}
+
+.catalogue-empty {
+  margin: var(--s-3) 0 0;
+  text-align: center;
+  color: rgba(244, 235, 221, 0.85);
+}
+
+/* ---------- Sorting, desks look (Day 20): evidence bags returned to two writing desks ---------- */
+.look-desks .drawer-front {
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 6px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(255, 214, 160, 0.16), rgba(0, 0, 0, 0.2)),
+    image-set(url('/assets/textures/wood-table.webp') type('image/webp'), url('/assets/textures/wood-table.jpg') type('image/jpeg')) center / 260px,
+    #6b4527;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* The tooled leather writing surface, set into the wooden frame. */
+.look-desks .drawer-front::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35)),
+    image-set(url('/assets/textures/leather-brown.webp') type('image/webp'), url('/assets/textures/leather-brown.jpg') type('image/jpeg')) center / 220px,
+    #3d2a1a;
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 110, 0.55), inset 0 0 0 4px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(214, 178, 110, 0.3), inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.look-desks .drawer-front > * {
+  position: relative;
+}
+
+/* A little name card propped on the desk. */
+.look-desks .drawer-label {
+  width: auto;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 8px 14px 9px;
+  border-radius: 1px;
+  background: #f6efe0 url('/assets/paper/card-stock.webp') 0 0 / 400px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.45);
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.02rem;
+  transform: rotate(-1.2deg);
+}
+
+.look-desks .drawer:nth-child(2) .drawer-label {
+  transform: rotate(1deg);
+}
+
+.look-desks .drawer-pull {
+  display: none;
+}
+
+.look-desks .drawer-count {
+  margin-top: auto;
+  color: rgba(240, 222, 190, 0.85);
+}
+
+/* Bags already returned: small kraft tags, tied on with a hole. */
+.look-desks .drawer-tab {
+  position: relative;
+  padding: 7px 10px 7px 26px;
+  border-radius: 0;
+  color: #2a1a0c;
+  background: #c9a36d url('/assets/textures/paper-crumpled.webp') 0 0 / 300px;
+  background-blend-mode: multiply;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+}
+
+.look-desks .drawer-tab::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #1d2a22;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+}
+
+/* The current object: a brown paper evidence bag with a pinked top and a typed label. */
+.look-desks .catalogue-card {
+  width: min(100%, 360px);
+  min-height: 0;
+  padding: 26px 18px 20px;
+  border-radius: 0 0 4px 4px;
+  color: #2a1a0c;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 52px, rgba(0, 0, 0, 0.1) 52px 53px, rgba(255, 255, 255, 0.12) 53px 54px, transparent 54px),
+    url('/assets/textures/paper-crumpled.webp') 0 0 / 420px,
+    #c39a62;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(0 8px, 4% 0, 8% 8px, 12% 0, 16% 8px, 20% 0, 24% 8px, 28% 0, 32% 8px, 36% 0, 40% 8px, 44% 0, 48% 8px, 52% 0, 56% 8px, 60% 0, 64% 8px, 68% 0, 72% 8px, 76% 0, 80% 8px, 84% 0, 88% 8px, 92% 0, 96% 8px, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+  box-shadow: none;
+}
+
+.bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: 0 0 18px;
+}
+
+.bag-stamp {
+  padding: 2px 8px;
+  border: 2px solid rgba(150, 28, 36, 0.8);
+  border-radius: 3px;
+  color: rgba(150, 28, 36, 0.85);
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  mix-blend-mode: multiply;
+}
+
+.bag-number {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: rgba(42, 26, 12, 0.75);
+}
+
+/* The description, typed on a white label stuck to the bag. */
+.look-desks .catalogue-card-text {
+  margin: 0;
+  padding: 12px 14px;
+  background: #f7f1e3 url('/assets/paper/card-stock.webp') 0 0 / 400px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-size: 1rem;
+  line-height: 1.45;
+  transform: rotate(-0.6deg);
+}
+
+/* Holiday code layout: the card and its clues on one side, the wheel on the other (wide screens). */
+.cipher-scene {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cipher-desk,
+.cipher-bench {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.cipher-clues {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.cipher-title-state {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #7a2232;
+}
+
+@media (min-width: 900px) {
+  .cipher-scene {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
 }

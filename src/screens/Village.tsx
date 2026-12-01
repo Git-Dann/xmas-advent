@@ -47,8 +47,15 @@ export function VillageScreen() {
       return;
     }
     void audio.play(day.state === 'complete' ? 'door.open' : 'door.unlock');
+    window.setTimeout(() => void audio.play('door.open', { gain: 0.8 }), 70);
     setOpening(day.day);
-    window.setTimeout(() => navigate(`/day/${day.day}`), 520);
+    window.setTimeout(() => {
+      // Cross-fade into the day where the browser supports view transitions.
+      const go = () => navigate(`/day/${day.day}`);
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (doc.startViewTransition) doc.startViewTransition(go);
+      else go();
+    }, 300);
   }
 
   return (
@@ -116,7 +123,7 @@ export function VillageScreen() {
                     <span className="calendar-row-state">{STATE_LABEL[day.state]}</span>
                   </span>
                   {playable ? (
-                    <Link to={`/day/${day.day}`} className="btn btn-secondary btn-small" aria-label={`Open day ${day.day}`}>
+                    <Link to={`/day/${day.day}`} className="btn btn-secondary btn-small" aria-label={`${day.state === 'complete' ? 'Revisit' : 'Open'} day ${day.day}`}>
                       {day.state === 'complete' ? 'Revisit' : 'Open'}
                     </Link>
                   ) : null}

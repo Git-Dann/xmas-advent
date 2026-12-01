@@ -25,6 +25,8 @@ export interface EvidenceDef {
   layers?: LayerDef[];
   /** Media slot that, when uploaded by the admin, attaches to this evidence. */
   mediaSlot?: string;
+  /** Picture for the Archive card; defaults to the front image. */
+  thumb?: string;
 }
 
 export const EVIDENCE: EvidenceDef[] = [
@@ -62,16 +64,16 @@ export const EVIDENCE: EvidenceDef[] = [
     description: 'Admit two. Gulliver\'s Travels, at a cinema near Edge Hill. Something is marked on the back.',
     front: {
       heading: 'ADMIT TWO',
-      lines: ['Gulliver\'s Travels', '2010 · Evening showing', 'A cinema near Edge Hill'],
+      lines: ['ADMIT TWO · EVENING · 2010', 'GULLIVER\'S TRAVELS', 'KEEP THIS HALF', 'A cinema near Edge Hill'],
     },
     back: {
       heading: 'Reverse',
-      lines: ['A faint, unexplained marking. It will not read in ordinary light.'],
+      lines: ['A faint, unexplained marking, and a tiny star printed in the top-left corner. It will not read in ordinary light.'],
     },
     layers: [
       {
         id: 'lamp-words', label: 'Under the lamp', face: 'back',
-        lines: ['TWO PEOPLE,', 'ONE PROMISE.'],
+        lines: ['T K W A R O', 'S P N E O L', 'P U L H D E', 'G O N V E T', 'P Y A R F O', 'C M I W S E'],
         requires: { entitlement: 'lamp' },
       },
     ],
@@ -104,13 +106,33 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'clock', title: 'The Night Clock', kind: 'object', day: 5, glyph: 'clock',
     description: 'A clock that remembers staying up all night talking.',
-    front: { heading: 'The Night Clock', lines: ['Stopped somewhere after midnight.', 'Still talking.'] },
+    front: { image: '/assets/objects/obj-clock.webp', imageAlt: 'A mahogany mantel clock with Roman numerals', heading: 'The Night Clock', lines: ['Letters where the numbers should be.', 'Stopped somewhere after midnight. Still talking.'] },
     back: { heading: 'Engraved on the back', lines: ['Her story comes first.'] },
   },
   {
     id: 'star-seal', title: 'Star Seal', kind: 'seal', day: 6, glyph: 'star',
     description: 'The first chapter seal. Warm gold, and heavier than it looks.',
     front: { heading: 'Star Seal', lines: ['Chapter One: Where It Began'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 0'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
+  },
+  {
+    id: 'grille-card', title: 'The Windowed Card', kind: 'tool', day: 6, glyph: 'card',
+    description: 'From the first drawer. Nineteen small windows, a star in one corner, and no instructions.',
+    front: {
+      heading: 'The Windowed Card',
+      lines: [
+        'A stiff card the size of a ticket, ruled six by six.',
+        'Windows, row by row: 1, 3, 6 / 2, 4, 5 / 1, 3, 6 / 2, 3, 5 / 1, 4, 6 / 2, 3, 5, 6.',
+        'A tiny star is printed in the top-left corner.',
+      ],
+    },
   },
   {
     id: 'note-withheld', title: 'Folded Note', kind: 'note', day: 6, glyph: 'note',
@@ -126,6 +148,19 @@ export const EVIDENCE: EvidenceDef[] = [
       image: '/assets/engravings/red-squirrel.webp',
       imageAlt: 'An inked symbol of a red squirrel with tufted ears and a bushy tail',
     },
+    back: {
+      heading: 'The map itself',
+      lines: ['An old survey sheet of the coast: the Point, the dunes, the pinewoods and the shore.'],
+      image: '/assets/ephemera/map-coast-os90.webp',
+      imageAlt: 'An old engraved Ordnance Survey map of a stretch of coastline with dunes and woodland',
+    },
+    layers: [
+      {
+        id: 'pencil-rule', label: 'Pencilled since yesterday', face: 'front',
+        lines: ['Pencilled beside the symbol: “The red one keeps to the pines. It will not set foot on open sand.”', 'And underneath: “Begin at the gate.”'],
+        requires: { dayAvailable: 8 },
+      },
+    ],
   },
   {
     id: 'proposal-record', title: 'Proposal Record', kind: 'record', day: 8, glyph: 'record',
@@ -143,18 +178,23 @@ export const EVIDENCE: EvidenceDef[] = [
   },
   {
     id: 'ring-token', title: 'Ring Token', kind: 'object', day: 8, glyph: 'ring',
-    description: 'A very small ring-shaped token.',
-    front: { heading: 'Ring Token', lines: ['Small. Round. Important.'] },
+    description: 'Found with the squirrel, in the windiest place on the coast.',
+    front: {
+      heading: 'Ring Token',
+      image: '/assets/objects/obj-ring-2.webp',
+      imageAlt: 'A Victorian gold ring set with a cluster of diamonds',
+      lines: ['Found where the squirrel was hiding, on the windiest day of the year.', 'Small. Round. The most important thing anyone has ever been nervous about.'],
+    },
   },
   {
     id: 'wedding-invitation', title: 'Wedding Invitation', kind: 'letter', day: 9, glyph: 'envelope',
     description: 'Sealed, and addressed in gold. Two people, one promise.',
-    front: { heading: 'You are invited', lines: ['Two people. One promise.', 'The date is held behind a lock.'] },
+    front: { image: '/assets/objects/obj-invitation.webp', imageAlt: 'An old envelope closed with red wax', heading: 'You are invited', lines: ['Two people. One promise.', 'The date is held behind a lock.'] },
   },
   {
     id: 'music-box', title: 'Music Box', kind: 'object', day: 10, glyph: 'music',
     description: 'A music box with a velvet lining. Its song card is whole again.',
-    front: { heading: 'Music Box', lines: ['Song card: Little Things'] },
+    front: { image: '/assets/objects/obj-music-box.webp', imageAlt: 'An antique cylinder music box with its lid open', heading: 'Music Box', lines: ['Song card: Little Things'] },
   },
   {
     id: 'wedding-song-record', title: 'Wedding Song Record', kind: 'record', day: 10, glyph: 'music',
@@ -171,19 +211,35 @@ export const EVIDENCE: EvidenceDef[] = [
     },
   },
   {
-    id: 'wedding-menu', title: 'Wedding Menu', kind: 'menu', day: 11, glyph: 'menu',
+    id: 'wedding-menu', title: 'Kitchen Bill', kind: 'menu', day: 11, glyph: 'menu',
     description: 'The wedding breakfast. Not cake.',
-    front: { heading: 'Wedding Breakfast', lines: ['Curry'] },
+    front: { heading: 'Wedding Breakfast', lines: ['£3 · £21 · £18 · £18 · £25: Curry', 'Item 6: cake. Added by the Curator. Struck out in a different pen.'] },
   },
   {
     id: 'calendar-fragment', title: 'Calendar Fragment', kind: 'record', day: 11, glyph: 'calendar',
-    description: 'Torn from a calendar. One date is circled in gold.',
-    front: { heading: 'October 2014', lines: ['Saturday 25 October is circled in gold.'] },
+    description: 'Torn from a calendar. Most of its days are crossed off in pencil.',
+    front: {
+      heading: '··TOBER 2014',
+      lines: [
+        'Mon to Sun. The 1st falls on a Wednesday.',
+        '1 to 24: each crossed off in pencil, one neat line a day.',
+        '25: not crossed off.',
+        '26 to 31: not crossed off either.',
+      ],
+    },
   },
   {
     id: 'moon-seal', title: 'Moon Seal', kind: 'seal', day: 12, glyph: 'moon',
-    description: 'The second chapter seal, in silver.',
+    description: 'The second chapter seal, in green wax.',
     front: { heading: 'Moon Seal', lines: ['Chapter Two: One Promise'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 1'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'wedding-record', title: 'Wedding Record', kind: 'record', day: 12, glyph: 'ring',
@@ -206,17 +262,24 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'honeymoon-postcard', title: 'Honeymoon Postcard', kind: 'photo', day: 13, glyph: 'sun', mediaSlot: 'honeymoon-photo',
     description: 'Florida. Filed under "happiest".',
-    front: { heading: 'Greetings from Florida', lines: ['Universal Studios.', 'No cares at all.'] },
+    thumb: '/assets/objects/obj-postcard.webp',
+    front: { image: '/assets/objects/obj-postcard.webp', imageFrame: 'print', imageAlt: 'An old linen postcard of a beach under palm trees', heading: 'Greetings from Florida', lines: ['Universal Studios.', 'No cares at all.'] },
+    back: {
+      heading: 'Reverse',
+      lines: ['Posted home, with a stamp in the corner and no message at all. There was nothing to add.'],
+      image: '/assets/ephemera/stamp-twopenny-blue.webp',
+      imageAlt: 'A blue postage stamp',
+    },
   },
   {
     id: 'house-key', title: 'House Key', kind: 'key', day: 14, glyph: 'key',
     description: 'The key to a first home.',
-    front: { heading: 'House Key', lines: ['A first front door of your own.'] },
+    front: { image: '/assets/objects/obj-house-key.webp', imageAlt: 'An old iron key with a trefoil bow', heading: 'House Key', lines: ['A first front door of your own.'] },
   },
   {
-    id: 'address-label', title: 'Address Label', kind: 'record', day: 14, glyph: 'foxglove',
+    id: 'address-label', title: 'Address Label', kind: 'record', day: 14, glyph: 'flower',
     description: 'A neat label from the model house.',
-    front: { heading: 'Address', lines: ['Foxglove Way'], image: '/assets/engravings/foxglove.webp', imageAlt: 'A botanical engraving of a foxglove' },
+    front: { heading: 'Address', lines: ['Foxglove Way'], image: '/assets/engravings/bloom-tall.webp', imageAlt: 'A botanical engraving of a tall flower' },
   },
   {
     id: 'intercepted-correction', title: 'Intercepted Correction', kind: 'note', day: 15, glyph: 'note',
@@ -226,7 +289,7 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'maroon-ornament', title: 'Maroon Ornament', kind: 'ornament', day: 16, glyph: 'ornament',
     description: 'Wrapped in tissue at the bottom of the box marked "C".',
-    front: { heading: 'Maroon Ornament', lines: ['Your colour.'] },
+    front: { image: '/assets/objects/obj-ornament.webp', imageAlt: 'A deep red glass bauble with gold stripes', heading: 'Maroon Ornament', lines: ['Your colour.'] },
   },
   {
     id: 'incident-report', title: 'Incident Report PORCH/001', kind: 'record', day: 17, glyph: 'door',
@@ -247,6 +310,14 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'home-seal', title: 'Home Seal', kind: 'seal', day: 18, glyph: 'home',
     description: 'The third chapter seal.',
     front: { heading: 'Home Seal', lines: ['Chapter Three: Home'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 3'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'family-record-1', title: 'The First Little Mystery', kind: 'record', day: 18, glyph: 'record',
@@ -304,11 +375,21 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'heart-seal', title: 'Heart Seal', kind: 'seal', day: 22, glyph: 'heart',
     description: 'The fourth seal.',
     front: { heading: 'Heart Seal', lines: ['Elephant Juice'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 0'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'personal-letter', title: 'A Letter', kind: 'letter', day: 22, glyph: 'envelope',
     description: 'About words that mean more than they say.',
     front: {
+      image: '/assets/objects/obj-letters.webp',
+      imageAlt: 'A bundle of old letters tied with string',
       lines: [
         'Some words mean much more to two people than they do to everyone else.',
         'To anyone else, this is nonsense. To us, it never has been.',
@@ -328,13 +409,13 @@ export const EVIDENCE: EvidenceDef[] = [
   },
   {
     id: 'final-instruction', title: 'Final Instruction', kind: 'letter', day: 23, glyph: 'envelope',
-    description: 'Left by the Junior Investigators.',
+    description: 'In the Curator\'s hand, in holiday code.',
     front: {
       lines: [
-        'Begin with the eldest.',
-        'Take the day each of them arrived.',
-        'Two digits for each.',
-        'Four digits for everything that matters.',
+        'FIKMR AMXL XLI IPHIWX.',
+        'XEOI XLI HEC IEGL SJ XLIQ EVVMZIH.',
+        'XAS HMKMXW JSV IEGL.',
+        'JSYV HMKMXW JSV IZIVCXLMRK XLEX QEXXIVW.',
       ],
     },
   },
@@ -354,7 +435,12 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'christmas-key', title: 'The Christmas Key', kind: 'key', day: 24, glyph: 'key',
     description: 'Gold. Earned on Christmas Eve. Keep it safe until Christmas morning.',
-    front: { heading: 'The Christmas Key', lines: ['Two people. One promise. Two incredible boys.', 'Opens the vault on Christmas morning.'] },
+    front: {
+      heading: 'The Christmas Key',
+      lines: ['Two people. One promise. Two incredible boys.', 'Opens the vault on Christmas morning.'],
+      image: '/assets/ephemera/key-gilt.webp',
+      imageAlt: 'An ornate gilt key with a pierced bow',
+    },
   },
 ];
 
@@ -364,6 +450,7 @@ export const BOARD_ONLY = new Set(['note-bub', 'note-chunky']);
 export const TOOLS: Record<string, { title: string; description: string }> = {
   archive: { title: 'The Archive', description: 'Everything you have collected, kept safe.' },
   lamp: { title: 'The Lamp', description: 'Shows inks that ordinary light cannot. Use it on the back of an object.' },
+  'cipher-wheel': { title: 'The Cipher Wheel', description: 'Two alphabets, one inside the other. Turn the inner ring to bring holiday code home.' },
   'christmas-key': { title: 'The Christmas Key', description: 'Opens the vault on Christmas morning.' },
 };
 
@@ -374,7 +461,7 @@ export function getEvidence(id: string): EvidenceDef | undefined {
 export function actionsFor(def: EvidenceDef, hasLamp: boolean, hasMedia: boolean): EvidenceAction[] {
   const actions: EvidenceAction[] = ['inspect', 'zoom'];
   if (def.back) actions.push('turn');
-  if (def.kind === 'key' || def.kind === 'seal' || def.kind === 'ornament' || def.kind === 'object') actions.push('rotate');
+  // No 'rotate': turning a card on the table reveals nothing, so the viewer never offers it.
   if (hasLamp && def.layers?.some((layer) => layer.requires.entitlement === 'lamp')) actions.push('overlay');
   if (def.layers?.some((layer) => layer.requires.dayComplete || layer.requires.dayAvailable)) actions.push('reveal');
   if (hasMedia) actions.push('listen');

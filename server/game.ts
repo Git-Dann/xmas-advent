@@ -35,7 +35,35 @@ export interface GameContext {
 
 export async function createContext(env: Env, player: Player): Promise<GameContext> {
   const [now, overrides, state] = await Promise.all([resolveNow(env, player.kind), loadOverrides(env), loadState(env, player.id)]);
+  await backfillRewards(env, player.id, state, new Date(now).toISOString());
   return { env, player, now, today: londonDate(now), overrides, state };
+}
+
+/**
+ * If a day's content gained a reward after the player completed it (for example the windowed card
+ * added to Day 6), grant it now, so a later day that needs it can never strand the player.
+ * Writes nothing when the player already holds everything.
+ */
+export async function backfillRewards(env: Env, playerId: string, state: PlayerState, nowIso: string): Promise<void> {
+  const statements: D1PreparedStatement[] = [];
+  for (const def of DAYS) {
+    if (!state.completed.has(def.day)) continue;
+    for (const id of def.rewards) {
+      if (state.evidence.has(id)) continue;
+      statements.push(
+        env.DB.prepare('INSERT OR IGNORE INTO player_evidence (player_id, evidence_id, source_day, acquired_at) VALUES (?, ?, ?, ?)').bind(playerId, id, def.day, nowIso),
+      );
+      state.evidence.add(id);
+    }
+    for (const id of [...(def.entitlements ?? []), ...(def.grantsOnOpen ?? [])]) {
+      if (state.rewards.has(id)) continue;
+      statements.push(
+        env.DB.prepare('INSERT OR IGNORE INTO player_rewards (player_id, reward_id, source_day, awarded_at) VALUES (?, ?, ?, ?)').bind(playerId, id, def.day, nowIso),
+      );
+      state.rewards.add(id);
+    }
+  }
+  if (statements.length) await env.DB.batch(statements);
 }
 
 export async function loadState(env: Env, playerId: string): Promise<PlayerState> {
@@ -136,7 +164,8 @@ async function openDay(ctx: GameContext, def: DayContent): Promise<void> {
 export function summarise(id: string): EvidenceSummary | null {
   const def = getEvidence(id);
   if (!def) return null;
-  return { id: def.id, title: def.title, kind: def.kind, day: def.day, ...(def.glyph ? { glyph: def.glyph } : {}) };
+  const thumb = def.thumb ?? def.front.image;
+  return { id: def.id, title: def.title, kind: def.kind, day: def.day, ...(def.glyph ? { glyph: def.glyph } : {}), ...(thumb ? { thumb } : {}) };
 }
 
 async function mediaForSlot(env: Env, slot: string): Promise<{ id: string; content_type: string; caption: string | null }[]> {
@@ -252,7 +281,8 @@ export async function attempt(ctx: GameContext, day: number, stageId: unknown, a
   const stageIndex = def.stages.findIndex((stage) => stage.id === stageId);
   if (stageIndex < 0) throw new HttpError(400, 'bad_stage', 'That part of the puzzle does not exist.');
 
-  await rateLimit(ctx.env, `attempt:${ctx.player.id}`, 60, 300);
+  const relaxed = ctx.env.ENVIRONMENT !== 'production' && ctx.env.ALLOW_TEST_CLOCK === '1';
+  await rateLimit(ctx.env, `attempt:${ctx.player.id}`, relaxed ? 2000 : 60, 300);
 
   const missing = def.requiresEvidence.filter((id) => !ctx.state.evidence.has(id));
   if (missing.length > 0) {
@@ -399,6 +429,7 @@ export async function getFinale(ctx: GameContext): Promise<FinaleResponse> {
     letter: final.letter,
     signature: final.signature,
     closing: final.closing,
+    fullTitle: 'The 25th Key: The Story of Us',
     media: (rows.results ?? []).map((row) => ({
       id: row.id,
       type: row.content_type.startsWith('image') ? 'image' : row.content_type.startsWith('video') ? 'video' : 'audio',

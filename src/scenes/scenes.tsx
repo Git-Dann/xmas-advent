@@ -2,15 +2,21 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { RecordSpec, SceneSpec, StageSpec } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
+import { useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
+import { CipherWheel, decodeLine, ringLabel, shiftUnder } from '../components/CipherWheel';
+import { cipherKey } from '../puzzles/cipherKey';
+import { FoldScene } from './FoldScene';
+import { GrilleScene } from './GrilleScene';
 
-type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
+export type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
 
 export function RecordCard({ record, className }: { record: RecordSpec; className?: string }) {
   return (
-    <section className={`paper record${className ? ` ${className}` : ''}`} aria-label={record.title}>
+    <Paper variant="record" className={`record${className ? ` ${className}` : ''}`} label={record.title} curl="left">
       <p className="record-kicker">{record.caption}</p>
       <h3>{record.title}</h3>
       <dl className="record-fields">
@@ -18,7 +24,7 @@ export function RecordCard({ record, className }: { record: RecordSpec; classNam
           <div key={f.id}><dt>{f.label}</dt><dd>{f.value}</dd></div>
         ))}
       </dl>
-    </section>
+    </Paper>
   );
 }
 
@@ -46,15 +52,17 @@ export function EnvelopeScene({ scene, onReady, ready }: SceneProps<'envelope'>)
             <span className="envelope-address">By hand</span>
           </div>
           <button type="button" className="envelope-seal" onClick={open} disabled={stage === 'opening'} aria-label="Break the seal and open the envelope">
-            <Seal kind={scene.seal} size={76} />
+            <span className="seal-half seal-half-left" aria-hidden="true"><Seal kind={scene.seal} size={76} /></span>
+            <span className="seal-half seal-half-right" aria-hidden="true"><Seal kind={scene.seal} size={76} /></span>
+            <span className="seal-crumbs" aria-hidden="true"><i /><i /><i /><i /><i /></span>
           </button>
         </div>
       ) : (
         <div className="letter-stack">
-          <article className="paper letter">
+          <Paper as="article" variant="letter" className="letter" seed="day1-letter">
             {scene.letter.map((line, i) => <p key={i}>{line}</p>)}
             <p className="letter-signature">{scene.signature}</p>
-          </article>
+          </Paper>
           {scene.enclosure ? <RecordCard record={scene.enclosure} className="record-enclosure" /> : null}
         </div>
       )}
@@ -65,7 +73,7 @@ export function EnvelopeScene({ scene, onReady, ready }: SceneProps<'envelope'>)
 
 // ---------------------------------------------------------------- Frost (day 2)
 
-function FrostPane({ text, cleared, onClear, index }: { text: string; cleared: boolean; onClear: () => void; index: number }) {
+function FrostPane({ text, stars, cleared, onClear, index }: { text: string; stars?: number; cleared: boolean; onClear: () => void; index: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const strokes = useRef(0);
@@ -110,7 +118,14 @@ function FrostPane({ text, cleared, onClear, index }: { text: string; cleared: b
     }
   }
   return (
-    <div className={`frost-pane${cleared ? ' is-cleared' : ''}`}>
+    <div className={`frost-pane${cleared ? ' is-cleared' : ''}${stars ? ' has-stars' : ''}${text.length <= 2 ? ' is-figure' : ''}`}>
+      {stars ? (
+        <span className="frost-stars" role="img" aria-label={`Frame etched with ${stars} ${stars === 1 ? 'star' : 'stars'}`}>
+          {Array.from({ length: stars }, (_, i) => (
+            <svg key={i} viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 6.2 3.8 9.6 3.9 6.9 6 7.9 9.3 5 7.4 2.1 9.3 3.1 6 0.4 3.9 3.8 3.8Z" /></svg>
+          ))}
+        </span>
+      ) : null}
       <p className="frost-text" aria-hidden={!cleared}>{text}</p>
       {!cleared ? (
         <>
@@ -142,7 +157,7 @@ export function FrostScene({ scene, onReady, ready }: SceneProps<'frost'>) {
       <p className="scene-hint">Wipe the frost with your finger, or use the buttons.</p>
       <div className="frost-panes">
         {scene.panes.map((pane, i) => (
-          <FrostPane key={pane.id} index={i} text={pane.text} cleared={cleared.includes(pane.id)} onClear={() => setCleared((c) => (c.includes(pane.id) ? c : [...c, pane.id]))} />
+          <FrostPane key={pane.id} index={i} text={pane.text} stars={pane.stars} cleared={cleared.includes(pane.id)} onClear={() => setCleared((c) => (c.includes(pane.id) ? c : [...c, pane.id]))} />
         ))}
       </div>
     </div>
@@ -151,7 +166,76 @@ export function FrostScene({ scene, onReady, ready }: SceneProps<'frost'>) {
 
 // ---------------------------------------------------------------- Clock (day 5)
 
-export function ClockScene({ scene, onReady, ready }: SceneProps<'clock'>) {
+export function ClockScene(props: SceneProps<'clock'>) {
+  return props.scene.rim ? <LetteredClock {...props} /> : <HourClock {...props} />;
+}
+
+/** Minutes since 9pm, so the hands only ever wind forward through the night. */
+function nightMinutes(hour: number, minute: number) {
+  return ((hour < 12 ? hour + 24 : hour) - 21) * 60 + minute;
+}
+
+function clockLabel(hour: number, minute: number) {
+  const twelve = hour % 12 === 0 ? 12 : hour % 12;
+  const mm = String(minute).padStart(2, '0');
+  return `${twelve}:${mm} ${hour >= 12 && hour < 24 ? 'pm' : 'am'}`;
+}
+
+/** Day 5: letters for numbers. The slider stops at each remembered moment and sets both hands. */
+function LetteredClock({ scene, onReady, ready }: SceneProps<'clock'>) {
+  const last = scene.fragments.length - 1;
+  const [step, setStep] = useState(ready ? last : 0);
+  useEffect(() => {
+    if (step >= last) onReady();
+  }, [step, last, onReady]);
+  const rim = scene.rim ?? [];
+  const f = scene.fragments[step]!;
+  const minute = f.minute ?? 0;
+  const total = nightMinutes(f.hour, minute);
+  // Cumulative angles from 9pm: the minute hand turns 6 degrees a minute, the hour hand half a degree.
+  const minuteAngle = total * 6;
+  const hourAngle = 270 + total * 0.5;
+  return (
+    <div className="clock-scene">
+      <svg className="clock-face" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" className="clock-rim" />
+        <circle cx="100" cy="100" r="84" className="clock-dial" />
+        {Array.from({ length: 60 }, (_, i) => (
+          <line key={i} x1="100" y1="18" x2="100" y2={i % 5 === 0 ? 23 : 20.5} className="clock-minute-tick" transform={`rotate(${i * 6} 100 100)`} />
+        ))}
+        {rim.map((letter, i) => {
+          const a = (i / 12) * Math.PI * 2;
+          return (
+            <text key={i} x={100 + Math.sin(a) * 66} y={100 - Math.cos(a) * 66 + 7} textAnchor="middle" className="clock-letter">
+              {letter}
+            </text>
+          );
+        })}
+        <line x1="100" y1="100" x2="100" y2="58" className="clock-hand clock-hand-hour" style={{ transform: `rotate(${hourAngle}deg)` }} />
+        <line x1="100" y1="112" x2="100" y2="26" className="clock-hand clock-hand-minute" style={{ transform: `rotate(${minuteAngle}deg)` }} />
+        <circle cx="100" cy="100" r="5" className="clock-pin" />
+      </svg>
+      <p className="clock-rim-text">Around the rim, clockwise from the top: {rim.join(', ')}.</p>
+      <label className="field-label" htmlFor="clock-range">Wind the clock: <strong>{clockLabel(f.hour, minute)}</strong></label>
+      <input
+        id="clock-range"
+        className="range"
+        type="range"
+        min={0}
+        max={last}
+        step={1}
+        value={step}
+        aria-valuetext={clockLabel(f.hour, minute)}
+        onChange={(e) => { setStep(Number(e.target.value)); void audio.play('dial.tick'); }}
+      />
+      <ol className="clock-fragments" aria-live="polite">
+        {scene.fragments.slice(0, step + 1).map((fr) => <li key={`${fr.hour}-${fr.minute ?? 0}`} className="clock-fragment">{fr.text}</li>)}
+      </ol>
+    </div>
+  );
+}
+
+function HourClock({ scene, onReady, ready }: SceneProps<'clock'>) {
   // Hours from 21 (9pm) to 28 (4am), as a continuous evening-to-dawn range.
   const [hour, setHour] = useState(ready ? 28 : 20);
   const seq = scene.fragments.map((f) => (f.hour < 12 ? f.hour + 24 : f.hour));
@@ -198,10 +282,40 @@ export function ClockScene({ scene, onReady, ready }: SceneProps<'clock'>) {
 
 // ---------------------------------------------------------------- Postcard (day 7)
 
+/** Shows each blown-away letter as a visible gap, read out as "gap" by screen readers. */
+function GappedText({ text }: { text: string }) {
+  // Keep each gap glued to its word so a line never breaks between "_" and "oment".
+  return (
+    <>
+      {text.split(/(\S*_+\S*)/).map((token, i) =>
+        token.includes('_') ? (
+          <span key={i} className="postcard-word">
+            {token.split(/(_+)/).map((part, j) =>
+              part.startsWith('_') ? (
+                <span key={j} className="postcard-gap" style={{ width: `${part.length * 0.62}em` }}>
+                  <span className="visually-hidden">{part.length > 1 ? `(gap of ${part.length} letters)` : '(gap)'}</span>
+                </span>
+              ) : (
+                part
+              ),
+            )}
+          </span>
+        ) : (
+          token
+        ),
+      )}
+    </>
+  );
+}
+
 export function PostcardScene({ scene, onReady, ready }: SceneProps<'postcard'>) {
   const [read, setRead] = useState(ready ? scene.layers.length : 0);
   const [steady, setSteady] = useState(false);
   const reduced = useReducedMotion();
+  useEffect(() => {
+    void audio.startAmbient('ambient.wind');
+    return () => void audio.startAmbient('ambient.winter');
+  }, []);
   function steadyIt() {
     if (read >= scene.layers.length) return;
     void audio.play('paper.rustle');
@@ -218,11 +332,15 @@ export function PostcardScene({ scene, onReady, ready }: SceneProps<'postcard'>)
   return (
     <div className="postcard-scene">
       <div className={`postcard${steady || read >= scene.layers.length ? ' is-steady' : ''}`}>
-        <p className="postcard-front">{scene.front}</p>
+        <span className="postcard-stamp" aria-hidden="true">
+          <img src="/assets/ephemera/stamp-penny-red.webp" alt="" draggable={false} />
+        </span>
+        <img className="postcard-postmark" src="/assets/ephemera/postmark-maltese-cross.webp" alt="" aria-hidden="true" draggable={false} />
+        <p className="postcard-front"><GappedText text={scene.front} /></p>
         <ol className="postcard-lines">
           {scene.layers.map((layer, i) => (
             <li key={layer.id} className={i < read ? 'is-read' : 'is-blurred'} aria-hidden={i >= read}>
-              {i < read ? layer.text : 'The wind has the card. Hold it steady to read this line.'}
+              {i < read ? <GappedText text={layer.text} /> : 'The wind has the card. Hold it steady to read this line.'}
             </li>
           ))}
         </ol>
@@ -311,20 +429,22 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
   };
   return (
     <div className="house-scene">
-      <div className="house-stage" aria-hidden="true">
-        <div className="house-model" style={{ transform: `rotateX(-14deg) rotateY(${-face * 90}deg)` }}>
-          {['front', 'side', 'back', 'roof'].map((name) => (
-            <div key={name} className={`house-face house-face-${name}`}>
-              <span className="house-window" />
-              <span className="house-window" />
-              {name === 'front' ? <span className="house-door" /> : null}
-              {name === 'side' ? <span className="house-sign"><Glyph name="foxglove" size={20} /></span> : null}
+      <Paper as="div" variant="card" seed="house-plates" curl="none" className="house-plate">
+        <figure className={`house-view house-view-${current.id}`} key={current.id}>
+          {current.sign ? (
+            <div className="enamel-sign" role="img" aria-label={current.imageAlt ?? ''}>
+              <img src={current.sign} alt="" />
             </div>
-          ))}
-          <div className="house-roof house-roof-a" />
-          <div className="house-roof house-roof-b" />
-        </div>
-      </div>
+          ) : current.image ? (
+            <img className="house-photo" src={current.image} alt={current.imageAlt ?? ''} />
+          ) : null}
+          {current.detail ? (
+            <div className="house-loupe">
+              <img src={current.detail} alt={current.detailAlt ?? ''} />
+            </div>
+          ) : null}
+        </figure>
+      </Paper>
       <div className="house-controls" role="group" aria-label="Turn the house">
         <button type="button" className="icon-button" onClick={() => turn(-1)} aria-label="Turn left"><Glyph name="back" /></button>
         <div className="segmented" role="group" aria-label="Side of the house">
@@ -334,11 +454,12 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
         </div>
         <button type="button" className="icon-button" onClick={() => turn(1)} aria-label="Turn right"><Glyph name="next" /></button>
       </div>
-      <div className="paper house-note" aria-live="polite">
-        <p className="record-kicker">{current.label}</p>
-        {current.image ? <img src={current.image} alt="A botanical engraving of a tall flower with bell-shaped blooms" className="house-note-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
-        <p>{current.text}</p>
-      </div>
+      <Paper as="div" variant="card" className="house-note">
+        <div aria-live="polite">
+          <p className="record-kicker">{current.label}</p>
+          <p>{current.text}</p>
+        </div>
+      </Paper>
     </div>
   );
 }
@@ -349,11 +470,11 @@ export function CluesScene({ scene }: SceneProps<'clues'>) {
   return (
     <div className="clues">
       {scene.clues.map((clue, i) => (
-        <section key={i} className="paper clue">
+        <Paper key={i} variant="note" seed={`clue-${clue.title}`} className="clue" curl={i % 2 ? 'left' : 'right'} tilt={i % 2 ? 0.8 : -0.5}>
           {clue.image ? <img src={clue.image} alt="" className="clue-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : clue.glyph ? <Glyph name={clue.glyph} size={30} className="clue-glyph" /> : null}
           <h3 className="clue-title">{clue.title}</h3>
           <p>{clue.text}</p>
-        </section>
+        </Paper>
       ))}
       {scene.record ? <RecordCard record={scene.record} /> : null}
     </div>
@@ -373,10 +494,10 @@ export function MediaScene({ scene }: SceneProps<'media'>) {
           <figcaption>A recording from the Junior Investigators. The case files below say the same thing in writing.</figcaption>
         </figure>
       ) : null}
-      <section className="paper case-files" aria-label={scene.transcriptTitle}>
+      <Paper variant="record" className="case-files" label={scene.transcriptTitle}>
         <p className="record-kicker">{scene.transcriptTitle}</p>
         {scene.transcript.map((line, i) => <p key={i}>{line}</p>)}
-      </section>
+      </Paper>
     </div>
   );
 }
@@ -390,8 +511,78 @@ export function Scene({ scene, onReady, ready }: { scene: SceneSpec; onReady: ()
     case 'house': return <HouseScene scene={scene} onReady={onReady} ready={ready} />;
     case 'clues': return <CluesScene scene={scene} onReady={onReady} ready={ready} />;
     case 'media': return <MediaScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'grille': return <GrilleScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'fold': return <FoldScene scene={scene} onReady={onReady} ready={ready} />;
+    case 'cipher': return <CipherScene scene={scene} onReady={onReady} ready={ready} />;
     default: return null;
   }
+}
+
+/** The chapter seals the player holds right now, so the holiday-code key can be counted in place. */
+function SealsHeld() {
+  const { calendar } = useGame();
+  if (!calendar) return null;
+  const held = (['star', 'moon', 'home', 'heart'] as const).filter((k) => calendar.chapterSeals[k]);
+  return (
+    <div className="seals-held" role="group" aria-label={`Seals in your keeping: ${held.length}`}>
+      <p className="seals-held-title">Seals in your keeping</p>
+      <div className="seals-held-row">
+        {held.map((k) => <Seal key={k} kind={k} size={58} label={`${k[0]!.toUpperCase()}${k.slice(1)} seal`} />)}
+      </div>
+    </div>
+  );
+}
+
+/** Holiday code: the encoded lines, the instruction tag, and the cipher wheel to read them with. */
+function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
+  useEffect(() => {
+    cipherKey.set(k);
+  }, [k]);
+  useEffect(() => () => cipherKey.set(0), []);
+  const under = shiftUnder(k);
+  return (
+    <div className="cipher-scene">
+      <div className="cipher-desk">
+        <Paper variant="ticket" seed={`cipher-${scene.title}`} curl="none" className="cipher-lines" label={scene.title}>
+          <p className="cipher-title">
+            {scene.title}
+            <span className="cipher-title-state">{k === 0 ? 'as written' : `read through the wheel, ${ringLabel(k)}`}</span>
+          </p>
+          <div aria-live="polite">
+            {scene.lines.map((line, i) => {
+              const d = decodeLine(line, k, under);
+              return (
+                <p key={i} className="cipher-line">
+                  {d.label ? <span className="cipher-readout-label">{d.label}</span> : null}
+                  {d.text}
+                </p>
+              );
+            })}
+          </div>
+        </Paper>
+        {scene.note ? (
+          <div className="cipher-clues">
+            <div className="luggage-tag-wrap">
+              <div className="luggage-tag">
+                <span className="luggage-tag-hole" aria-hidden="true" />
+                <p className="luggage-tag-text">{scene.note}</p>
+              </div>
+              <img className="luggage-tag-twine" src="/assets/ephemera/twine-knot.webp" alt="" aria-hidden="true" />
+            </div>
+            <SealsHeld />
+          </div>
+        ) : null}
+      </div>
+      <div className="cipher-bench">
+        <CipherWheel lines={scene.lines} onTurn={setK} />
+        <p className="cipher-instruction">Turn the ring either way and watch the card change.</p>
+      </div>
+    </div>
+  );
 }
 
 /** Scenes that must be explored before the stage appears. */

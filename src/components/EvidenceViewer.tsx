@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { EvidenceDetail, EvidenceFace } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { api } from '../lib/api';
+import { CipherWheel } from './CipherWheel';
 import { Glyph } from './Glyph';
 import { Seal } from './Seal';
 import { Dialog, Spinner, announce } from './ui';
@@ -75,11 +76,6 @@ export function EvidenceViewer({ id, onClose }: { id: string | null; onClose: ()
                   <Glyph name="turn" /> {side === 'front' ? 'Turn over' : 'Turn back'}
                 </button>
               ) : null}
-              {has('rotate') ? (
-                <button type="button" className="action" onClick={() => { setTilt((t) => (t + 30) % 360); void audio.play('object.rotate'); }}>
-                  <Glyph name="rotate" /> Rotate
-                </button>
-              ) : null}
               <button type="button" className="action" aria-pressed={zoom} onClick={() => { setZoom(!zoom); void audio.play('object.inspect'); }}>
                 <Glyph name="zoom" /> {zoom ? 'Zoom out' : 'Zoom in'}
               </button>
@@ -106,14 +102,25 @@ function Face({ face, layers, detail, which, hidden }: { face: EvidenceFace; lay
     <div className={`evidence-face face-${which}`} aria-hidden={hidden}>
       {detail.kind === 'seal' && which === 'front' ? <Seal kind={detail.glyph ?? 'star'} size={120} /> : null}
       {detail.kind === 'key' && detail.id === 'christmas-key' && which === 'front' ? <div className="gold-key" aria-hidden="true"><Glyph name="key" size={96} /></div> : null}
+      {which === 'front' && !face.image && !face.mediaUrl && detail.kind !== 'seal' && detail.id !== 'christmas-key' ? (
+        <span className="evidence-emblem" aria-hidden="true">
+          <Glyph name={detail.glyph ?? 'note'} size={54} />
+        </span>
+      ) : null}
+      {face.image && !face.mediaUrl ? <img className={`evidence-image${face.imageFrame ? ' is-print' : ''}`} src={face.image} alt={face.imageAlt ?? ''} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
       {face.heading ? <h3 className="evidence-heading">{face.heading}</h3> : null}
-      {face.image ? <img className="evidence-image" src={face.image} alt={face.imageAlt ?? ''} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
       {face.fields?.length ? (
         <dl className="record-fields">
           {face.fields.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
         </dl>
       ) : null}
       {face.lines.map((line, i) => <p key={i}>{line}</p>)}
+      {detail.id === 'final-instruction' && which === 'front' ? (
+        <details className="evidence-cipher">
+          <summary>Read it through the cipher wheel</summary>
+          <CipherWheel lines={face.lines} />
+        </details>
+      ) : null}
       {layers.map((layer) => (
         <div key={layer.id} className={`evidence-layer layer-${layer.id}`}>
           <p className="record-kicker">{layer.label}</p>
