@@ -8,14 +8,37 @@ const ROOF = '#7a2f2a';
 const SNOW = '#f7f3ea';
 const GLASS = '#f4c16a';
 
+let roofIds = 0;
+
 function Roof({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  // Red tiles, with snow lying inside the roof edge (clipped to the roof, so it can never stick out).
+  const id = `roof-${(roofIds = (roofIds + 1) % 1000)}`;
+  const outline = `M${x - 10} ${y} L${x + w / 2} ${y - h} L${x + w + 10} ${y} Z`;
   return (
     <g>
-      <path d={`M${x - 10} ${y} L${x + w / 2} ${y - h} L${x + w + 10} ${y} Z`} fill={ROOF} stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
-      <path d={`M${x - 10} ${y} L${x + w / 2} ${y - h} L${x + w + 10} ${y} L${x + w + 2} ${y - 6} L${x + w / 2} ${y - h + 8} L${x - 2} ${y - 6} Z`} fill={SNOW} stroke={INK} strokeWidth="1" opacity="0.95" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <line key={i} x1={x + (w / 7) * (i + 1)} y1={y - 3} x2={x + w / 2} y2={y - h + 10} stroke={INK} strokeWidth="0.4" opacity="0.35" />
-      ))}
+      <defs>
+        <clipPath id={id}><path d={outline} /></clipPath>
+      </defs>
+      <path d={outline} fill={ROOF} />
+      <g clipPath={`url(#${id})`}>
+        {Array.from({ length: 8 }, (_, i) => (
+          <line key={i} x1={x - 10} y1={y - 8 - i * 7} x2={x + w + 10} y2={y - 8 - i * 7} stroke={INK} strokeWidth="0.5" opacity="0.28" />
+        ))}
+        <path d={`M${x - 10} ${y} L${x + w / 2} ${y - h} L${x + w + 10} ${y}`} fill="none" stroke={SNOW} strokeWidth="16" strokeLinejoin="round" />
+        <path d={`M${x - 10} ${y} L${x + w / 2} ${y - h} L${x + w + 10} ${y}`} fill="none" stroke="#d9dee2" strokeWidth="16" strokeLinejoin="round" opacity="0.35" transform="translate(0 3)" />
+      </g>
+      <path d={outline} fill="none" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+    </g>
+  );
+}
+
+function Chimney({ x, top, base }: { x: number; top: number; base: number }) {
+  return (
+    <g>
+      <rect x={x} y={top} width="20" height={base - top} fill="#8a5a44" stroke={INK} strokeWidth="1.5" />
+      <path d={`M${x} ${top + 9} H${x + 20} M${x} ${top + 18} H${x + 20}`} stroke={INK} strokeWidth="0.5" opacity="0.5" />
+      <rect x={x - 3} y={top - 5} width="26" height="6" fill="#6f4636" stroke={INK} strokeWidth="1.2" />
+      <path d={`M${x - 4} ${top - 5} Q${x + 10} ${top - 13} ${x + 24} ${top - 5} Z`} fill={SNOW} stroke={INK} strokeWidth="0.8" />
     </g>
   );
 }
@@ -62,7 +85,7 @@ export function HouseDrawing({ face, image }: { face: string; image?: string }) 
   return (
     <svg className="house-drawing" viewBox="0 0 320 250" role="img" aria-label={`Drawing of the model house: ${face}`}>
       <defs>
-        <clipPath id="knocker-clip"><circle cx="160" cy="166" r="15" /></clipPath>
+        <clipPath id="knocker-clip"><circle cx="160" cy="161" r="9" /></clipPath>
         <clipPath id="sign-clip"><rect x="130" y="120" width="60" height="62" rx="4" /></clipPath>
       </defs>
       {/* Ground line */}
@@ -71,24 +94,29 @@ export function HouseDrawing({ face, image }: { face: string; image?: string }) 
 
       {face === 'front' ? (
         <g>
+          <Chimney x={198} top={54} base={96} />
           <rect x="70" y="100" width="180" height="126" fill={WALL} stroke={INK} strokeWidth="1.5" />
           <Hatching x={70} y={100} w={180} h={126} />
-          <rect x="200" y="52" width="18" height="40" fill="#8a6a50" stroke={INK} strokeWidth="1.5" />
           <Roof x={70} y={100} w={180} h={62} />
-          <Window x={88} y={122} />
-          <Window x={202} y={122} />
-          {/* Door, with a brass fox-head knocker */}
-          <rect x="136" y="140" width="48" height="86" fill="#2d4a36" stroke={INK} strokeWidth="1.5" />
-          <path d="M136 140 Q160 124 184 140" fill="#2d4a36" stroke={INK} strokeWidth="1.5" />
-          <circle cx="160" cy="166" r="17" fill="#c9a24e" stroke={INK} strokeWidth="1.5" />
-          {image ? <image href={image} x="143" y="149" width="34" height="34" clipPath="url(#knocker-clip)" preserveAspectRatio="xMidYMid slice" style={{ mixBlendMode: 'multiply' }} /> : null}
-          <circle cx="160" cy="166" r="17" fill="none" stroke="#f3dca0" strokeWidth="1" opacity="0.6" />
-          <circle cx="176" cy="196" r="2.5" fill="#c9a24e" stroke={INK} strokeWidth="0.8" />
-          {/* A card on the step */}
-          <rect x="124" y="226" width="72" height="8" fill="#cfc2a6" stroke={INK} strokeWidth="1" />
-          <g transform="rotate(-4 160 222)">
-            <rect x="146" y="214" width="30" height="12" fill="#fbf6ea" stroke={INK} strokeWidth="0.8" />
-            <text x="161" y="223" textAnchor="middle" fontSize="5.5" fontFamily="Special Elite, monospace" fill={INK}>First home</text>
+          <Window x={88} y={124} />
+          <Window x={202} y={124} />
+          {/* Door: four panels, a fanlight, and a small brass fox-head knocker */}
+          <path d="M138 226 L138 146 Q160 128 182 146 L182 226 Z" fill="#2d4a36" stroke={INK} strokeWidth="1.5" />
+          <path d="M142 146 Q160 133 178 146" fill="none" stroke={INK} strokeWidth="0.8" opacity="0.6" />
+          <rect x="143" y="182" width="14" height="38" fill="none" stroke="#1d3324" strokeWidth="1.2" />
+          <rect x="163" y="182" width="14" height="38" fill="none" stroke="#1d3324" strokeWidth="1.2" />
+          <rect x="143" y="150" width="14" height="26" fill="none" stroke="#1d3324" strokeWidth="1.2" />
+          <rect x="163" y="150" width="14" height="26" fill="none" stroke="#1d3324" strokeWidth="1.2" />
+          <circle cx="160" cy="161" r="10" fill="#c9a24e" stroke={INK} strokeWidth="1.2" />
+          {image ? <image href={image} x="150" y="151" width="20" height="20" clipPath="url(#knocker-clip)" preserveAspectRatio="xMidYMid slice" style={{ mixBlendMode: 'multiply' }} /> : null}
+          <path d="M153 170 Q160 181 167 170" fill="none" stroke="#c9a24e" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M153 170 Q160 181 167 170" fill="none" stroke={INK} strokeWidth="0.6" />
+          <circle cx="176" cy="196" r="2.4" fill="#c9a24e" stroke={INK} strokeWidth="0.8" />
+          {/* The step, with a small card lying on it */}
+          <rect x="126" y="226" width="68" height="7" fill="#cfc2a6" stroke={INK} strokeWidth="1" />
+          <g transform="rotate(-3 170 230)">
+            <rect x="150" y="226.5" width="38" height="6" fill="#fbf6ea" stroke={INK} strokeWidth="0.6" />
+            <text x="169" y="231.4" textAnchor="middle" fontSize="4.2" fontFamily="Special Elite, monospace" fill={INK}>First home</text>
           </g>
         </g>
       ) : null}
@@ -115,7 +143,7 @@ export function HouseDrawing({ face, image }: { face: string; image?: string }) 
         <g>
           <rect x="70" y="100" width="180" height="126" fill={WALL} stroke={INK} strokeWidth="1.5" />
           <Hatching x={70} y={100} w={180} h={126} />
-          <rect x="102" y="52" width="18" height="40" fill="#8a6a50" stroke={INK} strokeWidth="1.5" />
+          <Chimney x={102} top={54} base={96} />
           <Roof x={70} y={100} w={180} h={62} />
           <Window x={145} y={120} />
           {/* The garden gate, in front of the house */}
@@ -126,7 +154,8 @@ export function HouseDrawing({ face, image }: { face: string; image?: string }) 
             <rect x="86" y="180" width="152" height="14" fill="#5c4a38" stroke={INK} strokeWidth="1.2" />
             <rect x="86" y="208" width="152" height="9" fill="#e6dcc6" stroke={INK} strokeWidth="1.2" />
             {/* Chalked on the top rail */}
-            <text x="160" y="191" textAnchor="middle" fontSize="10" fontFamily="Special Elite, monospace" fill="#f4f1ea" letterSpacing="0.5">________ WAY</text>
+            <path d="M104 190 Q130 191.5 156 190 T190 190.5" fill="none" stroke="#f4f1ea" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
+            <text x="196" y="191" fontSize="10" fontFamily="Special Elite, monospace" fill="#f4f1ea" letterSpacing="0.5">WAY</text>
             {/* The latch, with a glove hung on it */}
             <rect x="226" y="194" width="12" height="5" fill="#5a5a5a" stroke={INK} strokeWidth="0.8" />
             <Glove x={228} y={204} />

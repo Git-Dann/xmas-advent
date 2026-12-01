@@ -1608,9 +1608,21 @@
 }
 
 .clues {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  /* Notes pinned in centred rows: an odd one out sits in the middle, never leaving a hole. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: var(--s-3);
+}
+
+.clues > .clue {
+  flex: 1 1 200px;
+  max-width: min(100%, 300px);
+}
+
+.clues > .record {
+  flex: 1 1 100%;
 }
 
 .clue {
