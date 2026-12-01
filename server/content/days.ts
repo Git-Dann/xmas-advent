@@ -1005,28 +1005,45 @@ export const DAYS: DayContent[] = [
     title: 'The Junior Investigators',
     chapter: 4,
     intro: [
-      'The Junior Investigators have been leaving notes all month. Today they have left their case files.',
-      'Read them carefully, and decide who is who.',
+      'The Junior Investigators have been leaving notes all month. Today they have left their case files, and the contents of their desks.',
+      'The case files are anonymous. The family records in your Archive are not.',
     ],
-    objective: 'Match each investigator to the right family record.',
+    objective: 'Return each object to the right desk, then match each investigator to a name.',
     scene: {
       kind: 'media',
       slot: 'investigators',
       transcriptTitle: 'Case files',
       transcript: [
-        'Investigator One. Specialist in patterns, cubes and impossible tricks. Thinks carefully before answering. Asks "why?" more than anyone in the building.',
-        'Investigator Two. Specialist in speed, superheroes and very small cars that go very fast. Laughs the loudest. Has an imagination roughly the size of a planet.',
+        'Investigator One. Arrived first. Thinks carefully before answering. Asks \u201cwhy?\u201d more than anyone in the building.',
+        'Investigator Two. Arrived second. Laughs the loudest. Has an imagination roughly the size of a planet.',
       ],
       isRecording: false,
     },
     stages: [
       {
+        kind: 'sorting',
+        id: 'desks',
+        prompt: 'Put each object back on the right desk.',
+        items: [
+          { id: 'd-q3', label: 'A cube with nine little squares on every face. One face is still muddled.' },
+          { id: 'd-c6', label: 'A cape, for emergencies.' },
+          { id: 'd-h8', label: 'A pack of cards that always seems to know which card you picked.' },
+          { id: 'd-w2', label: 'A very small car with flames down the side.' },
+          { id: 'd-z1', label: 'Something small to fiddle with while thinking hard.' },
+          { id: 'd-t9', label: 'A loop of bright orange track with a jump at the end.' },
+        ],
+        bins: [
+          { id: 'bin-1', label: 'Investigator One\'s desk' },
+          { id: 'bin-2', label: 'Investigator Two\'s desk' },
+        ],
+      },
+      {
         kind: 'placement',
         id: 'match',
         prompt: 'Place each investigator\'s case file with the right name.',
         pieces: [
-          { id: 'inv-b', label: 'Investigator Two', description: 'Speed, superheroes and very small fast cars.' },
-          { id: 'inv-a', label: 'Investigator One', description: 'Patterns, cubes and impossible tricks.' },
+          { id: 'inv-b', label: 'Investigator Two' },
+          { id: 'inv-a', label: 'Investigator One' },
         ],
         slots: [
           { id: 'slot-o', label: 'Oliver' },
@@ -1035,9 +1052,9 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'One investigator loves puzzles and magic. The other loves superheroes and fast little cars.',
-      'Oliver loves magic and Rubik\'s cubes. George loves superheroes and Hot Wheels.',
-      'Investigator One is Oliver. Investigator Two is George.',
+      'The case files describe personalities. Oliver\'s record, and what shows through the wax on the second record, list interests. Put the two together.',
+      'Oliver is thoughtful and inquisitive and loves magic, cubes, fidgets and puzzles; he is also the elder. The second record mentions superheroes and very small, very fast cars.',
+      'Desk One: the cube, the cards and the fidget. Desk Two: the cape, the car and the orange track. Investigator One is Oliver; Investigator Two is George.',
     ],
     reveal: {
       title: 'Case closed',
@@ -1056,18 +1073,44 @@ export const DAYS: DayContent[] = [
     chapter: 4,
     intro: [
       'The second family record breaks its seal.',
-      '"Energetic. Funny. Imaginative. Superheroes and Hot Wheels, often at the same time."',
-      'The name on it: George. The date of his arrival is missing.',
+      '\u201cEnergetic. Funny. Imaginative. Superheroes and Hot Wheels, often at the same time.\u201d',
+      'The name on it: George. Where his date of arrival should be, someone has pinned the results of a race instead.',
     ],
-    objective: 'Find George\'s birthday on the calendar.',
-    scene: { kind: 'none' },
+    objective: 'Work out the finishing order, then read George\'s birthday from the cars.',
+    scene: {
+      kind: 'clues',
+      clues: [
+        { title: 'The cars', text: 'Red, number 3. Blue, number 0. Silver, number 0. Green, number 9.', glyph: 'note' },
+        { title: 'Steward\'s note 1', text: 'The green car did not win, and it did not beat anyone.', glyph: 'note' },
+        { title: 'Steward\'s note 2', text: 'The silver car crossed the line directly behind the blue car.', glyph: 'note' },
+        { title: 'Steward\'s note 3', text: 'The red car finished ahead of the blue car.', glyph: 'note' },
+        { title: 'Pinned underneath', text: 'Read the door numbers in finishing order, in two pairs: day, then month.', glyph: 'note' },
+      ],
+    },
     stages: [
+      {
+        kind: 'placement',
+        id: 'race',
+        prompt: 'Put the cars in finishing order.',
+        pieces: [
+          { id: 'hw-5k', label: 'Red car, number 3' },
+          { id: 'hw-2p', label: 'Blue car, number 0' },
+          { id: 'hw-8d', label: 'Silver car, number 0' },
+          { id: 'hw-1t', label: 'Green car, number 9' },
+        ],
+        slots: [
+          { id: 'place-1', label: 'First' },
+          { id: 'place-2', label: 'Second' },
+          { id: 'place-3', label: 'Third' },
+          { id: 'place-4', label: 'Fourth' },
+        ],
+      },
       { kind: 'date', id: 'birthday', prompt: 'When did George arrive?', label: 'George\'s birthday', year: 2019 },
     ],
     hints: [
-      'George\'s family record is in the Archive.',
-      'It is an autumn birthday, on the very last day of September.',
-      '30 September.',
+      'Start with the green car: it did not beat anyone. Then use the other two notes to place red, blue and silver.',
+      'Blue and silver finish together, blue first, and red is ahead of blue. Read the door numbers in that order and split them into two pairs.',
+      'Red, blue, silver, green: 3, 0, 0, 9. 30 09: George arrived on 30 September.',
     ],
     reveal: {
       title: '30 September',
@@ -1087,15 +1130,14 @@ export const DAYS: DayContent[] = [
     chapter: 4,
     intro: [
       'Every family has words that mean more than they say.',
-      'The Curator has found two objects that, together, mean everything: an engraving of an elephant, and a small glass of something orange.',
+      'The Curator has left a small card in a heart-shaped box, in holiday code. He notes, for the record, that you hold one more seal than last time.',
     ],
-    objective: 'Put the two words together.',
+    objective: 'Bring the card home, do exactly what it says, and put the two words together.',
     scene: {
-      kind: 'clues',
-      clues: [
-        { title: 'An engraving', text: 'An elephant, drawn with great seriousness.', image: '/assets/engravings/elephant.webp' },
-        { title: 'A small glass', text: 'Something orange, freshly poured.', glyph: 'juice' },
-      ],
+      kind: 'cipher',
+      title: 'The heart-shaped box',
+      lines: ['PRXWK WKUHH OLWWOH ZRUGV LQ D PLUURU, ZLWKRXW D VRXQG.', 'ZKDW HOVH FRXOG WKHB EH?'],
+      note: 'Move back once for every seal you hold.',
     },
     stages: [
       {
@@ -1107,23 +1149,23 @@ export const DAYS: DayContent[] = [
         tiles: [
           { id: 'p-trunk', label: 'Trunk' },
           { id: 'p-juice', label: 'Juice' },
-          { id: 'p-orange', label: 'Orange' },
+          { id: 'p-olive', label: 'Olive' },
           { id: 'p-elephant', label: 'Elephant' },
-          { id: 'p-squash', label: 'Squash' },
+          { id: 'p-orange', label: 'Orange' },
           { id: 'p-peanut', label: 'Peanut' },
         ],
         slots: 2,
       },
     ],
     hints: [
-      'It is a phrase only the two of you really use.',
-      'Mouth it silently and it looks exactly like three other words.',
-      'Elephant Juice.',
+      'The card is in holiday code. You hold three seals now: star, moon and home.',
+      'Move each letter back three places. It asks you to mouth three little words in a mirror, silently.',
+      'Mouthed without a sound, those three words look exactly like Elephant Juice.',
     ],
     reveal: {
       title: 'Elephant Juice',
       body: [
-        'A heart seal, and a letter.',
+        'A heart seal, an engraving of an elephant drawn with great seriousness, and a letter.',
         'Some words mean much more to two people than they do to everyone else. To anyone else, this is nonsense. To us, it never has been.',
       ],
     },

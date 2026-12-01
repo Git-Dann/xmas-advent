@@ -104,18 +104,20 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 20: The Junior Investigators
 
+- **desks** (sorting): `d-q3` → `bin-1`, `d-h8` → `bin-1`, `d-z1` → `bin-1`, `d-c6` → `bin-2`, `d-w2` → `bin-2`, `d-t9` → `bin-2`
 - **match** (placement): `slot-o` → `inv-a`, `slot-g` → `inv-b`
-- Hints: (1) One investigator loves puzzles and magic. The other loves superheroes and fast little cars. (2) Oliver loves magic and Rubik's cubes. George loves superheroes and Hot Wheels. (3) Investigator One is Oliver. Investigator Two is George.
+- Hints: (1) The case files describe personalities. Oliver's record, and what shows through the wax on the second record, list interests. Put the two together. (2) Oliver is thoughtful and inquisitive and loves magic, cubes, fidgets and puzzles; he is also the elder. The second record mentions superheroes and very small, very fast cars. (3) Desk One: the cube, the cards and the fidget. Desk Two: the cape, the car and the orange track. Investigator One is Oliver; Investigator Two is George.
 
 ## Day 21: The Second Little Mystery
 
+- **race** (placement): `place-1` → `hw-5k`, `place-2` → `hw-2p`, `place-3` → `hw-8d`, `place-4` → `hw-1t`
 - **birthday** (date): day 30, month 9 (structured, or text such as "30/9")
-- Hints: (1) George's family record is in the Archive. (2) It is an autumn birthday, on the very last day of September. (3) 30 September.
+- Hints: (1) Start with the green car: it did not beat anyone. Then use the other two notes to place red, blue and silver. (2) Blue and silver finish together, blue first, and red is ahead of blue. Read the door numbers in that order and split them into two pairs. (3) Red, blue, silver, green: 3, 0, 0, 9. 30 09: George arrived on 30 September.
 
 ## Day 22: Our Language
 
 - **phrase** (tiles): in order: Elephant → Juice **or** text, any of: "Elephant Juice"
-- Hints: (1) It is a phrase only the two of you really use. (2) Mouth it silently and it looks exactly like three other words. (3) Elephant Juice.
+- Hints: (1) The card is in holiday code. You hold three seals now: star, moon and home. (2) Move each letter back three places. It asks you to mouth three little words in a mirror, silently. (3) Mouthed without a sound, those three words look exactly like Elephant Juice.
 
 ## Day 23: Who Is the Curator?
 

@@ -361,6 +361,14 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'heart-seal', title: 'Heart Seal', kind: 'seal', day: 22, glyph: 'heart',
     description: 'The fourth seal.',
     front: { heading: 'Heart Seal', lines: ['Elephant Juice'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 0'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'personal-letter', title: 'A Letter', kind: 'letter', day: 22, glyph: 'envelope',

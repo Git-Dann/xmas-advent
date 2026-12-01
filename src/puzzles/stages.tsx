@@ -464,7 +464,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
   return (
     <form className="stage-form" onSubmit={onSubmit}>
       <p className="stage-instruction">{selected ? `Now choose where "${byId.get(selected)?.label}" goes.` : 'Choose a piece, then choose its place. You can also drag.'}</p>
-      <ul className={`placement-slots${emblem ? ' placement-emblem' : ''}${ticket ? ' placement-ticket' : ''}`} aria-label="Places">
+      <ul className={`placement-slots${emblem ? ' placement-emblem' : ''}${ticket ? ' placement-ticket' : ''}${!emblem && !ticket ? ` placement-count-${spec.slots.length}` : ''}`} aria-label="Places">
         {spec.slots.map((slot) => {
           const piece = mapping[slot.id] ? byId.get(mapping[slot.id]!) : undefined;
           return (
@@ -489,7 +489,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
               >
                 {piece ? <OptionFace option={piece} /> : slot.glyph ? <span className="slot-outline"><Glyph name={slot.glyph} size={34} /></span> : <span className="slot-name">{slot.label}</span>}
               </button>
-              {!emblem || !piece ? <span className="slot-caption" aria-hidden="true">{emblem ? '' : slot.label}</span> : null}
+              {!emblem && piece ? <span className="slot-caption" aria-hidden="true">{slot.label}</span> : null}
             </li>
           );
         })}

@@ -24,6 +24,8 @@ body {
   line-height: 1.6;
   font-feature-settings: 'kern', 'liga';
   -webkit-font-smoothing: antialiased;
+  /* Lining figures everywhere: old-style 0 reads as o and 5 as a long s, which matters in puzzles. */
+  font-variant-numeric: lining-nums;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }

@@ -99,8 +99,14 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     },
     birthday: { type: 'date', day: 1, month: 12 },
   },
-  20: { match: { type: 'mapping', map: { 'slot-o': 'inv-a', 'slot-g': 'inv-b' } } },
-  21: { birthday: { type: 'date', day: 30, month: 9 } },
+  20: {
+    desks: { type: 'mapping', map: { 'd-q3': 'bin-1', 'd-h8': 'bin-1', 'd-z1': 'bin-1', 'd-c6': 'bin-2', 'd-w2': 'bin-2', 'd-t9': 'bin-2' } },
+    match: { type: 'mapping', map: { 'slot-o': 'inv-a', 'slot-g': 'inv-b' } },
+  },
+  21: {
+    race: { type: 'mapping', map: { 'place-1': 'hw-5k', 'place-2': 'hw-2p', 'place-3': 'hw-8d', 'place-4': 'hw-1t' } },
+    birthday: { type: 'date', day: 30, month: 9 },
+  },
   22: {
     phrase: {
       type: 'any',
