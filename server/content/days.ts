@@ -934,7 +934,7 @@ export const DAYS: DayContent[] = [
     scene: {
       kind: 'cipher',
       title: 'The third lock',
-      lines: ['First slot: RFC QRPCCR MD RFC DGPQR FMKC', 'Second slot: RFC AMJMSP RFYR GQ LCTCP AYIC', 'Third slot: RFC WCYP RFC DGPQR QRYP UYQ BPYUL'],
+      lines: ['First slot: RFC QRPCCR MD RFC DGPQR FMKC', 'Second slot: RFC AMJMSP RFYR GQ LCTCP AYIC', 'Third slot: RFC WCYP GR YJJ ZCEYL'],
       note: 'This lock was coded the other way. Move forward once for every seal you hold.',
     },
     stages: [
@@ -945,13 +945,13 @@ export const DAYS: DayContent[] = [
         slots: [
           { id: 's-1', label: 'First slot', hint: 'RFC QRPCCR MD RFC DGPQR FMKC' },
           { id: 's-2', label: 'Second slot', hint: 'RFC AMJMSP RFYR GQ LCTCP AYIC' },
-          { id: 's-3', label: 'Third slot', hint: 'RFC WCYP RFC DGPQR QRYP UYQ BPYUL' },
+          { id: 's-3', label: 'Third slot', hint: 'RFC WCYP GR YJJ ZCEYL' },
         ],
       },
     ],
     hints: [
       'The labels are in holiday code, coded the other way this time. You hold two seals, so turn the ring two steps on, not back.',
-      'They read THE STREET OF THE FIRST HOME, THE COLOUR THAT IS NEVER CAKE, and THE YEAR THE FIRST STAR WAS DRAWN. That star is on a record from Day 2.',
+      'They read THE STREET OF THE FIRST HOME, THE COLOUR THAT IS NEVER CAKE, and THE YEAR IT ALL BEGAN. That year is on a record from Day 2, with a little star drawn beside it.',
       'The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).',
     ],
     reveal: {
