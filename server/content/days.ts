@@ -805,8 +805,8 @@ export const DAYS: DayContent[] = [
           { id: 'o-8w', label: 'A colour named after the French word for chestnut.' },
         ],
         bins: [
-          { id: 'bin-a', label: 'Things Chloe loves' },
-          { id: 'bin-b', label: 'Things Chloe dislikes' },
+          { id: 'bin-a', label: 'Things Chloe loves', short: 'Loves' },
+          { id: 'bin-b', label: 'Things Chloe dislikes', short: 'Dislikes' },
         ],
       },
     ],
@@ -1034,8 +1034,8 @@ export const DAYS: DayContent[] = [
           { id: 'd-t9', label: 'A loop of bright orange track with a jump at the end.' },
         ],
         bins: [
-          { id: 'bin-1', label: 'Investigator One\'s desk' },
-          { id: 'bin-2', label: 'Investigator Two\'s desk' },
+          { id: 'bin-1', label: 'Investigator One\'s desk', short: 'Desk one' },
+          { id: 'bin-2', label: 'Investigator Two\'s desk', short: 'Desk two' },
         ],
       },
       {

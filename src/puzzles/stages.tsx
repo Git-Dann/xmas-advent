@@ -612,8 +612,8 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
             {spec.bins.map((bin, i) => (
               <button key={bin.id} type="button" className="btn btn-secondary catalogue-file" onClick={() => file(current.id, bin.id)}>
                 {i === 0 ? <Glyph name="back" size={16} /> : null}
-                <span className="visually-hidden">File under </span>
-                {bin.label}
+                <span className="visually-hidden">File under {bin.label}</span>
+                <span aria-hidden="true">{bin.short ?? bin.label}</span>
                 {i === 1 ? <Glyph name="next" size={16} /> : null}
               </button>
             ))}

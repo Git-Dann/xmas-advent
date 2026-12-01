@@ -3370,10 +3370,9 @@ html.reduce-motion .house-drawing-flip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   padding-inline: var(--s-2);
-  font-size: 0.9rem;
-  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .catalogue-empty {
