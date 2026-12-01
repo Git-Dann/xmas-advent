@@ -7,6 +7,8 @@ import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { api } from '../lib/api';
 import { useReducedMotion } from '../lib/prefs';
+import { decodeLine, shiftUnder } from '../components/CipherWheel';
+import { useCipherKey } from './cipherKey';
 import { clearDraft, readDraft, useDrag, writeDraft } from './drag';
 
 export interface StageProps<K extends StageSpec['kind']> {
@@ -866,54 +868,76 @@ export function EvidenceSlotsStage({ spec, day, busy, submit }: StageProps<'evid
   const [archive, setArchive] = useState<EvidenceSummary[]>([]);
   const [values, setValues] = useState<Record<string, { evidence?: string; text?: string }>>({});
   const [picking, setPicking] = useState<string | null>(null);
+  const [typing, setTyping] = useState<Record<string, boolean>>({});
+  const k = useCipherKey();
   useEffect(() => {
     api<ArchiveResponse>('/api/archive').then((a) => setArchive(a.evidence)).catch(() => setArchive([]));
   }, []);
   const byId = new Map(archive.map((e) => [e.id, e]));
+  const placed = new Set(Object.values(values).map((v) => v.evidence).filter(Boolean));
   const complete = spec.slots.every((s) => values[s.id]?.evidence || values[s.id]?.text?.trim());
+  const set = (id: string, v: { evidence?: string; text?: string }) => setValues((p) => ({ ...p, [id]: v }));
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (complete) await submit(values);
   }
   return (
     <form className="stage-form" onSubmit={onSubmit}>
+      <p className="evidence-slots-lede">Read each label through the wheel above, then choose the piece of evidence it describes.</p>
       <ul className="evidence-slots">
         {spec.slots.map((slot) => {
           const v = values[slot.id];
           const ev = v?.evidence ? byId.get(v.evidence) : undefined;
+          const label = slot.hint ? decodeLine(slot.hint, k, shiftUnder(k)).text : null;
           return (
-            <li key={slot.id} className={`evidence-slot${ev || v?.text ? ' is-filled' : ''}`}>
+            <li key={slot.id} className={`evidence-slot${ev || v?.text?.trim() ? ' is-filled' : ''}`}>
               <p className="evidence-slot-label">{slot.label}</p>
-              <p className="evidence-slot-hint">{slot.hint}</p>
+              {label ? <p className="evidence-slot-hint" aria-live="polite">{label}</p> : null}
               {ev ? (
-                <button type="button" className="evidence-chip is-placed" onClick={() => setValues((p) => ({ ...p, [slot.id]: {} }))} aria-label={`${ev.title} placed in ${slot.label}. Tap to remove.`}>
-                  <Glyph name={ev.glyph ?? 'note'} size={18} /> {ev.title}
-                </button>
+                <div className="evidence-slot-placed">
+                  <span className="evidence-chip is-placed">
+                    <Glyph name={ev.glyph ?? 'note'} size={18} /> {ev.title}
+                  </span>
+                  <button type="button" className="btn btn-quiet btn-small" onClick={() => set(slot.id, {})} aria-label={`Take ${ev.title} out of the ${slot.label.toLowerCase()}`}>
+                    Change
+                  </button>
+                </div>
+              ) : typing[slot.id] ? (
+                <div className="evidence-slot-type">
+                  <label className="field-label" htmlFor={`${day}-${slot.id}`}>What does the evidence show?</label>
+                  <input
+                    id={`${day}-${slot.id}`}
+                    className="input"
+                    inputMode={slot.inputMode ?? 'text'}
+                    value={v?.text ?? ''}
+                    onChange={(e) => set(slot.id, { text: e.target.value })}
+                    autoComplete="off"
+                  />
+                  <button type="button" className="btn btn-quiet btn-small" onClick={() => { setTyping((p) => ({ ...p, [slot.id]: false })); set(slot.id, {}); }}>
+                    Choose from the Archive instead
+                  </button>
+                </div>
               ) : (
                 <>
-                  <button type="button" className="btn btn-secondary btn-small" aria-expanded={picking === slot.id} onClick={() => setPicking(picking === slot.id ? null : slot.id)}>
-                    Choose from the Archive
-                  </button>
+                  <div className="evidence-slot-actions">
+                    <button type="button" className="btn btn-secondary btn-small" aria-expanded={picking === slot.id} onClick={() => setPicking(picking === slot.id ? null : slot.id)}>
+                      {picking === slot.id ? 'Close the Archive' : 'Choose from the Archive'}
+                    </button>
+                    <button type="button" className="btn btn-quiet btn-small" onClick={() => { setTyping((p) => ({ ...p, [slot.id]: true })); setPicking(null); }}>
+                      Type it instead
+                    </button>
+                  </div>
                   {picking === slot.id ? (
-                    <ul className="evidence-picker" aria-label={`Evidence for ${slot.label}`}>
-                      {archive.map((item) => (
+                    <ul className="evidence-picker" aria-label={`Evidence for the ${slot.label.toLowerCase()}`}>
+                      {archive.filter((item) => !placed.has(item.id)).map((item) => (
                         <li key={item.id}>
-                          <button type="button" className="evidence-chip" onClick={() => { setValues((p) => ({ ...p, [slot.id]: { evidence: item.id } })); setPicking(null); void audio.play('object.place'); }}>
+                          <button type="button" className="evidence-chip" onClick={() => { set(slot.id, { evidence: item.id }); setPicking(null); void audio.play('object.place'); }}>
                             <Glyph name={item.glyph ?? 'note'} size={18} /> {item.title}
                           </button>
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                  <label className="field-label" htmlFor={`${day}-${slot.id}`}>Or type it</label>
-                  <input
-                    id={`${day}-${slot.id}`}
-                    className="input"
-                    inputMode={slot.inputMode ?? 'text'}
-                    value={v?.text ?? ''}
-                    onChange={(e) => setValues((p) => ({ ...p, [slot.id]: { text: e.target.value } }))}
-                    autoComplete="off"
-                  />
                 </>
               )}
             </li>

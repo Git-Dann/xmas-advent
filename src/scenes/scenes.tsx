@@ -8,6 +8,7 @@ import { Button } from '../components/ui';
 import { useGame } from '../lib/game';
 import { useReducedMotion } from '../lib/prefs';
 import { CipherWheel, decodeLine, ringLabel, shiftUnder } from '../components/CipherWheel';
+import { cipherKey } from '../puzzles/cipherKey';
 import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
 
@@ -538,6 +539,10 @@ function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
   useEffect(() => {
     onReady();
   }, [onReady]);
+  useEffect(() => {
+    cipherKey.set(k);
+  }, [k]);
+  useEffect(() => () => cipherKey.set(0), []);
   const under = shiftUnder(k);
   return (
     <div className="cipher-scene">

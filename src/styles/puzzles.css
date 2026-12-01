@@ -1057,10 +1057,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
-  max-height: 260px;
-  overflow: auto;
   border-radius: var(--r-2);
   background: rgba(0, 0, 0, 0.25);
+}
+
+.evidence-slot .btn-quiet {
+  padding-inline: 0;
 }
 
 .evidence-chip.is-placed {
@@ -2873,6 +2875,34 @@
   font-family: 'Special Elite', ui-monospace, monospace;
   letter-spacing: 0.06em;
   overflow-wrap: anywhere;
+}
+
+.evidence-slots-lede {
+  color: var(--mist);
+  margin: 0;
+}
+
+.evidence-slot-hint {
+  font-size: 1rem;
+  color: var(--ivory);
+}
+
+.evidence-slot-actions,
+.evidence-slot-placed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.evidence-slot-type {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.evidence-slot-type .input {
+  width: 100%;
 }
 
 /* ---------- Cube face (Day 19): slide rows and columns like a Rubik's layer ---------- */

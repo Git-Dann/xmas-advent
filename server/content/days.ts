@@ -930,28 +930,28 @@ export const DAYS: DayContent[] = [
       'Deep in the Archive is a third lock, and it is different. It has no wheels at all, only three empty slots.',
       'Their labels are written in holiday code, but the tag tied to this lock reads a little differently. The Curator says you will know what to do.',
     ],
-    objective: 'Bring each label home, then fill its slot with the right evidence, or type what that evidence shows.',
+    objective: 'Turn the wheel until the labels make sense, then fill each slot with the piece of evidence it asks for.',
     scene: {
       kind: 'cipher',
       title: 'The third lock',
-      lines: ['First slot: UFCPC RFC DGPQR BMMP UYQ', 'Second slot: RFC AMJMSP RFYR GQ LCTCP AYIC', 'Third slot: UFCL RFC DGPQR QRYP UYQ BPYUL'],
+      lines: ['First slot: RFC QRPCCR MD RFC DGPQR FMKC', 'Second slot: RFC AMJMSP RFYR GQ LCTCP AYIC', 'Third slot: RFC WCYP RFC DGPQR QRYP UYQ BPYUL'],
       note: 'This lock was coded the other way. Move forward once for every seal you hold.',
     },
     stages: [
       {
         kind: 'evidence-slots',
         id: 'slots',
-        prompt: 'Fill each slot.',
+        prompt: 'Fill each slot from the Archive.',
         slots: [
-          { id: 's-1', label: 'First slot', hint: 'UFCPC RFC DGPQR BMMP UYQ' },
+          { id: 's-1', label: 'First slot', hint: 'RFC QRPCCR MD RFC DGPQR FMKC' },
           { id: 's-2', label: 'Second slot', hint: 'RFC AMJMSP RFYR GQ LCTCP AYIC' },
-          { id: 's-3', label: 'Third slot', hint: 'UFCL RFC DGPQR QRYP UYQ BPYUL' },
+          { id: 's-3', label: 'Third slot', hint: 'RFC WCYP RFC DGPQR QRYP UYQ BPYUL' },
         ],
       },
     ],
     hints: [
       'The labels are in holiday code, coded the other way this time. You hold two seals, so turn the ring two steps on, not back.',
-      'They read WHERE THE FIRST DOOR WAS, THE COLOUR THAT IS NEVER CAKE, and WHEN THE FIRST STAR WAS DRAWN. That last star is on a record from Day 2.',
+      'They read THE STREET OF THE FIRST HOME, THE COLOUR THAT IS NEVER CAKE, and THE YEAR THE FIRST STAR WAS DRAWN. That star is on a record from Day 2.',
       'The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).',
     ],
     reveal: {
