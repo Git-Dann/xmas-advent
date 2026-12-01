@@ -211,7 +211,6 @@ CC BY-SA 4.0 (attribution and share-alike required):
 - /assets/objects/house/h-roof.webp: "Friburge winter 33" by Rémih, https://commons.wikimedia.org/wiki/File:Friburge_winter_33.jpg, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: cropped and resized. This adapted file is also licensed CC BY-SA 4.0.
 
 Unsplash License (https://unsplash.com/license; attribution not required, given as a courtesy):
-- /assets/objects/obj-ring-1.webp: photo by Micah & Sammie Chaffin, https://unsplash.com/photos/hj1vdchQpy0
 - /assets/objects/obj-letters.webp: photo by Joanna Kosinska, https://unsplash.com/photos/B6yDtYs2IgY
 
 Pexels License (https://www.pexels.com/license/; attribution not required, given as a courtesy):

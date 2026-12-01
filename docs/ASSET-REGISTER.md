@@ -988,18 +988,6 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Modifications: Screenshot of the site's own Three.js village scene, used as the no-3D fallback image.
 - Files: `/assets/textures/village-still.webp`
 
-## Engagement ring on white cloth (rose-gold solitaire) (Unsplash)
-
-- Creator: Micah & Sammie Chaffin
-- Source: https://unsplash.com/photos/a-close-up-of-a-ring-on-a-white-cloth-hj1vdchQpy0
-- Licence: Unsplash License (https://unsplash.com/license)
-- Downloaded: 2026-12-01
-- Attribution: Photo by Micah & Sammie Chaffin on Unsplash (not required)
-- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
-- Size: 709765 bytes original, 41178 bytes optimised
-- Modifications: Real photograph (Canon EOS 80D per Unsplash). Downloaded at 2400px wide; cropped to the ring (white-on-white, so kept as a rectangular photo rather than a cut-out), resized to 720x628, WebP quality 82.
-- Files: `public/assets/objects/obj-ring-1.webp`
-
 ## Ring, 19th century, gold and diamonds (The Met 198724)
 
 - Creator: Unknown maker; The Metropolitan Museum of Art

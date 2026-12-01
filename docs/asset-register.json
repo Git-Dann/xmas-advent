@@ -1417,22 +1417,6 @@
     "modifications": "Screenshot of the site's own Three.js village scene, used as the no-3D fallback image."
   },
   {
-    "name": "Engagement ring on white cloth (rose-gold solitaire) (Unsplash)",
-    "creator": "Micah & Sammie Chaffin",
-    "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-ring-on-a-white-cloth-hj1vdchQpy0",
-    "licence": "Unsplash License",
-    "licenceUrl": "https://unsplash.com/license",
-    "downloadDate": "2026-12-01",
-    "attribution": "Photo by Micah & Sammie Chaffin on Unsplash (not required)",
-    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
-    "originalFileSize": 709765,
-    "optimisedFileSize": 41178,
-    "localPaths": [
-      "public/assets/objects/obj-ring-1.webp"
-    ],
-    "modifications": "Real photograph (Canon EOS 80D per Unsplash). Downloaded at 2400px wide; cropped to the ring (white-on-white, so kept as a rectangular photo rather than a cut-out), resized to 720x628, WebP quality 82."
-  },
-  {
     "name": "Ring, 19th century, gold and diamonds (The Met 198724)",
     "creator": "Unknown maker; The Metropolitan Museum of Art",
     "sourceUrl": "https://www.metmuseum.org/art/collection/search/198724",

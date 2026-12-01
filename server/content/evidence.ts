@@ -181,9 +181,8 @@ export const EVIDENCE: EvidenceDef[] = [
     description: 'Found with the squirrel, in the windiest place on the coast.',
     front: {
       heading: 'Ring Token',
-      image: '/assets/objects/obj-ring-1.webp',
-      imageFrame: 'print',
-      imageAlt: 'A rose-gold ring with a single oval stone',
+      image: '/assets/objects/obj-ring-2.webp',
+      imageAlt: 'A Victorian gold ring set with a cluster of diamonds',
       lines: ['Found where the squirrel was hiding, on the windiest day of the year.', 'Small. Round. The most important thing anyone has ever been nervous about.'],
     },
   },
