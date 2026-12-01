@@ -3150,3 +3150,34 @@
   display: flex;
   gap: var(--s-3);
 }
+
+/* ---------- Day 14: the model house, drawn as architect's plates ---------- */
+.house-plate {
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+
+.house-plate .sheet-body {
+  padding: var(--s-3);
+}
+
+.house-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.house-drawing-flip {
+  animation: plate-turn 420ms var(--ease-out);
+}
+
+@keyframes plate-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-28deg);
+  }
+}
+
+html.reduce-motion .house-drawing-flip {
+  animation: none;
+}

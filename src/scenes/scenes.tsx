@@ -10,6 +10,7 @@ import { useReducedMotion } from '../lib/prefs';
 import { CipherWheel } from '../components/CipherWheel';
 import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
+import { HouseDrawing } from './HouseDrawing';
 
 export type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
 
@@ -428,20 +429,11 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
   };
   return (
     <div className="house-scene">
-      <div className="house-stage" aria-hidden="true">
-        <div className="house-model" style={{ transform: `rotateX(-14deg) rotateY(${-face * 90}deg)` }}>
-          {['front', 'side', 'back', 'roof'].map((name) => (
-            <div key={name} className={`house-face house-face-${name}`}>
-              <span className="house-window" />
-              <span className="house-window" />
-              {name === 'front' ? <span className="house-door" /> : null}
-              {name === 'side' ? <span className="house-sign"><Glyph name="foxglove" size={20} /></span> : null}
-            </div>
-          ))}
-          <div className="house-roof house-roof-a" />
-          <div className="house-roof house-roof-b" />
+      <Paper as="div" variant="card" seed="house-plates" curl="none" className="house-plate">
+        <div className="house-drawing-flip" key={current.id}>
+          <HouseDrawing face={current.id} image={current.image} />
         </div>
-      </div>
+      </Paper>
       <div className="house-controls" role="group" aria-label="Turn the house">
         <button type="button" className="icon-button" onClick={() => turn(-1)} aria-label="Turn left"><Glyph name="back" /></button>
         <div className="segmented" role="group" aria-label="Side of the house">
@@ -454,7 +446,6 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
       <Paper as="div" variant="card" className="house-note">
         <div aria-live="polite">
           <p className="record-kicker">{current.label}</p>
-          {current.image ? <img src={current.image} alt="A botanical engraving of a tall flower with bell-shaped blooms" className="house-note-image" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
           <p>{current.text}</p>
         </div>
       </Paper>
