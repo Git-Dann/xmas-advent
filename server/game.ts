@@ -35,7 +35,35 @@ export interface GameContext {
 
 export async function createContext(env: Env, player: Player): Promise<GameContext> {
   const [now, overrides, state] = await Promise.all([resolveNow(env, player.kind), loadOverrides(env), loadState(env, player.id)]);
+  await backfillRewards(env, player.id, state, new Date(now).toISOString());
   return { env, player, now, today: londonDate(now), overrides, state };
+}
+
+/**
+ * If a day's content gained a reward after the player completed it (for example the windowed card
+ * added to Day 6), grant it now, so a later day that needs it can never strand the player.
+ * Writes nothing when the player already holds everything.
+ */
+export async function backfillRewards(env: Env, playerId: string, state: PlayerState, nowIso: string): Promise<void> {
+  const statements: D1PreparedStatement[] = [];
+  for (const def of DAYS) {
+    if (!state.completed.has(def.day)) continue;
+    for (const id of def.rewards) {
+      if (state.evidence.has(id)) continue;
+      statements.push(
+        env.DB.prepare('INSERT OR IGNORE INTO player_evidence (player_id, evidence_id, source_day, acquired_at) VALUES (?, ?, ?, ?)').bind(playerId, id, def.day, nowIso),
+      );
+      state.evidence.add(id);
+    }
+    for (const id of [...(def.entitlements ?? []), ...(def.grantsOnOpen ?? [])]) {
+      if (state.rewards.has(id)) continue;
+      statements.push(
+        env.DB.prepare('INSERT OR IGNORE INTO player_rewards (player_id, reward_id, source_day, awarded_at) VALUES (?, ?, ?, ?)').bind(playerId, id, def.day, nowIso),
+      );
+      state.rewards.add(id);
+    }
+  }
+  if (statements.length) await env.DB.batch(statements);
 }
 
 export async function loadState(env: Env, playerId: string): Promise<PlayerState> {

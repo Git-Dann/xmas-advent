@@ -2262,6 +2262,7 @@
 
 /* ---------- The windowed card (Day 9, Day 17) ---------- */
 .grille-scene {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
@@ -2272,7 +2273,8 @@
   position: relative;
   width: min(100%, 340px);
   aspect-ratio: 1;
-  margin-bottom: calc(55% + 24px);
+  /* Room for the card lying beneath, sized from the stage itself, not the column. */
+  margin-bottom: calc(min(100cqi, 340px) * 0.55 + 24px);
   transition: margin-bottom 450ms var(--ease-out);
 }
 
@@ -2740,7 +2742,7 @@
 .grille-stage.is-words {
   width: 100%;
   max-width: 440px;
-  margin-bottom: calc(36% + 24px);
+  margin-bottom: calc(min(100cqi, 440px) * 0.3 + 24px);
 }
 
 .grille-stage.is-words.is-laid {

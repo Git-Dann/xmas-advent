@@ -746,6 +746,8 @@
   display: grid;
   gap: var(--s-2);
   justify-items: start;
+  /* Both faces share one grid cell; keep content at the top rather than spread to the taller face. */
+  align-content: start;
 }
 
 .evidence-face > .seal,
@@ -793,11 +795,24 @@
   background: radial-gradient(circle, rgba(100, 29, 53, 0.4) 1.6px, transparent 2px) 0 0 / 4px 9px repeat-y;
 }
 
-.kind-note .evidence-face p,
 .kind-letter .evidence-face p {
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.45;
+}
+
+/* Notes are pencil handwriting; tickets are typed. */
+.kind-note .evidence-face p {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: #34343b;
+}
+
+.kind-ticket .evidence-face p,
+.kind-ticket .evidence-heading {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  letter-spacing: 0.04em;
 }
 
 .evidence-heading {
@@ -983,6 +998,8 @@ html.reduce-motion *::after {
   --paper-size: 520px;
   position: relative;
   isolation: isolate;
+  /* Keeps the turned stain layer from widening the page; the torn outline clips it anyway. */
+  overflow: hidden;
   padding: var(--s-5) var(--s-5) calc(var(--s-4) + 40px);
   background-color: var(--stock);
   background-image:

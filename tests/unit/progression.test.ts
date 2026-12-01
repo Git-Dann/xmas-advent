@@ -180,12 +180,16 @@ describe('answers and rewards', () => {
     expect(lit.actions).toContain('overlay');
     expect(JSON.stringify(lit.layers)).toContain('T K W A R O');
   });
-  it('day 6 rejects attempts if required evidence is missing', async () => {
-    const h = await player('2026-12-06T10:00:00Z');
-    await solveThrough(h, 5);
+  it('rewards a completed day gained later are granted, so the player is never stranded', async () => {
+    const h = await player('2026-12-09T10:00:00Z');
+    await solveThrough(h, 8);
+    // Simulate a player who finished Day 6 before the windowed card was added to it.
+    h.d1.db.prepare("DELETE FROM player_evidence WHERE evidence_id = 'grille-card'").run();
     h.d1.db.prepare("DELETE FROM player_evidence WHERE evidence_id = 'clock'").run();
-    await h.get('/api/puzzles/6');
-    expect((await h.attempt(6, 'combination', '9186')).json.error).toBe('missing_evidence');
+    await h.get('/api/puzzles/9');
+    const rows = h.d1.db.prepare("SELECT evidence_id FROM player_evidence WHERE evidence_id IN ('grille-card', 'clock')").all();
+    expect(rows).toHaveLength(2);
+    expect((await h.attempt(9, 'phrase', ['TWO', 'PEOPLE', 'ONE', 'PROMISE'])).json.correct).toBe(true);
   });
   it('puzzle payloads never contain answers or matcher configuration', async () => {
     const h = await player('2026-12-24T10:00:00Z');
@@ -207,9 +211,8 @@ describe('the finale', () => {
     await solveThrough(h, 23);
     await h.get('/api/puzzles/24');
     expect((await h.attempt(24, 'combination', '130')).json.correct).toBe(false);
+    // A lost seal from a completed day is restored rather than blocking the final lock.
     h.d1.db.prepare("DELETE FROM player_evidence WHERE evidence_id = 'heart-seal'").run();
-    expect((await h.attempt(24, 'combination', '0130')).json.error).toBe('missing_evidence');
-    h.d1.db.prepare("INSERT INTO player_evidence VALUES ('player-real', 'heart-seal', 22, '2026-12-22T10:00:00Z')").run();
     expect((await h.attempt(24, 'combination', '0130')).json.correct).toBe(true);
     const wrongSeals = await h.attempt(24, 'seals', { 'pos-n': 'moon-seal', 'pos-e': 'star-seal', 'pos-s': 'home-seal', 'pos-w': 'heart-seal' });
     expect(wrongSeals.json.correct).toBe(false);
@@ -229,6 +232,8 @@ describe('the finale', () => {
   it('Day 25 is unavailable without the earned key', async () => {
     const h = await player('2026-12-25T08:00:00Z');
     await solveThrough(h, 24);
+    // Without Day 24 complete, the key was never earned and cannot be backfilled.
+    h.d1.db.prepare("UPDATE puzzle_progress SET status = 'in_progress' WHERE day = 24").run();
     h.d1.db.prepare("DELETE FROM player_rewards WHERE reward_id = 'christmas-key'").run();
     expect((await h.get('/api/puzzles/25')).json.error).toBe('locked');
   });
