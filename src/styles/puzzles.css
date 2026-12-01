@@ -2502,22 +2502,54 @@
 
 .fold-crease-button {
   justify-self: center;
-  width: 30px;
-  height: 30px;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  width: 44px;
+  min-height: 44px;
   margin-bottom: 2px;
-  padding: 0;
+  padding: 2px 0 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(90, 60, 30, 0.12);
+  border-radius: 6px;
+  background: rgba(90, 60, 30, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(90, 60, 30, 0.35);
   color: #5b2330;
   font-family: 'Special Elite', ui-monospace, monospace;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.1;
   cursor: pointer;
+}
+
+.fold-arrow {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.fold-crease-button:hover:not(:disabled) {
+  background: rgba(90, 60, 30, 0.2);
 }
 
 .fold-crease-button.is-chosen {
   background: var(--maroon);
   color: #f6eedc;
+  box-shadow: 0 0 0 3px rgba(122, 34, 50, 0.3);
+  animation: crease-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes crease-pulse {
+  50% { box-shadow: 0 0 0 6px rgba(122, 34, 50, 0.15); }
+}
+
+.fold-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.fold-option.is-on {
+  background: var(--gold);
+  color: #2b1d0e;
 }
 
 .fold-crease-button:disabled {
@@ -2541,8 +2573,10 @@
 
 .fold-caption {
   margin: 0;
-  font-size: 0.9rem;
-  color: rgba(244, 235, 221, 0.75);
+  max-width: 36ch;
+  text-align: center;
+  font-size: 0.95rem;
+  color: rgba(244, 235, 221, 0.85);
 }
 
 /* ---------- Holiday code and the cipher wheel (Day 13 onwards) ---------- */

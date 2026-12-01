@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { audio } from '../audio/engine';
-import { Button, announce } from '../components/ui';
+import { announce } from '../components/ui';
 import { Paper } from '../components/Paper';
 import { useReducedMotion } from '../lib/prefs';
 import type { SceneProps } from './scenes';
@@ -24,6 +24,14 @@ export function FoldScene({ scene, onReady }: SceneProps<'fold'>) {
   const hiddenSeg = (s: number) => fold !== null && s > fold[0] && s <= fold[1];
   const hiddenCrease = (k: number) => fold !== null && k > fold[0] && k <= fold[1];
 
+  function applyFold(pair: [number, number]) {
+    setFold(pair);
+    setFirst(null);
+    void audio.play('letter.unfold');
+    const read = scene.lines.map((line) => line.filter((_, s) => !(s > pair[0] && s <= pair[1])).join('').replace(/\s+/g, ' ').trim());
+    announce(`Folded crease ${pair[0] + 1} onto crease ${pair[1] + 1}. The card now reads: ${read.join(' / ')}.`);
+  }
+
   function choose(k: number) {
     if (fold) return;
     if (first === null) {
@@ -37,13 +45,12 @@ export function FoldScene({ scene, onReady }: SceneProps<'fold'>) {
       announce('Crease let go.');
       return;
     }
-    const pair: [number, number] = first < k ? [first, k] : [k, first];
-    setFold(pair);
-    setFirst(null);
-    void audio.play('letter.unfold');
-    const read = scene.lines.map((line) => line.filter((_, s) => !(s > pair[0] && s <= pair[1])).join('').replace(/\s+/g, ' ').trim());
-    announce(`Folded. The card now reads: ${read.join(' / ')}.`);
+    applyFold(first < k ? [first, k] : [k, first]);
   }
+
+  // Every possible fold, so she can simply try each one.
+  const pairs: [number, number][] = [];
+  for (let a = 0; a < scene.creases.length; a++) for (let b = a + 1; b < scene.creases.length; b++) pairs.push([a, b]);
 
   const columns: string[] = [];
   for (let s = 0; s < segments; s++) {
@@ -67,6 +74,7 @@ export function FoldScene({ scene, onReady }: SceneProps<'fold'>) {
               onClick={() => choose(k)}
             >
               <span className="visually-hidden">{name}</span>
+              <span className="fold-arrow" aria-hidden="true">{'\u25BE'}</span>
               <span aria-hidden="true">{k + 1}</span>
             </button>
           ))}
@@ -92,20 +100,42 @@ export function FoldScene({ scene, onReady }: SceneProps<'fold'>) {
           )}
         </div>
       </Paper>
-      <p className="fold-caption">{fold ? 'The card is folded.' : first !== null ? 'Now choose the crease to bring it to.' : 'Tap a numbered crease, then another, to fold them together.'}</p>
-      {fold ? (
-        <Button
-          variant="secondary"
-          sound={null}
-          onClick={() => {
-            setFold(null);
-            void audio.play('paper.rustle');
-            announce('Unfolded.');
-          }}
-        >
-          Unfold the card
-        </Button>
-      ) : null}
+      <p className="fold-caption" aria-live="polite">
+        {fold
+          ? `Folded: crease ${fold[0] + 1} brought onto crease ${fold[1] + 1}. Try another fold, or unfold it.`
+          : first !== null
+            ? `Crease ${first + 1} is in your fingers. Now tap the crease to bring it to.`
+            : 'Bring two creases together. Tap a numbered crease on the card, then another, or choose a fold below.'}
+      </p>
+      <div className="fold-options" role="group" aria-label="Choose a fold">
+        {pairs.map((pair) => {
+          const on = fold !== null && fold[0] === pair[0] && fold[1] === pair[1];
+          return (
+            <button
+              key={pair.join('-')}
+              type="button"
+              className={`btn btn-small btn-secondary fold-option${on ? ' is-on' : ''}`}
+              aria-pressed={on}
+              onClick={() => (on ? undefined : applyFold(pair))}
+            >
+              Fold {pair[0] + 1} onto {pair[1] + 1}
+            </button>
+          );
+        })}
+        {fold ? (
+          <button
+            type="button"
+            className="btn btn-small btn-quiet fold-option"
+            onClick={() => {
+              setFold(null);
+              void audio.play('paper.rustle');
+              announce('Unfolded.');
+            }}
+          >
+            Unfold
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
