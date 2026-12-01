@@ -114,7 +114,7 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     },
   },
   23: {
-    board: { type: 'set', items: ['note-bub', 'note-chunky', 'wedding-song-record', 'incident-report', 'university-record'] },
+    thread: { type: 'sequence', items: ['b11', 'b12', 'b22', 'b23', 'b33', 'b43', 'b44'] },
     name: { type: 'text', accept: ['Dan', 'Daniel', 'Dan Lindsay', 'Daniel Lindsay', 'My husband', 'Husband', 'Chunky and Grey'] },
   },
   24: {

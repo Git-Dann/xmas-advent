@@ -60,7 +60,9 @@ flowchart TD
   D18 ==>|family-record-2| D21
   D10 ==>|wedding-song-record| D23
   D17 ==>|incident-report| D23
-  D1 ==>|university-record| D23
+  D8 ==>|proposal-record| D23
+  D4 ==>|birth-record-dan| D23
+  D11 ==>|wedding-menu| D23
   D20 ==>|investigator-dossier| D23
   D18 ==>|family-record-1| D24
   D18 ==>|family-record-2| D24
@@ -114,8 +116,8 @@ flowchart TD
 | 20 | The Junior Investigators | media | desks (sorting), match (placement) | The First Little Mystery, The Second Little Mystery | Investigators' Dossier |
 | 21 | The Second Little Mystery | clues | race (placement), birthday (date) | The Second Little Mystery | reveals family-record-2:day-value |
 | 22 | Our Language | cipher | phrase (tiles) | - | Heart Seal, A Letter |
-| 23 | Who Is the Curator? | clues | board (select-many), name (text) | Wedding Song Record, Incident Report PORCH/001, Register of Arrivals, Investigators' Dossier | Final Instruction, The Curator |
-| 24 | The Christmas Key | emblem | combination (code), seals (placement) | The First Little Mystery, The Second Little Mystery, Final Instruction, Star Seal, Moon Seal, Home Seal, Heart Seal | The Christmas Key, entitlement: christmas-key |
+| 23 | Who Is the Curator? | - | thread (grid), name (code) | Wedding Song Record, Incident Report PORCH/001, Proposal Record, Record B, Kitchen Bill, Investigators' Dossier | Final Instruction, The Curator |
+| 24 | The Christmas Key | clues | combination (code), seals (placement) | The First Little Mystery, The Second Little Mystery, Final Instruction, Star Seal, Moon Seal, Home Seal, Heart Seal | The Christmas Key, entitlement: christmas-key |
 | 25 | Christmas Morning | vault | unlock (key) | The Christmas Key | - |
 
 ## All edges
@@ -147,7 +149,9 @@ flowchart TD
 | 18 | 21 | family-record-2 | mandatory |
 | 10 | 23 | wedding-song-record | mandatory |
 | 17 | 23 | incident-report | mandatory |
-| 1 | 23 | university-record | mandatory |
+| 8 | 23 | proposal-record | mandatory |
+| 4 | 23 | birth-record-dan | mandatory |
+| 11 | 23 | wedding-menu | mandatory |
 | 20 | 23 | investigator-dossier | mandatory |
 | 18 | 24 | family-record-1 | mandatory |
 | 18 | 24 | family-record-2 | mandatory |

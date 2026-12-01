@@ -10,7 +10,8 @@ const FORBIDDEN = [
   'Edge Hill', 'Edgehill', 'Gulliver', 'Formby', 'Little Things', 'One Direction', 'Foxglove Way', 'Elephant Juice',
   'Chunky and Grey', 'Universal Studios', 'Lindsay', 'Oliver', 'George', '9186', '2510', 'tp-k2', 'w-s9', 'o-4r',
   'bin-a', 'pos-n', 'Merry Christmas, Bub', 'porch door', 'Story of Us', 'Wedding Breakfast', 'Her story comes first',
-  'T K W A R O', 'tp-r5', 'TWOPEOPLE', 'TALKING',
+  'T K W A R O', 'tp-r5', 'TWOPEOPLE', 'TALKING', 'HNQTKFC', 'WPKXGTUCN', 'YJGTG VJG', 'PRXWK WKUHH', 'FIKMR AMXL',
+  'Morning, Bub', 'hw-5k', 'd-q3', 'b44', 'LITTLE THINGS',
 ];
 /** Answer words that must not appear in any public file name, in any case. */
 const FORBIDDEN_IN_PATHS = ['formby', 'gulliver', 'edge-hill', 'edgehill', 'elephant-juice', 'foxglove-way'];

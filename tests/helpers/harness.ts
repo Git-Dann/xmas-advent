@@ -85,7 +85,7 @@ export const SOLUTIONS: Record<number, [string, unknown][]> = {
   20: [['desks', { 'd-q3': 'bin-1', 'd-h8': 'bin-1', 'd-z1': 'bin-1', 'd-c6': 'bin-2', 'd-w2': 'bin-2', 'd-t9': 'bin-2' }], ['match', { 'slot-o': 'inv-a', 'slot-g': 'inv-b' }]],
   21: [['race', { 'place-1': 'hw-5k', 'place-2': 'hw-2p', 'place-3': 'hw-8d', 'place-4': 'hw-1t' }], ['birthday', { day: 30, month: 9 }]],
   22: [['phrase', ['Elephant', 'Juice']]],
-  23: [['board', ['note-bub', 'note-chunky', 'wedding-song-record', 'incident-report', 'university-record']], ['name', 'Dan']],
+  23: [['thread', ['b11', 'b12', 'b22', 'b23', 'b33', 'b43', 'b44']], ['name', 'Dan']],
   24: [['combination', '0130'], ['seals', { 'pos-n': 'star-seal', 'pos-e': 'moon-seal', 'pos-s': 'home-seal', 'pos-w': 'heart-seal' }]],
   25: [['unlock', { evidence: 'christmas-key' }]],
 };

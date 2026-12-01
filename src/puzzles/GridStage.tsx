@@ -68,11 +68,12 @@ export function GridStage({ spec, busy, submit }: StageProps<'grid'>) {
     await submit(path);
   }
 
-  // Thread geometry in a 0..100 box: cell centres.
+  // Thread geometry in a 0..100 box: cell centres, or the pins at the top of each card on a board.
+  const pinY = spec.cells.some((c) => c.title) ? 0.12 : 0.5;
   const points = path
     .map((id) => pos.get(id))
     .filter((p): p is { r: number; c: number } => Boolean(p))
-    .map((p) => `${((p.c + 0.5) / spec.cols) * 100},${((p.r + 0.5) / spec.rows) * 100}`)
+    .map((p) => `${((p.c + 0.5) / spec.cols) * 100},${((p.r + pinY) / spec.rows) * 100}`)
     .join(' ');
 
   return (
@@ -93,7 +94,7 @@ export function GridStage({ spec, busy, submit }: StageProps<'grid'>) {
                         if (el) cellRefs.current.set(cell.id, el);
                         else cellRefs.current.delete(cell.id);
                       }}
-                      className={`thread-cell terrain-${cell.terrain ?? 'plain'}${onPath ? ' is-threaded' : ''}${isEnd ? ' is-end' : ''}${shake === cell.id ? ' is-shaking' : ''}`}
+                      className={`thread-cell terrain-${cell.terrain ?? 'plain'}${cell.title ? ' has-title' : ''}${onPath ? ' is-threaded' : ''}${isEnd ? ' is-end' : ''}${shake === cell.id ? ' is-shaking' : ''}`}
                       aria-pressed={onPath}
                       aria-label={`${cell.label}${cell.id === spec.start ? ' (start)' : ''}${onPath ? ', threaded' : ''}`}
                       onClick={() => tap(cell.id)}
@@ -101,6 +102,7 @@ export function GridStage({ spec, busy, submit }: StageProps<'grid'>) {
                     >
                       {cell.image ? <img className="thread-cell-image" src={cell.image} alt="" draggable={false} /> : null}
                       {cell.stamp ? <span className="thread-cell-stamp" aria-hidden="true">{cell.stamp}</span> : null}
+                      {cell.title ? <span className="thread-cell-title" aria-hidden="true">{cell.title}</span> : null}
                       {cell.terrain === 'gate' ? <span className="thread-cell-gate" aria-hidden="true" /> : null}
                       {cell.terrain === 'pine' && !cell.image ? (
                         <svg className="thread-cell-pine" viewBox="0 0 24 24" aria-hidden="true">
@@ -118,6 +120,17 @@ export function GridStage({ spec, busy, submit }: StageProps<'grid'>) {
           <polyline points={points} />
         </svg>
       </div>
+      {spec.cells.some((c) => c.detail) ? (
+        <ol className="thread-legend" aria-label="The cards on the board">
+          {spec.cells.map((cell) => (
+            <li key={cell.id} className={path.includes(cell.id) ? 'is-threaded' : undefined}>
+              {cell.stamp ? <span className="thread-legend-stamp" aria-label={`stamped ${cell.stamp}`}>{cell.stamp}</span> : null}
+              <span className="thread-legend-title">{cell.title}</span>
+              <span className="thread-legend-detail">{cell.detail}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       <SubmitRow busy={busy} disabled={path.length < 2} label="Follow this trail">
         <button
           type="button"

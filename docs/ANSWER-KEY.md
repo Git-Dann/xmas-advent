@@ -121,15 +121,15 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 23: Who Is the Curator?
 
-- **board** (select-many): exactly this set: `note-bub`, `note-chunky`, `wedding-song-record`, `incident-report`, `university-record`
-- **name** (text): text, any of: "Dan", "Daniel", "Dan Lindsay", "Daniel Lindsay", "My husband", "Husband", "Chunky and Grey"
-- Hints: (1) Choose the clues about the person who has been writing to you: what he calls you, what you call him, what he sang, what he crashed into, and where he first saw you. (2) Leave out the maroon ornament and your own birth record: they describe you. Then ask yourself who calls you Bub. (3) Connect Bub, Chunky and Grey, the wedding song, the porch incident and the university record. The Curator is Dan.
+- **thread** (grid): in order: b11 → b12 → b22 → b23 → b33 → b43 → b44
+- **name** (code): text, any of: "Dan", "Daniel", "Dan Lindsay", "Daniel Lindsay", "My husband", "Husband", "Chunky and Grey"
+- Hints: (1) Thread only the cards about one man: who writes “Morning, Bub”, who is called Chunky and Grey, who sang, who crashed, who asked, who was born in 1986, and who keeps suggesting cake. Leave out you, and leave out the two of you together. (2) The thread never jumps or goes diagonally. Read the stamped letters along it as you go. (3) Bub, Record B, the proposal, the song, the porch, Chunky and Grey, the cake: H U S B A N D. The Curator is Dan.
 
 ## Day 24: The Christmas Key
 
 - **combination** (code): exact digits "0130" (leading zeros matter)
 - **seals** (placement): `pos-n` → `star-seal`, `pos-e` → `moon-seal`, `pos-s` → `home-seal`, `pos-w` → `heart-seal`
-- Hints: (1) The last combination belongs to two people who mean everything to you. (2) Find Oliver and George's family records. You only need the day of each month. (3) Oliver is 01. George is 30. Put them together, oldest first: 0130. Then match each seal to its outline.
+- Hints: (1) The Final Instruction in your Archive is in holiday code. You now hold four seals. (2) Shifted back four, it says to begin with the eldest and take the day each of them arrived, two figures each. Oliver's record shows 01 and George's shows 30. The wheels should add up to 4. (3) Set 0130. Then put the Star at the top and the Moon, Home and Heart clockwise after it: in lamplight their backs read 0, 1, 3, 0.
 
 ## Day 25: Christmas Morning
 

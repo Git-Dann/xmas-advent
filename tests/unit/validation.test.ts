@@ -150,10 +150,11 @@ describe('per-day answers', () => {
     for (const ok of [['Elephant', 'Juice'], 'elephant juice', 'Elephant-Juice!', 'ELEPHANT  JUICE']) expect(matches(m(22, 'phrase'), ok, ctx)).toBe(true);
     expect(matches(m(22, 'phrase'), ['Juice', 'Elephant'], ctx)).toBe(false);
   });
-  it('day 23 board set and Curator aliases', () => {
-    expect(matches(m(23, 'board'), ['university-record', 'note-bub', 'note-chunky', 'incident-report', 'wedding-song-record'], ctx)).toBe(true);
-    expect(matches(m(23, 'board'), ['note-bub', 'note-chunky', 'wedding-song-record', 'incident-report', 'university-record', 'maroon-ornament'], ctx)).toBe(false);
-    expect(matches(m(23, 'board'), ['note-bub', 'note-bub', 'note-chunky', 'wedding-song-record', 'incident-report'], ctx)).toBe(false);
+  it('day 23 thread path and Curator aliases', () => {
+    expect(matches(m(23, 'thread'), ['b11', 'b12', 'b22', 'b23', 'b33', 'b43', 'b44'], ctx)).toBe(true);
+    expect(matches(m(23, 'thread'), ['b11', 'b12', 'b22', 'b23', 'b33', 'b43'], ctx)).toBe(false);
+    expect(matches(m(23, 'thread'), ['b11', 'b12', 'b13', 'b23', 'b33', 'b43', 'b44'], ctx)).toBe(false);
+    for (const ok of ['DAN', 'Chunky and Grey']) expect(matches(m(23, 'name'), ok, ctx)).toBe(true);
     for (const ok of ['Dan', 'daniel', 'Dan Lindsay', 'Daniel Lindsay', 'my husband']) expect(matches(m(23, 'name'), ok, ctx)).toBe(true);
     expect(matches(m(23, 'name'), 'Oliver', ctx)).toBe(false);
   });

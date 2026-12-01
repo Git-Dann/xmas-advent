@@ -393,13 +393,13 @@ export const EVIDENCE: EvidenceDef[] = [
   },
   {
     id: 'final-instruction', title: 'Final Instruction', kind: 'letter', day: 23, glyph: 'envelope',
-    description: 'Left by the Junior Investigators.',
+    description: 'In the Curator\'s hand, in holiday code.',
     front: {
       lines: [
-        'Begin with the eldest.',
-        'Take the day each of them arrived.',
-        'Two digits for each.',
-        'Four digits for everything that matters.',
+        'FIKMR AMXL XLI IPHIWX.',
+        'XEOI XLI HEC IEGL SJ XLIQ EVVMZIH.',
+        'XAS HMKMXW JSV IEGL.',
+        'JSYV HMKMXW JSV IZIVCXLMRK XLEX QEXXIVW.',
       ],
     },
   },

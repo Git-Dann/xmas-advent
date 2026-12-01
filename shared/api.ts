@@ -70,6 +70,9 @@ export interface GridCellSpec {
   image?: string;
   /** Optional small stamped letter or mark in the corner. */
   stamp?: string;
+  /** Optional short visible title (for card boards) and a longer detail shown in a legend. */
+  title?: string;
+  detail?: string;
 }
 
 export type FieldSpec =

@@ -468,7 +468,7 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
         {spec.slots.map((slot) => {
           const piece = mapping[slot.id] ? byId.get(mapping[slot.id]!) : undefined;
           return (
-            <li key={slot.id} className={`placement-slot-wrap${slot.glyph ? ` slot-glyph-${slot.glyph}` : ""}`}>
+            <li key={slot.id} className={`placement-slot-wrap${slot.glyph ? ` slot-glyph-${slot.glyph}` : ''}`}>
               <button
                 type="button"
                 className={`placement-slot${piece ? ' is-filled' : ''}${selected ? ' is-ready' : ''}`}

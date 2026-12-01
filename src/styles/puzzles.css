@@ -665,10 +665,12 @@
   box-shadow: inset 0 0 0 2px rgba(211, 180, 119, 0.3), 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
-.placement-emblem .slot-glyph-star { grid-area: n; }
-.placement-emblem .slot-glyph-moon { grid-area: e; }
-.placement-emblem .slot-glyph-home { grid-area: s; }
-.placement-emblem .slot-glyph-heart { grid-area: w; }
+/* Sockets are served top, right, bottom, left. */
+.placement-emblem > li:nth-child(1) { grid-area: n; }
+.placement-emblem > li:nth-child(2) { grid-area: e; }
+.placement-emblem > li:nth-child(3) { grid-area: s; }
+.placement-emblem > li:nth-child(4) { grid-area: w; }
+.placement-emblem > li { min-width: 0; }
 
 .placement-emblem .placement-slot {
   border-radius: 50%;
@@ -2824,4 +2826,81 @@
   min-height: 84px;
   padding: var(--s-1);
   font-size: 0.85rem;
+}
+
+/* ---------- Evidence board (Day 23): pinned cards with filing stamps ---------- */
+.thread-cell.terrain-card {
+  background: #efe5d0 url('/assets/paper/card-stock.webp') center / 240px;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  align-content: center;
+  padding: 14px 4px 4px;
+}
+
+.thread-cell.terrain-card::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e46a6a, #8c1c28 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.thread-cell-title {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: clamp(0.5rem, 2.3vw, 0.68rem);
+  line-height: 1.15;
+  text-align: center;
+  color: #2b1d14;
+  overflow-wrap: anywhere;
+}
+
+.terrain-card .thread-cell-stamp {
+  top: 2px;
+  left: 4px;
+  right: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.thread-legend {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.thread-legend li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  column-gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: 3px;
+  background: rgba(244, 235, 221, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.thread-legend li.is-threaded {
+  box-shadow: inset 0 0 0 1.5px rgba(163, 25, 43, 0.75);
+}
+
+.thread-legend-stamp {
+  grid-row: span 2;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  color: #e48b95;
+  font-size: 1rem;
+}
+
+.thread-legend-title {
+  font-weight: 600;
+}
+
+.thread-legend-detail {
+  font-size: 0.88rem;
+  color: rgba(244, 235, 221, 0.78);
 }
