@@ -48,7 +48,8 @@ export type StageSpec =
   | { kind: 'choice'; id: string; prompt: string; options: OptionSpec[]; layout?: 'menu' | 'grid' | 'list' | 'scene'; allowText?: boolean; textLabel?: string }
   | { kind: 'tiles'; id: string; prompt: string; tiles: OptionSpec[]; slots: number; allowText?: boolean; textLabel?: string }
   | { kind: 'placement'; id: string; prompt: string; pieces: OptionSpec[]; slots: { id: string; label: string; glyph?: string }[]; source?: 'pieces' | 'evidence' }
-  | { kind: 'sorting'; id: string; prompt: string; items: OptionSpec[]; bins: { id: string; label: string; short?: string }[] }
+  /** `look` only changes the dressing: a card catalogue (default) or evidence bags filed onto writing desks. */
+  | { kind: 'sorting'; id: string; prompt: string; items: OptionSpec[]; bins: { id: string; label: string; short?: string }[]; look?: 'catalogue' | 'desks' }
   | { kind: 'fields'; id: string; prompt: string; fields: FieldSpec[]; sentence?: boolean; textAlternative?: { label: string } }
   | { kind: 'date'; id: string; prompt: string; label: string; year: number }
   | { kind: 'select-many'; id: string; prompt: string; options: OptionSpec[]; centreLabel: string }

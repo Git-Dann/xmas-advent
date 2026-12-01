@@ -3472,6 +3472,146 @@ html.reduce-motion .house-view {
   color: rgba(244, 235, 221, 0.85);
 }
 
+/* ---------- Sorting, desks look (Day 20): evidence bags returned to two writing desks ---------- */
+.look-desks .drawer-front {
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 6px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(255, 214, 160, 0.16), rgba(0, 0, 0, 0.2)),
+    image-set(url('/assets/textures/wood-table.webp') type('image/webp'), url('/assets/textures/wood-table.jpg') type('image/jpeg')) center / 260px,
+    #6b4527;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* The tooled leather writing surface, set into the wooden frame. */
+.look-desks .drawer-front::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35)),
+    image-set(url('/assets/textures/leather-brown.webp') type('image/webp'), url('/assets/textures/leather-brown.jpg') type('image/jpeg')) center / 220px,
+    #3d2a1a;
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 110, 0.55), inset 0 0 0 4px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(214, 178, 110, 0.3), inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.look-desks .drawer-front > * {
+  position: relative;
+}
+
+/* A little name card propped on the desk. */
+.look-desks .drawer-label {
+  width: auto;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 8px 14px 9px;
+  border-radius: 1px;
+  background: #f6efe0 url('/assets/paper/card-stock.webp') 0 0 / 400px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.45);
+  font-family: 'Cormorant Garamond Variable', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.02rem;
+  transform: rotate(-1.2deg);
+}
+
+.look-desks .drawer:nth-child(2) .drawer-label {
+  transform: rotate(1deg);
+}
+
+.look-desks .drawer-pull {
+  display: none;
+}
+
+.look-desks .drawer-count {
+  margin-top: auto;
+  color: rgba(240, 222, 190, 0.85);
+}
+
+/* Bags already returned: small kraft tags, tied on with a hole. */
+.look-desks .drawer-tab {
+  position: relative;
+  padding: 7px 10px 7px 26px;
+  border-radius: 0;
+  color: #2a1a0c;
+  background: #c9a36d url('/assets/textures/paper-crumpled.webp') 0 0 / 300px;
+  background-blend-mode: multiply;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+}
+
+.look-desks .drawer-tab::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #1d2a22;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+}
+
+/* The current object: a brown paper evidence bag with a pinked top and a typed label. */
+.look-desks .catalogue-card {
+  width: min(100%, 360px);
+  min-height: 0;
+  padding: 26px 18px 20px;
+  border-radius: 0 0 4px 4px;
+  color: #2a1a0c;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 52px, rgba(0, 0, 0, 0.1) 52px 53px, rgba(255, 255, 255, 0.12) 53px 54px, transparent 54px),
+    url('/assets/textures/paper-crumpled.webp') 0 0 / 420px,
+    #c39a62;
+  background-blend-mode: normal, multiply, normal;
+  clip-path: polygon(0 8px, 4% 0, 8% 8px, 12% 0, 16% 8px, 20% 0, 24% 8px, 28% 0, 32% 8px, 36% 0, 40% 8px, 44% 0, 48% 8px, 52% 0, 56% 8px, 60% 0, 64% 8px, 68% 0, 72% 8px, 76% 0, 80% 8px, 84% 0, 88% 8px, 92% 0, 96% 8px, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+  box-shadow: none;
+}
+
+.bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: 0 0 18px;
+}
+
+.bag-stamp {
+  padding: 2px 8px;
+  border: 2px solid rgba(150, 28, 36, 0.8);
+  border-radius: 3px;
+  color: rgba(150, 28, 36, 0.85);
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  mix-blend-mode: multiply;
+}
+
+.bag-number {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: rgba(42, 26, 12, 0.75);
+}
+
+/* The description, typed on a white label stuck to the bag. */
+.look-desks .catalogue-card-text {
+  margin: 0;
+  padding: 12px 14px;
+  background: #f7f1e3 url('/assets/paper/card-stock.webp') 0 0 / 400px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-size: 1rem;
+  line-height: 1.45;
+  transform: rotate(-0.6deg);
+}
+
 /* Holiday code layout: the card and its clues on one side, the wheel on the other (wide screens). */
 .cipher-scene {
   grid-template-columns: minmax(0, 1fr);

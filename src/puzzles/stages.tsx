@@ -532,6 +532,8 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
   const unsorted = spec.items.filter((item) => !mapping[item.id]);
   const current = unsorted.length ? unsorted[Math.min(cursor, unsorted.length - 1)]! : null;
   const complete = spec.items.every((item) => mapping[item.id]);
+  const desks = spec.look === 'desks';
+  const noun = desks ? 'item' : 'card';
 
   const file = useCallback(
     (itemId: string, binId: string) => {
@@ -565,7 +567,7 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
   }
 
   return (
-    <form className="stage-form" onSubmit={onSubmit}>
+    <form className={`stage-form${desks ? ' look-desks' : ''}`} onSubmit={onSubmit}>
       <div className="drawers">
         {spec.bins.map((bin) => {
           const filed = spec.items.filter((item) => mapping[item.id] === bin.id);
@@ -577,11 +579,11 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
                 data-drop={bin.id}
                 disabled={!current}
                 onClick={() => current && file(current.id, bin.id)}
-                aria-label={current ? `File the card under ${bin.label}` : bin.label}
+                aria-label={current ? `Put the ${noun} on ${bin.label}` : bin.label}
               >
                 <span className="drawer-label">{bin.label}</span>
                 <span className="drawer-pull" aria-hidden="true" />
-                <span className="drawer-count">{filed.length} {filed.length === 1 ? 'card' : 'cards'}</span>
+                <span className="drawer-count">{filed.length} {filed.length === 1 ? noun : `${noun}s`}</span>
               </button>
               {filed.length ? (
                 <ul className="drawer-cards" aria-label={`Filed under ${bin.label}`}>
@@ -601,20 +603,27 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
 
       {current ? (
         <div className="catalogue" aria-live="polite">
-          <p className="catalogue-count">From the box: {spec.items.length - unsorted.length + 1} of {spec.items.length}</p>
+          {desks ? null : <p className="catalogue-count">From the box: {spec.items.length - unsorted.length + 1} of {spec.items.length}</p>}
           <div
             className={`catalogue-card${flying !== null ? ` is-filing-${flying === 0 ? 'left' : 'right'}` : ''}`}
             onPointerDown={dragStart(current.id)}
             key={current.id}
           >
-            <span className="catalogue-card-rule" aria-hidden="true" />
+            {desks ? (
+              <p className="bag-header" aria-hidden="true">
+                <span className="bag-stamp">Evidence</span>
+                <span className="bag-number">Item {spec.items.length - unsorted.length + 1} of {spec.items.length}</span>
+              </p>
+            ) : (
+              <span className="catalogue-card-rule" aria-hidden="true" />
+            )}
             <p className="catalogue-card-text">{current.label}</p>
           </div>
           <div className="catalogue-actions">
             {spec.bins.map((bin, i) => (
               <button key={bin.id} type="button" className="btn btn-secondary catalogue-file" onClick={() => file(current.id, bin.id)}>
                 {i === 0 ? <Glyph name="back" size={16} /> : null}
-                <span className="visually-hidden">File under {bin.label}</span>
+                <span className="visually-hidden">{desks ? `Put it on ${bin.label}` : `File under ${bin.label}`}</span>
                 <span aria-hidden="true">{bin.short ?? bin.label}</span>
                 {i === 1 ? <Glyph name="next" size={16} /> : null}
               </button>
@@ -622,14 +631,16 @@ export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
           </div>
           {unsorted.length > 1 ? (
             <button type="button" className="btn btn-quiet btn-small" onClick={() => { setCursor((c) => (c + 1) % unsorted.length); void audio.play('paper.rustle', { gain: 0.5 }); }}>
-              Look at the next card first
+              {desks ? 'Look at the next bag first' : 'Look at the next card first'}
             </button>
           ) : null}
         </div>
       ) : (
-        <p className="catalogue-empty">The box is empty. Every card is filed: tap a card in a drawer to take it back out.</p>
+        <p className="catalogue-empty">
+          {desks ? 'Every bag is back on a desk. Tap one on a desk to take it back.' : 'The box is empty. Every card is filed: tap a card in a drawer to take it back out.'}
+        </p>
       )}
-      <SubmitRow busy={busy} disabled={!complete} label="Close the box" />
+      <SubmitRow busy={busy} disabled={!complete} label={desks ? 'Close the case' : 'Close the box'} />
     </form>
   );
 }

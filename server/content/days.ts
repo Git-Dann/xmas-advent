@@ -1039,6 +1039,7 @@ export const DAYS: DayContent[] = [
         kind: 'sorting',
         id: 'desks',
         prompt: 'Put each object back on the right desk.',
+        look: 'desks',
         items: [
           { id: 'd-q3', label: 'A cube with nine little squares on every face. One face is still muddled.' },
           { id: 'd-c6', label: 'A cape, for emergencies.' },
