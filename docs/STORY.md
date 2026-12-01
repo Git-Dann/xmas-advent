@@ -52,6 +52,8 @@ These lines are invented staging, not facts. Edit or remove any of them in Admin
 - Day 14 the model house faces (it is explicitly a model, not their house).
 - Day 17 the incident report wording (it does not say how the crash happened).
 - Day 23 the two pinned notes: "Morning, Bub." and "Night night, Chunky and Grey."
+- Redesign staging (December): the Day 2 glazier's stars; the Day 3 ticket printing ("EVENING", "KEEP THIS HALF"); the Day 5 clock times and captions; the Day 7 postcard lines ("the wind did not stop for a single moment"); the Day 10 song card prose ("Little by little, the room went quiet", "the person who had the most to lose"); the Day 11 kitchen bill and its prices; the Day 12 crossed-off calendar; the Day 14 fox knocker and glove; the Day 17 statement written in Dan's voice (approve or rewrite this one); the Day 20 desk objects (inferred from the boys' canonical interests); the Day 21 race and stewards' notes; the Day 22 instruction to mouth three little words; the Day 23 board cards; the gold figures on the backs of the seals.
+- The Final Instruction is now in the Curator's hand, not the Junior Investigators', so no new words are attributed to the boys.
 - The final letter is the suggested copy from the brief and can be edited in Admin > Final message.
 
 ## What the experience never does

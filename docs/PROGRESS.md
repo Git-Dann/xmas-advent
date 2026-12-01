@@ -1,27 +1,35 @@
 # Progress
 
-Last updated: 26 November 2026. Deadline: 30 November 2026. Live from 1 December 2026.
+Last updated: 1 December 2026. Live at https://the-25th-key.pages.dev since 1 December 2026 (auto-deploys from the branch).
 
 ## Status
 
 | Area | State |
 |---|---|
-| Server engine: auth, gating, validation, rewards, hints, archive, finale | Done, 79 tests passing |
-| All 25 puzzles: content, stages, answers, hints, reveals, evidence | Done; full playthrough tested through the API and the UI |
-| Admin: overview, text and answer editing, final message, media upload, codes, preview player and clock, repair, backup and restore, audit log | Done |
-| Player UI: invitation, village (3D plus fallback), doors and list, day player, all stage types, Archive and evidence viewer with lamp, Vault, Christmas Room, Settings | Done |
-| Sound engine and event map | Done; final asset set in progress (see `ASSET-REGISTER.md`) |
-| Browser tests (Playwright plus axe) | 22 passing on Chromium; WebKit to run locally |
-| Docs | Done |
-| Cloudflare deployment | Not started: needs Dan's account (see `DEPLOYMENT.md`) |
-| Real iPhone verification | Not started (checklist in `TESTING.md`) |
+| Server engine: auth, gating, validation, rewards, hints, archive, finale | Done, 80 unit tests passing |
+| All 25 puzzles | Redesigned harder ("5 to 10", see `PUZZLE-REDESIGN.md`) and implemented for every day; final answers unchanged |
+| New interactions | Thread grid (Days 8, 23), windowed card (Days 9, 17), fold-in card (Day 10), cipher wheel and holiday code (Days 13, 18, 22, 24), letter cryptex (Days 14, 23), cube face (Day 19), starred frost panes, lettered clock, torn ticket edges, lock sum counter |
+| Aged look | Real wax seal photos, paper stocks and stains per sheet, stamps and postmark, OS map, gilt key, page peel (see `ASSET-REGISTER.md`) |
+| Admin | Done, including tester codes for the preview player |
+| Sound | Mixkit, soundkit and !Boring sounds mapped to all 32 events |
+| Browser tests (Playwright plus axe) | 22 passing on Chromium; WebKit is not installed in the container |
+| Cloudflare deployment | Live (Pages, Functions, D1). R2 not enabled, so media uploads are off |
+| Real iPhone verification | Dan to do (checklist in `TESTING.md`) |
+
+## Seals and lamp digits (Day 24 depends on these)
+
+Under the lamp, each chapter seal's back shows one gold figure: Star 0, Moon 1, Home 3, Heart 0. Clockwise from the top they read 0130, which must agree with the final lock. Holiday code shifts back by the number of seals held: 2 on Days 13 and 18, 3 on Day 22, 4 for the Final Instruction.
+
+## Deployment gotcha
+
+Keep commit messages short. A long commit message made Cloudflare fail to publish the Function (see `DEPLOYMENT.md`).
 
 ## Decisions worth knowing
 
 - Puzzle content lives in server code with D1 overrides, not in D1 tables. See `ARCHITECTURE.md`.
 - No Rive runtime (about 1 MB WASM) and no React Three Fiber; CSS motion and plain Three.js instead.
 - The !Boring Sound Kit (CC BY-NC-SA 4.0) is used because this is a personal, non-commercial gift (Dan confirmed). Attribution is in `public/assets/NOTICES.txt`.
-- Kenney packs (CC0) were not used: kenney.nl blocks automated downloads. Dan can download them manually if wanted.
+- Kenney Holiday Kit (CC0) models build the village (Dan supplied the pack).
 - The village is a procedural miniature diorama (programmatic geometry, no AI imagery). It reads as a lit model on a wooden plinth and gets brighter as days are completed; the tree's star appears with the Christmas Key.
 - Design rules from Dan's review: no tapering one-sided strokes on rounded elements, no gaps in grids. Recorded in `CLAUDE.md` and `DESIGN-SYSTEM.md`.
 
@@ -39,4 +47,3 @@ Last updated: 26 November 2026. Deadline: 30 November 2026. Live from 1 December
 
 - WebKit browser tests have not been run in the container.
 - Performance has been measured only as bundle sizes; frame rate and Core Web Vitals need a real iPhone.
-- Optional: replace the procedural village houses with Kenney Holiday Kit models if Dan downloads them (same style, CC0).
