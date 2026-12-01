@@ -76,11 +76,6 @@ export function EvidenceViewer({ id, onClose }: { id: string | null; onClose: ()
                   <Glyph name="turn" /> {side === 'front' ? 'Turn over' : 'Turn back'}
                 </button>
               ) : null}
-              {has('rotate') ? (
-                <button type="button" className="action" onClick={() => { setTilt((t) => (t + 30) % 360); void audio.play('object.rotate'); }}>
-                  <Glyph name="rotate" /> Rotate
-                </button>
-              ) : null}
               <button type="button" className="action" aria-pressed={zoom} onClick={() => { setZoom(!zoom); void audio.play('object.inspect'); }}>
                 <Glyph name="zoom" /> {zoom ? 'Zoom out' : 'Zoom in'}
               </button>

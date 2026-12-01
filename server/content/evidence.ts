@@ -456,7 +456,7 @@ export function getEvidence(id: string): EvidenceDef | undefined {
 export function actionsFor(def: EvidenceDef, hasLamp: boolean, hasMedia: boolean): EvidenceAction[] {
   const actions: EvidenceAction[] = ['inspect', 'zoom'];
   if (def.back) actions.push('turn');
-  if (def.kind === 'key' || def.kind === 'seal' || def.kind === 'ornament' || def.kind === 'object') actions.push('rotate');
+  // No 'rotate': turning a card on the table reveals nothing, so the viewer never offers it.
   if (hasLamp && def.layers?.some((layer) => layer.requires.entitlement === 'lamp')) actions.push('overlay');
   if (def.layers?.some((layer) => layer.requires.dayComplete || layer.requires.dayAvailable)) actions.push('reveal');
   if (hasMedia) actions.push('listen');
