@@ -9,7 +9,7 @@ Last updated: 1 December 2026. Live at https://the-25th-key.pages.dev since 1 De
 | Server engine: auth, gating, validation, rewards, hints, archive, finale | Done, 80 unit tests passing |
 | All 25 puzzles | Redesigned harder ("5 to 10", see `PUZZLE-REDESIGN.md`) and implemented for every day; final answers unchanged |
 | New interactions | Thread grid (Days 8, 23), windowed card (Days 9, 17), fold-in card (Day 10), cipher wheel and holiday code (Days 13, 18, 22, 24), letter cryptex (Days 14, 23), cube face (Day 19), starred frost panes, lettered clock, torn ticket edges, lock sum counter |
-| Aged look | Real wax seal photos, paper stocks and stains per sheet, stamps and postmark, OS map, gilt key, page peel (see `ASSET-REGISTER.md`) |
+| Aged look | Real wax seal photos, paper stocks and stains per sheet, stamps and postmark, OS map, gilt key, page peel, real object photographs for the evidence (ring, clock, music box, key, ornament, postcard, invitation, letters) and Day 14's photo plates (see `ASSET-REGISTER.md`). Day 14 files use opaque names; the privacy check blocks answer words in file names |
 | Admin | Done, including tester codes for the preview player |
 | Sound | Mixkit, soundkit and !Boring sounds mapped to all 32 events |
 | Browser tests (Playwright plus axe) | 22 passing on Chromium; WebKit is not installed in the container |

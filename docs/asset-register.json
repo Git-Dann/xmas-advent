@@ -628,7 +628,7 @@
     "originalFileSize": 343344,
     "optimisedFileSize": 50002,
     "localPaths": [
-      "/assets/engravings/foxglove.webp"
+      "/assets/engravings/bloom-tall.webp"
     ],
     "modifications": "Foxglove (Digitalis purpurea), Encyclopaedia Britannica 11th ed. (1911) vol. 24 p. 485; botanical detail figures 1-3 and numerals removed, main flowering plant kept. Note: published 1911. Downloaded a Wikimedia Commons standard-size thumbnail of the scan; cropped to the single subject, unwanted neighbouring figures/captions whited out, paper converted to transparency (luminance-to-alpha), ink re-coloured dark sepia (#261b13), downscaled to <=900 px long edge, exported WebP (quality 70-78) with alpha, metadata stripped."
   },
@@ -1415,5 +1415,229 @@
       "/assets/textures/village-still.webp"
     ],
     "modifications": "Screenshot of the site's own Three.js village scene, used as the no-3D fallback image."
+  },
+  {
+    "name": "Engagement ring on white cloth (rose-gold solitaire) (Unsplash)",
+    "creator": "Micah & Sammie Chaffin",
+    "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-ring-on-a-white-cloth-hj1vdchQpy0",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-12-01",
+    "attribution": "Photo by Micah & Sammie Chaffin on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 709765,
+    "optimisedFileSize": 41178,
+    "localPaths": [
+      "public/assets/objects/obj-ring-1.webp"
+    ],
+    "modifications": "Real photograph (Canon EOS 80D per Unsplash). Downloaded at 2400px wide; cropped to the ring (white-on-white, so kept as a rectangular photo rather than a cut-out), resized to 720x628, WebP quality 82."
+  },
+  {
+    "name": "Ring, 19th century, gold and diamonds (The Met 198724)",
+    "creator": "Unknown maker; The Metropolitan Museum of Art",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/198724",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "The Metropolitan Museum of Art, Gift of Susan Dwight Bliss, 1941 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 1261624,
+    "optimisedFileSize": 39676,
+    "localPaths": [
+      "public/assets/objects/obj-ring-2.webp"
+    ],
+    "modifications": "Cut out to a transparent background (background model + GrabCut, studio shadow suppressed, 1px feather), cropped, resized to 720x478 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Mantel clock, ca. 1791-1806 (The Met 204556)",
+    "creator": "Firm of John and Myles Brockbanks (London); The Metropolitan Museum of Art",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/204556",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "The Metropolitan Museum of Art, Bequest of Bernard M. Baruch, 1965 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 1849168,
+    "optimisedFileSize": 33324,
+    "localPaths": [
+      "public/assets/objects/obj-clock.webp"
+    ],
+    "modifications": "Cut out to a transparent background (background model + GrabCut, cast shadow to the right removed, 1px feather; the soft contact shadow between the feet is kept), cropped, resized to 433x720 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Music box (cylinder, six airs), Geneva, later 19th century (Auckland Museum 1998.60.252)",
+    "creator": "Unknown maker; Auckland War Memorial Museum Tāmaki Paenga Hira",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Music_box_(AM_1998.60.252-1).jpg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "\"Music box (AM 1998.60.252-1)\", Auckland War Memorial Museum Tāmaki Paenga Hira, CC BY 4.0, via Wikimedia Commons. Modified (cut out, cropped, resized).",
+    "permittedUsage": "CC BY 4.0: share and adapt for any purpose, with attribution, a link to the licence and an indication of changes.",
+    "originalFileSize": 269452,
+    "optimisedFileSize": 86054,
+    "localPaths": [
+      "public/assets/objects/obj-music-box.webp"
+    ],
+    "modifications": "Source is the 960px Commons thumbnail of the 1704x2272 original (2195728 bytes). Cut out to a transparent background (blue backdrop keyed out, blue shadow removed, museum number tag cropped off, 1px feather), cropped, resized to 720x708 (long edge 720px max), WebP quality 82 with alpha. The repertoire card inside the lid is legible only at full size."
+  },
+  {
+    "name": "Key, second half 15th century, iron (The Met 463368)",
+    "creator": "Unknown maker; The Metropolitan Museum of Art",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/463368",
+    "licence": "CC0 1.0 (The Met Open Access, public domain)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "The Metropolitan Museum of Art, Rogers Fund, 1910 (Open Access)",
+    "permittedUsage": "The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 701498,
+    "optimisedFileSize": 14238,
+    "localPaths": [
+      "public/assets/objects/obj-house-key.webp"
+    ],
+    "modifications": "Cut out to a transparent background (background model + GrabCut, shadow suppressed, 1px feather), cropped, resized to 720x229 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Christmas bauble (deep red with gold glitter stripes)",
+    "creator": "Andy Mabbett",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_01.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "\"Christmas baubles - 2022-01-02 - Andy Mabbett - 01\" by Andy Mabbett, CC BY-SA 4.0, via Wikimedia Commons. Modified (cut out, cropped, resized); the adapted file is also CC BY-SA 4.0.",
+    "permittedUsage": "CC BY-SA 4.0: share and adapt for any purpose, with attribution, a link to the licence, an indication of changes, and adaptations under the same licence.",
+    "originalFileSize": 376626,
+    "optimisedFileSize": 57540,
+    "localPaths": [
+      "public/assets/objects/obj-ornament.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail of the 2592x3872 original (4363107 bytes). Cut out to a transparent background (blue backdrop keyed out, body fitted to an ellipse for a smooth rim, blue spill removed, 1.2px feather), cropped, resized to 602x720 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Linen postcard of a beach under palm trees, 1938 (Tichnor Brothers No. 67)",
+    "creator": "Tichnor Brothers, Inc. (Boston Public Library, Tichnor Brothers collection)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Under_the_shady_palms_of_Lummus_Park_01.jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Tichnor Brothers, Inc., postcard, 1938; Boston Public Library, via Wikimedia Commons (public domain; credit not required)",
+    "permittedUsage": "Public domain: free to use, modify and distribute for any purpose.",
+    "originalFileSize": 498731,
+    "optimisedFileSize": 142334,
+    "localPaths": [
+      "public/assets/objects/obj-postcard.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail of the 1580x1022 original. The printed caption band along the top (which names the place) was cropped off, along with the edges, so no text remains; resized to 720x480, WebP quality 82. Rectangular, no alpha."
+  },
+  {
+    "name": "Envelope with red wax seal, 12 January 1842 (Henry W. L. Dana papers, LONG 17314)",
+    "creator": "Anna E. Ticknor (1823-1896); scan by the National Park Service, Longfellow House-Washington's Headquarters NHS (NPGallery)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anna_E._Ticknor_to_Sarah_(Watson)_Dana,_12_January_1842_(0f8e28c4-7ff2-42a6-a926-76e9e254d882).jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Envelope, Anna E. Ticknor to Sarah (Watson) Dana, 1842; National Park Service (NPGallery), via Wikimedia Commons (public domain; credit not required)",
+    "permittedUsage": "Public domain: free to use, modify and distribute for any purpose.",
+    "originalFileSize": 136545,
+    "optimisedFileSize": 29838,
+    "localPaths": [
+      "public/assets/objects/obj-invitation.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail (original 1771x1290, 389159 bytes). Pencilled archive number in the lower-right corner removed by inpainting; Cut out to a transparent background (white scan background removed, 1px feather), cropped, resized to 720x487 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Bundle of old letters tied with string (Unsplash)",
+    "creator": "Joanna Kosinska",
+    "sourceUrl": "https://unsplash.com/photos/B6yDtYs2IgY",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "downloadDate": "2026-12-01",
+    "attribution": "Photo by Joanna Kosinska on Unsplash (not required)",
+    "permittedUsage": "Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.",
+    "originalFileSize": 245320,
+    "optimisedFileSize": 37388,
+    "localPaths": [
+      "public/assets/objects/obj-letters.webp"
+    ],
+    "modifications": "Real photograph (Nikon D750 per Unsplash), downloaded at 2000px wide. Cut out to a transparent background (hand-traced outline refined with GrabCut; pen, inkwell and photographs excluded, 1px feather), cropped, resized to 720x563 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "19th-century doll's house, The Higgins Bedford",
+    "creator": "Simon Speed",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DollsHouseHiggins.JPG",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "\"DollsHouseHiggins\" by Simon Speed, CC0, via Wikimedia Commons (credit not required)",
+    "permittedUsage": "CC0 1.0: no rights reserved; free to use, modify and distribute for any purpose.",
+    "originalFileSize": 339669,
+    "optimisedFileSize": 58410,
+    "localPaths": [
+      "public/assets/objects/house/h-front.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail of the 2352x2784 original (2912780 bytes). Photographed in a museum case; Cut out to a transparent background (hand-traced outline refined with GrabCut, display case and fire extinguisher behind removed, a white museum label dot on the roof inpainted, 1px feather), cropped, resized to 598x720 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Brass fox-head door knocker on a green door (Pexels)",
+    "creator": "Petra Nesti",
+    "sourceUrl": "https://www.pexels.com/photo/artistic-fox-head-door-knocker-on-green-door-32385270/",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Photo by Petra Nesti on Pexels (not required)",
+    "permittedUsage": "Pexels License: free to use and modify without attribution; may not be sold unaltered, used to imply endorsement, or redistributed as a stock-photo service.",
+    "originalFileSize": 464373,
+    "optimisedFileSize": 37500,
+    "localPaths": [
+      "public/assets/objects/house/h-front-detail.webp"
+    ],
+    "modifications": "Downloaded at 1800px wide (original 3735x4980). Cut out to a transparent background (warm brass keyed against the green door with GrabCut, green spill removed, 1px feather), cropped, resized to 295x720 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Wooden picket gate in a hedge archway (Pexels)",
+    "creator": "Kelly (pexels.com/@kelly)",
+    "sourceUrl": "https://www.pexels.com/photo/garden-pathway-through-hedge-archway-28541796/",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Photo by Kelly on Pexels (not required)",
+    "permittedUsage": "Pexels License: free to use and modify without attribution; may not be sold unaltered, used to imply endorsement, or redistributed as a stock-photo service.",
+    "originalFileSize": 779605,
+    "optimisedFileSize": 138526,
+    "localPaths": [
+      "public/assets/objects/house/h-back.webp"
+    ],
+    "modifications": "Real photograph (Fujifilm X100VI per Pexels), downloaded at 1400px wide (original 5152x7728). Cropped, resized to 552x720, WebP quality 82. Rectangular, no alpha."
+  },
+  {
+    "name": "Gloves (Finland), ca. 1875 (Cooper Hewitt 18407111)",
+    "creator": "Unknown maker; Cooper Hewitt, Smithsonian Design Museum (catalogue photo)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gloves_(Finland),_ca._1875_(CH_18407111).jpg",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Gloves (Finland), ca. 1875, Cooper Hewitt, Smithsonian Design Museum, via Wikimedia Commons (public domain; credit not required)",
+    "permittedUsage": "Public domain: free to use, modify and distribute for any purpose.",
+    "originalFileSize": 491764,
+    "optimisedFileSize": 74778,
+    "localPaths": [
+      "public/assets/objects/house/h-back-detail.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail of the 4096x3895 original. Only the right-hand glove of the pair kept; Cut out to a transparent background (background model + GrabCut, neutral shadows under the fingertips removed, 1px feather), cropped, resized to 388x720 (long edge 720px max), WebP quality 82 with alpha."
+  },
+  {
+    "name": "Stone chimneys on a snow-covered roof, Friburge, Savoie",
+    "creator": "Rémih",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friburge_winter_33.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "\"Friburge winter 33\" by Rémih, CC BY-SA 4.0, via Wikimedia Commons. Modified (cropped, resized); the adapted file is also CC BY-SA 4.0.",
+    "permittedUsage": "CC BY-SA 4.0: share and adapt for any purpose, with attribution, a link to the licence, an indication of changes, and adaptations under the same licence.",
+    "originalFileSize": 268474,
+    "optimisedFileSize": 42458,
+    "localPaths": [
+      "public/assets/objects/house/h-roof.webp"
+    ],
+    "modifications": "Source is the 1280px Commons thumbnail of the 5184x3888 original (7336182 bytes). Cropped to the gable and chimneys, resized to 720x563, WebP quality 82. Rectangular, no alpha."
   }
 ]

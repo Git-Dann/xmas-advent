@@ -717,10 +717,24 @@ export const DAYS: DayContent[] = [
     scene: {
       kind: 'house',
       faces: [
-        { id: 'front', label: 'Front', text: 'A front door with a brass knocker in the shape of a narrow-faced animal with a bushy tail. A small card on the step reads \u201cFirst home\u201d.', image: '/assets/engravings/fox.webp' },
-        { id: 'side', label: 'Side', text: 'A small enamel street sign with no words on it at all, only a flower: tall, with bell-shaped blooms climbing the stem.', image: '/assets/engravings/foxglove.webp' },
-        { id: 'back', label: 'Back', text: 'A garden gate. On the latch hangs a single woollen thing with five fingers, waiting for its owner. Chalked on the gate: \u201c________ WAY\u201d.' },
-        { id: 'roof', label: 'Roof', text: 'Tucked behind the chimney: \u201cWhat knocks at the front, and what was left at the back. The side will tell you if you are right.\u201d' },
+        {
+          id: 'front', label: 'Front', text: 'A front door with a brass knocker in the shape of a narrow-faced animal with a bushy tail. A small card on the step reads \u201cFirst home\u201d.',
+          image: '/assets/objects/house/h-front.webp', imageAlt: 'A Victorian model house with a green roof and bay windows',
+          detail: '/assets/objects/house/h-front-detail.webp', detailAlt: 'The brass door knocker, close up',
+        },
+        {
+          id: 'side', label: 'Side', text: 'A small enamel street sign with no words on it at all, only a flower: tall, with bell-shaped blooms climbing the stem.',
+          sign: '/assets/engravings/bloom-tall.webp', imageAlt: 'An enamel street sign showing only an engraved flower',
+        },
+        {
+          id: 'back', label: 'Back', text: 'A garden gate. On the latch hangs a single woollen thing with five fingers, waiting for its owner. Chalked on the gate: \u201c________ WAY\u201d.',
+          image: '/assets/objects/house/h-back.webp', imageAlt: 'A wooden garden gate in a hedge arch',
+          detail: '/assets/objects/house/h-back-detail.webp', detailAlt: 'The woollen thing left on the latch, close up',
+        },
+        {
+          id: 'roof', label: 'Roof', text: 'Tucked behind the chimney: \u201cWhat knocks at the front, and what was left at the back. The side will tell you if you are right.\u201d',
+          image: '/assets/objects/house/h-roof.webp', imageAlt: 'Stone chimneys on a snowy roof',
+        },
       ],
     },
     stages: [

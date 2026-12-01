@@ -446,7 +446,7 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Permitted usage: Public domain (expired copyright, 19th/early-20th-century publication): unrestricted use, modification and redistribution.
 - Size: 343344 bytes original, 50002 bytes optimised
 - Modifications: Foxglove (Digitalis purpurea), Encyclopaedia Britannica 11th ed. (1911) vol. 24 p. 485; botanical detail figures 1-3 and numerals removed, main flowering plant kept. Note: published 1911. Downloaded a Wikimedia Commons standard-size thumbnail of the scan; cropped to the single subject, unwanted neighbouring figures/captions whited out, paper converted to transparency (luminance-to-alpha), ink re-coloured dark sepia (#261b13), downscaled to <=900 px long edge, exported WebP (quality 70-78) with alpha, metadata stripped.
-- Files: `/assets/engravings/foxglove.webp`
+- Files: `/assets/engravings/bloom-tall.webp`
 
 ## Brown Leather (Poly Haven)
 
@@ -987,3 +987,171 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Size: 0 bytes original, 91964 bytes optimised
 - Modifications: Screenshot of the site's own Three.js village scene, used as the no-3D fallback image.
 - Files: `/assets/textures/village-still.webp`
+
+## Engagement ring on white cloth (rose-gold solitaire) (Unsplash)
+
+- Creator: Micah & Sammie Chaffin
+- Source: https://unsplash.com/photos/a-close-up-of-a-ring-on-a-white-cloth-hj1vdchQpy0
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-12-01
+- Attribution: Photo by Micah & Sammie Chaffin on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 709765 bytes original, 41178 bytes optimised
+- Modifications: Real photograph (Canon EOS 80D per Unsplash). Downloaded at 2400px wide; cropped to the ring (white-on-white, so kept as a rectangular photo rather than a cut-out), resized to 720x628, WebP quality 82.
+- Files: `public/assets/objects/obj-ring-1.webp`
+
+## Ring, 19th century, gold and diamonds (The Met 198724)
+
+- Creator: Unknown maker; The Metropolitan Museum of Art
+- Source: https://www.metmuseum.org/art/collection/search/198724
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: The Metropolitan Museum of Art, Gift of Susan Dwight Bliss, 1941 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 1261624 bytes original, 39676 bytes optimised
+- Modifications: Cut out to a transparent background (background model + GrabCut, studio shadow suppressed, 1px feather), cropped, resized to 720x478 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-ring-2.webp`
+
+## Mantel clock, ca. 1791-1806 (The Met 204556)
+
+- Creator: Firm of John and Myles Brockbanks (London); The Metropolitan Museum of Art
+- Source: https://www.metmuseum.org/art/collection/search/204556
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: The Metropolitan Museum of Art, Bequest of Bernard M. Baruch, 1965 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 1849168 bytes original, 33324 bytes optimised
+- Modifications: Cut out to a transparent background (background model + GrabCut, cast shadow to the right removed, 1px feather; the soft contact shadow between the feet is kept), cropped, resized to 433x720 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-clock.webp`
+
+## Music box (cylinder, six airs), Geneva, later 19th century (Auckland Museum 1998.60.252)
+
+- Creator: Unknown maker; Auckland War Memorial Museum Tāmaki Paenga Hira
+- Source: https://commons.wikimedia.org/wiki/File:Music_box_(AM_1998.60.252-1).jpg
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Downloaded: 2026-12-01
+- Attribution: "Music box (AM 1998.60.252-1)", Auckland War Memorial Museum Tāmaki Paenga Hira, CC BY 4.0, via Wikimedia Commons. Modified (cut out, cropped, resized).
+- Permitted usage: CC BY 4.0: share and adapt for any purpose, with attribution, a link to the licence and an indication of changes.
+- Size: 269452 bytes original, 86054 bytes optimised
+- Modifications: Source is the 960px Commons thumbnail of the 1704x2272 original (2195728 bytes). Cut out to a transparent background (blue backdrop keyed out, blue shadow removed, museum number tag cropped off, 1px feather), cropped, resized to 720x708 (long edge 720px max), WebP quality 82 with alpha. The repertoire card inside the lid is legible only at full size.
+- Files: `public/assets/objects/obj-music-box.webp`
+
+## Key, second half 15th century, iron (The Met 463368)
+
+- Creator: Unknown maker; The Metropolitan Museum of Art
+- Source: https://www.metmuseum.org/art/collection/search/463368
+- Licence: CC0 1.0 (The Met Open Access, public domain) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: The Metropolitan Museum of Art, Rogers Fund, 1910 (Open Access)
+- Permitted usage: The Met Open Access: public-domain artwork images released under CC0; free to use, modify and distribute for any purpose.
+- Size: 701498 bytes original, 14238 bytes optimised
+- Modifications: Cut out to a transparent background (background model + GrabCut, shadow suppressed, 1px feather), cropped, resized to 720x229 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-house-key.webp`
+
+## Christmas bauble (deep red with gold glitter stripes)
+
+- Creator: Andy Mabbett
+- Source: https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_01.jpg
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Downloaded: 2026-12-01
+- Attribution: "Christmas baubles - 2022-01-02 - Andy Mabbett - 01" by Andy Mabbett, CC BY-SA 4.0, via Wikimedia Commons. Modified (cut out, cropped, resized); the adapted file is also CC BY-SA 4.0.
+- Permitted usage: CC BY-SA 4.0: share and adapt for any purpose, with attribution, a link to the licence, an indication of changes, and adaptations under the same licence.
+- Size: 376626 bytes original, 57540 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail of the 2592x3872 original (4363107 bytes). Cut out to a transparent background (blue backdrop keyed out, body fitted to an ellipse for a smooth rim, blue spill removed, 1.2px feather), cropped, resized to 602x720 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-ornament.webp`
+
+## Linen postcard of a beach under palm trees, 1938 (Tichnor Brothers No. 67)
+
+- Creator: Tichnor Brothers, Inc. (Boston Public Library, Tichnor Brothers collection)
+- Source: https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Under_the_shady_palms_of_Lummus_Park_01.jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: Tichnor Brothers, Inc., postcard, 1938; Boston Public Library, via Wikimedia Commons (public domain; credit not required)
+- Permitted usage: Public domain: free to use, modify and distribute for any purpose.
+- Size: 498731 bytes original, 142334 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail of the 1580x1022 original. The printed caption band along the top (which names the place) was cropped off, along with the edges, so no text remains; resized to 720x480, WebP quality 82. Rectangular, no alpha.
+- Files: `public/assets/objects/obj-postcard.webp`
+
+## Envelope with red wax seal, 12 January 1842 (Henry W. L. Dana papers, LONG 17314)
+
+- Creator: Anna E. Ticknor (1823-1896); scan by the National Park Service, Longfellow House-Washington's Headquarters NHS (NPGallery)
+- Source: https://commons.wikimedia.org/wiki/File:Anna_E._Ticknor_to_Sarah_(Watson)_Dana,_12_January_1842_(0f8e28c4-7ff2-42a6-a926-76e9e254d882).jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: Envelope, Anna E. Ticknor to Sarah (Watson) Dana, 1842; National Park Service (NPGallery), via Wikimedia Commons (public domain; credit not required)
+- Permitted usage: Public domain: free to use, modify and distribute for any purpose.
+- Size: 136545 bytes original, 29838 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail (original 1771x1290, 389159 bytes). Pencilled archive number in the lower-right corner removed by inpainting; Cut out to a transparent background (white scan background removed, 1px feather), cropped, resized to 720x487 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-invitation.webp`
+
+## Bundle of old letters tied with string (Unsplash)
+
+- Creator: Joanna Kosinska
+- Source: https://unsplash.com/photos/B6yDtYs2IgY
+- Licence: Unsplash License (https://unsplash.com/license)
+- Downloaded: 2026-12-01
+- Attribution: Photo by Joanna Kosinska on Unsplash (not required)
+- Permitted usage: Unsplash License: free to use, copy, modify and distribute, including commercially, without permission or attribution; may not be sold unaltered or used to build a competing image service.
+- Size: 245320 bytes original, 37388 bytes optimised
+- Modifications: Real photograph (Nikon D750 per Unsplash), downloaded at 2000px wide. Cut out to a transparent background (hand-traced outline refined with GrabCut; pen, inkwell and photographs excluded, 1px feather), cropped, resized to 720x563 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/obj-letters.webp`
+
+## 19th-century doll's house, The Higgins Bedford
+
+- Creator: Simon Speed
+- Source: https://commons.wikimedia.org/wiki/File:DollsHouseHiggins.JPG
+- Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: "DollsHouseHiggins" by Simon Speed, CC0, via Wikimedia Commons (credit not required)
+- Permitted usage: CC0 1.0: no rights reserved; free to use, modify and distribute for any purpose.
+- Size: 339669 bytes original, 58410 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail of the 2352x2784 original (2912780 bytes). Photographed in a museum case; Cut out to a transparent background (hand-traced outline refined with GrabCut, display case and fire extinguisher behind removed, a white museum label dot on the roof inpainted, 1px feather), cropped, resized to 598x720 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/house/h-front.webp`
+
+## Brass fox-head door knocker on a green door (Pexels)
+
+- Creator: Petra Nesti
+- Source: https://www.pexels.com/photo/artistic-fox-head-door-knocker-on-green-door-32385270/
+- Licence: Pexels License (https://www.pexels.com/license/)
+- Downloaded: 2026-12-01
+- Attribution: Photo by Petra Nesti on Pexels (not required)
+- Permitted usage: Pexels License: free to use and modify without attribution; may not be sold unaltered, used to imply endorsement, or redistributed as a stock-photo service.
+- Size: 464373 bytes original, 37500 bytes optimised
+- Modifications: Downloaded at 1800px wide (original 3735x4980). Cut out to a transparent background (warm brass keyed against the green door with GrabCut, green spill removed, 1px feather), cropped, resized to 295x720 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/house/h-front-detail.webp`
+
+## Wooden picket gate in a hedge archway (Pexels)
+
+- Creator: Kelly (pexels.com/@kelly)
+- Source: https://www.pexels.com/photo/garden-pathway-through-hedge-archway-28541796/
+- Licence: Pexels License (https://www.pexels.com/license/)
+- Downloaded: 2026-12-01
+- Attribution: Photo by Kelly on Pexels (not required)
+- Permitted usage: Pexels License: free to use and modify without attribution; may not be sold unaltered, used to imply endorsement, or redistributed as a stock-photo service.
+- Size: 779605 bytes original, 138526 bytes optimised
+- Modifications: Real photograph (Fujifilm X100VI per Pexels), downloaded at 1400px wide (original 5152x7728). Cropped, resized to 552x720, WebP quality 82. Rectangular, no alpha.
+- Files: `public/assets/objects/house/h-back.webp`
+
+## Gloves (Finland), ca. 1875 (Cooper Hewitt 18407111)
+
+- Creator: Unknown maker; Cooper Hewitt, Smithsonian Design Museum (catalogue photo)
+- Source: https://commons.wikimedia.org/wiki/File:Gloves_(Finland),_ca._1875_(CH_18407111).jpg
+- Licence: Public domain (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: Gloves (Finland), ca. 1875, Cooper Hewitt, Smithsonian Design Museum, via Wikimedia Commons (public domain; credit not required)
+- Permitted usage: Public domain: free to use, modify and distribute for any purpose.
+- Size: 491764 bytes original, 74778 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail of the 4096x3895 original. Only the right-hand glove of the pair kept; Cut out to a transparent background (background model + GrabCut, neutral shadows under the fingertips removed, 1px feather), cropped, resized to 388x720 (long edge 720px max), WebP quality 82 with alpha.
+- Files: `public/assets/objects/house/h-back-detail.webp`
+
+## Stone chimneys on a snow-covered roof, Friburge, Savoie
+
+- Creator: Rémih
+- Source: https://commons.wikimedia.org/wiki/File:Friburge_winter_33.jpg
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Downloaded: 2026-12-01
+- Attribution: "Friburge winter 33" by Rémih, CC BY-SA 4.0, via Wikimedia Commons. Modified (cropped, resized); the adapted file is also CC BY-SA 4.0.
+- Permitted usage: CC BY-SA 4.0: share and adapt for any purpose, with attribution, a link to the licence, an indication of changes, and adaptations under the same licence.
+- Size: 268474 bytes original, 42458 bytes optimised
+- Modifications: Source is the 1280px Commons thumbnail of the 5184x3888 original (7336182 bytes). Cropped to the gable and chimneys, resized to 720x563, WebP quality 82. Rectangular, no alpha.
+- Files: `public/assets/objects/house/h-roof.webp`

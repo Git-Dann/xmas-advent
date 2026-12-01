@@ -839,6 +839,14 @@
   justify-self: center;
 }
 
+.evidence-image.is-print {
+  mix-blend-mode: normal;
+  border: 6px solid #f4ecdc;
+  box-shadow: 0 1px 2px rgb(40 26 14 / 0.25), 0 6px 18px rgb(40 26 14 / 0.18);
+  filter: sepia(0.12);
+  transform: rotate(-1deg);
+}
+
 .evidence-photo {
   border-radius: var(--r-1);
   box-shadow: var(--shadow-1);

@@ -92,7 +92,11 @@ export type SceneSpec =
   | { kind: 'clock'; fragments: { hour: number; minute?: number; text: string }[]; rim?: string[] }
   | { kind: 'postcard'; front: string; layers: { id: string; text: string }[] }
   | { kind: 'woodland'; objects: { id: string; label: string; description: string; image: string; x: number; y: number; scale: number }[] }
-  | { kind: 'house'; faces: { id: string; label: string; text: string; image?: string }[] }
+  | {
+      kind: 'house';
+      /** Each face is a photo plate; `detail` is a close-up shown in a loupe, `sign` an engraving set in an enamel sign. */
+      faces: { id: string; label: string; text: string; image?: string; imageAlt?: string; detail?: string; detailAlt?: string; sign?: string }[];
+    }
   | { kind: 'clues'; clues: { title: string; text: string; image?: string; glyph?: string }[]; record?: RecordSpec }
   | { kind: 'media'; slot: string; mediaUrl?: string; mediaType?: 'audio' | 'video'; transcriptTitle: string; transcript: string[]; isRecording: boolean }
   | {
@@ -178,6 +182,8 @@ export interface EvidenceFace {
   fields?: { label: string; value: string }[];
   image?: string;
   imageAlt?: string;
+  /** 'print' mounts a rectangular photograph; cut-outs sit straight on the paper. */
+  imageFrame?: 'print';
   mediaUrl?: string;
   mediaType?: 'audio' | 'video' | 'image';
 }

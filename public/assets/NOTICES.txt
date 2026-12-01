@@ -136,7 +136,7 @@ SOFTWARE.
 - /assets/engravings/hedgehog.webp: Hedgehog engraving by Butterworth & Heath, Encyclopaedia Britannica 11th ed. (1911), vol. 13. Note: published 1911 (early 20th century), engraved in the 19th-century line style. Creator: Butterworth and Heath. Source: https://commons.wikimedia.org/wiki/File:EB1911_-_Hedgehog.jpg
 - /assets/engravings/deer.webp: Plate "Hirsche", Meyers Konversations-Lexikon 4th ed. (1885-90), vol. 8; panel "Renntier (Rangifer tarandus)" (reindeer, antlered); neighbouring figures (Axis deer legs, Sami herder and tent) whited out. Creator: Unknown. Source: https://commons.wikimedia.org/wiki/File:Meyers_b8_s0565a.jpg
 - /assets/engravings/elephant.webp: Head and trunk of an Asiatic elephant, Popular Science Monthly vol. 2 (1872-73). Creator: Unknown engraver. Source: https://commons.wikimedia.org/wiki/File:PSM_V02_D156_Asiatic_elephant.jpg
-- /assets/engravings/foxglove.webp: Foxglove (Digitalis purpurea), Encyclopaedia Britannica 11th ed. (1911) vol. 24 p. 485; botanical detail figures 1-3 and numerals removed, main flowering plant kept. Note: published 1911. Creator: Unknown engraver. Source: https://commons.wikimedia.org/wiki/File:Britannica_Scrophulariaceae,_Foxglove.jpg
+- /assets/engravings/bloom-tall.webp: botanical plate, Encyclopaedia Britannica 11th ed. (1911) vol. 24 p. 485; detail figures and numerals removed. Public domain (published 1911). Creator: Unknown engraver.
 
 ==============================================================================
 6. Textures (CC0 1.0)
@@ -197,3 +197,36 @@ Public domain via Wikimedia Commons:
 Icons
 - Object icons by Lorc, Delapouite and contributors, from game-icons.net, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 - Interface icons from Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons.
+
+==============================================================================
+8. Object photographs and scans (added 2026-12-01)
+==============================================================================
+Full per-file sources, sizes and modifications: docs/asset-register.json. All are real photographs or museum scans; none is AI-generated.
+
+CC BY 4.0 (attribution required):
+- /assets/objects/obj-music-box.webp: "Music box (AM 1998.60.252-1)", Auckland War Memorial Museum Tāmaki Paenga Hira, https://commons.wikimedia.org/wiki/File:Music_box_(AM_1998.60.252-1).jpg, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: cut out to a transparent background, museum tag cropped off, resized.
+
+CC BY-SA 4.0 (attribution and share-alike required):
+- /assets/objects/obj-ornament.webp: "Christmas baubles - 2022-01-02 - Andy Mabbett - 01" by Andy Mabbett, https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_01.jpg, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: cut out to a transparent background, cropped and resized. This adapted file is also licensed CC BY-SA 4.0.
+- /assets/objects/house/h-roof.webp: "Friburge winter 33" by Rémih, https://commons.wikimedia.org/wiki/File:Friburge_winter_33.jpg, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: cropped and resized. This adapted file is also licensed CC BY-SA 4.0.
+
+Unsplash License (https://unsplash.com/license; attribution not required, given as a courtesy):
+- /assets/objects/obj-ring-1.webp: photo by Micah & Sammie Chaffin, https://unsplash.com/photos/hj1vdchQpy0
+- /assets/objects/obj-letters.webp: photo by Joanna Kosinska, https://unsplash.com/photos/B6yDtYs2IgY
+
+Pexels License (https://www.pexels.com/license/; attribution not required, given as a courtesy):
+- /assets/objects/house/h-front-detail.webp: photo by Petra Nesti, https://www.pexels.com/photo/32385270/
+- /assets/objects/house/h-back.webp: photo by Kelly, https://www.pexels.com/photo/28541796/
+
+CC0 1.0 (no rights reserved; credited with thanks):
+- /assets/objects/house/h-front.webp: 19th-century doll's house at The Higgins Bedford, photo by Simon Speed, https://commons.wikimedia.org/wiki/File:DollsHouseHiggins.JPG
+
+The Metropolitan Museum of Art, Open Access (public domain, CC0 1.0):
+- /assets/objects/obj-ring-2.webp: Ring, 19th century, gold and diamonds; Gift of Susan Dwight Bliss, 1941. https://www.metmuseum.org/art/collection/search/198724
+- /assets/objects/obj-clock.webp: Mantel clock, ca. 1791-1806, Firm of John and Myles Brockbanks; Bequest of Bernard M. Baruch, 1965. https://www.metmuseum.org/art/collection/search/204556
+- /assets/objects/obj-house-key.webp: Key, second half 15th century, iron; Rogers Fund, 1910. https://www.metmuseum.org/art/collection/search/463368
+
+Public domain (no attribution required; credited with thanks):
+- /assets/objects/obj-invitation.webp: envelope with red wax seal, 1842, Henry W. L. Dana papers, National Park Service (NPGallery), via Wikimedia Commons
+- /assets/objects/obj-postcard.webp: Tichnor Brothers linen postcard, 1938, Boston Public Library Tichnor Brothers collection, via Wikimedia Commons
+- /assets/objects/house/h-back-detail.webp: knitted textile, Finland, ca. 1875, Cooper Hewitt, Smithsonian Design Museum, via Wikimedia Commons (public domain)

@@ -151,7 +151,7 @@ function AssetCheck() {
   async function check() {
     const urls = [
       '/assets/textures/paper-fine.webp', '/assets/textures/wood-table.webp', '/assets/textures/velvet-maroon.webp', '/assets/textures/leather-brown.webp',
-      ...['red-squirrel', 'robin', 'owl', 'hare', 'fox', 'hedgehog', 'deer', 'elephant', 'foxglove'].map((n) => `/assets/engravings/${n}.webp`),
+      ...['red-squirrel', 'robin', 'owl', 'hare', 'fox', 'hedgehog', 'deer', 'elephant', 'bloom-tall'].map((n) => `/assets/engravings/${n}.webp`),
     ];
     try {
       const map = (await import('../audio/soundMap.json')).default as Record<string, { files: string[] }>;

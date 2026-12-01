@@ -107,8 +107,8 @@ function Face({ face, layers, detail, which, hidden }: { face: EvidenceFace; lay
           <Glyph name={detail.glyph ?? 'note'} size={54} />
         </span>
       ) : null}
+      {face.image && !face.mediaUrl ? <img className={`evidence-image${face.imageFrame ? ' is-print' : ''}`} src={face.image} alt={face.imageAlt ?? ''} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
       {face.heading ? <h3 className="evidence-heading">{face.heading}</h3> : null}
-      {face.image ? <img className="evidence-image" src={face.image} alt={face.imageAlt ?? ''} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} /> : null}
       {face.fields?.length ? (
         <dl className="record-fields">
           {face.fields.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}

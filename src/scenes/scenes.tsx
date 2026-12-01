@@ -10,7 +10,6 @@ import { useReducedMotion } from '../lib/prefs';
 import { CipherWheel, decodeLine, ringLabel, shiftUnder } from '../components/CipherWheel';
 import { FoldScene } from './FoldScene';
 import { GrilleScene } from './GrilleScene';
-import { HouseDrawing } from './HouseDrawing';
 
 export type SceneProps<K extends SceneSpec['kind']> = { scene: Extract<SceneSpec, { kind: K }>; onReady: () => void; ready: boolean };
 
@@ -430,9 +429,20 @@ export function HouseScene({ scene }: SceneProps<'house'>) {
   return (
     <div className="house-scene">
       <Paper as="div" variant="card" seed="house-plates" curl="none" className="house-plate">
-        <div className="house-drawing-flip" key={current.id}>
-          <HouseDrawing face={current.id} image={current.image} />
-        </div>
+        <figure className={`house-view house-view-${current.id}`} key={current.id}>
+          {current.sign ? (
+            <div className="enamel-sign" role="img" aria-label={current.imageAlt ?? ''}>
+              <img src={current.sign} alt="" />
+            </div>
+          ) : current.image ? (
+            <img className="house-photo" src={current.image} alt={current.imageAlt ?? ''} />
+          ) : null}
+          {current.detail ? (
+            <div className="house-loupe">
+              <img src={current.detail} alt={current.detailAlt ?? ''} />
+            </div>
+          ) : null}
+        </figure>
       </Paper>
       <div className="house-controls" role="group" aria-label="Turn the house">
         <button type="button" className="icon-button" onClick={() => turn(-1)} aria-label="Turn left"><Glyph name="back" /></button>

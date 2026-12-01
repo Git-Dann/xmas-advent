@@ -106,7 +106,7 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'clock', title: 'The Night Clock', kind: 'object', day: 5, glyph: 'clock',
     description: 'A clock that remembers staying up all night talking.',
-    front: { heading: 'The Night Clock', lines: ['Letters where the numbers should be.', 'Stopped somewhere after midnight. Still talking.'] },
+    front: { image: '/assets/objects/obj-clock.webp', imageAlt: 'A mahogany mantel clock with Roman numerals', heading: 'The Night Clock', lines: ['Letters where the numbers should be.', 'Stopped somewhere after midnight. Still talking.'] },
     back: { heading: 'Engraved on the back', lines: ['Her story comes first.'] },
   },
   {
@@ -181,18 +181,21 @@ export const EVIDENCE: EvidenceDef[] = [
     description: 'Found with the squirrel, in the windiest place on the coast.',
     front: {
       heading: 'Ring Token',
+      image: '/assets/objects/obj-ring-1.webp',
+      imageFrame: 'print',
+      imageAlt: 'A rose-gold ring with a single oval stone',
       lines: ['Found where the squirrel was hiding, on the windiest day of the year.', 'Small. Round. The most important thing anyone has ever been nervous about.'],
     },
   },
   {
     id: 'wedding-invitation', title: 'Wedding Invitation', kind: 'letter', day: 9, glyph: 'envelope',
     description: 'Sealed, and addressed in gold. Two people, one promise.',
-    front: { heading: 'You are invited', lines: ['Two people. One promise.', 'The date is held behind a lock.'] },
+    front: { image: '/assets/objects/obj-invitation.webp', imageAlt: 'An old envelope closed with red wax', heading: 'You are invited', lines: ['Two people. One promise.', 'The date is held behind a lock.'] },
   },
   {
     id: 'music-box', title: 'Music Box', kind: 'object', day: 10, glyph: 'music',
     description: 'A music box with a velvet lining. Its song card is whole again.',
-    front: { heading: 'Music Box', lines: ['Song card: Little Things'] },
+    front: { image: '/assets/objects/obj-music-box.webp', imageAlt: 'An antique cylinder music box with its lid open', heading: 'Music Box', lines: ['Song card: Little Things'] },
   },
   {
     id: 'wedding-song-record', title: 'Wedding Song Record', kind: 'record', day: 10, glyph: 'music',
@@ -260,7 +263,8 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'honeymoon-postcard', title: 'Honeymoon Postcard', kind: 'photo', day: 13, glyph: 'sun', mediaSlot: 'honeymoon-photo',
     description: 'Florida. Filed under "happiest".',
-    front: { heading: 'Greetings from Florida', lines: ['Universal Studios.', 'No cares at all.'] },
+    thumb: '/assets/objects/obj-postcard.webp',
+    front: { image: '/assets/objects/obj-postcard.webp', imageFrame: 'print', imageAlt: 'An old linen postcard of a beach under palm trees', heading: 'Greetings from Florida', lines: ['Universal Studios.', 'No cares at all.'] },
     back: {
       heading: 'Reverse',
       lines: ['Posted home, with a stamp in the corner and no message at all. There was nothing to add.'],
@@ -271,12 +275,12 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'house-key', title: 'House Key', kind: 'key', day: 14, glyph: 'key',
     description: 'The key to a first home.',
-    front: { heading: 'House Key', lines: ['A first front door of your own.'] },
+    front: { image: '/assets/objects/obj-house-key.webp', imageAlt: 'An old iron key with a trefoil bow', heading: 'House Key', lines: ['A first front door of your own.'] },
   },
   {
     id: 'address-label', title: 'Address Label', kind: 'record', day: 14, glyph: 'flower',
     description: 'A neat label from the model house.',
-    front: { heading: 'Address', lines: ['Foxglove Way'], image: '/assets/engravings/foxglove.webp', imageAlt: 'A botanical engraving of a foxglove' },
+    front: { heading: 'Address', lines: ['Foxglove Way'], image: '/assets/engravings/bloom-tall.webp', imageAlt: 'A botanical engraving of a tall flower' },
   },
   {
     id: 'intercepted-correction', title: 'Intercepted Correction', kind: 'note', day: 15, glyph: 'note',
@@ -286,7 +290,7 @@ export const EVIDENCE: EvidenceDef[] = [
   {
     id: 'maroon-ornament', title: 'Maroon Ornament', kind: 'ornament', day: 16, glyph: 'ornament',
     description: 'Wrapped in tissue at the bottom of the box marked "C".',
-    front: { heading: 'Maroon Ornament', lines: ['Your colour.'] },
+    front: { image: '/assets/objects/obj-ornament.webp', imageAlt: 'A deep red glass bauble with gold stripes', heading: 'Maroon Ornament', lines: ['Your colour.'] },
   },
   {
     id: 'incident-report', title: 'Incident Report PORCH/001', kind: 'record', day: 17, glyph: 'door',
@@ -385,6 +389,8 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'personal-letter', title: 'A Letter', kind: 'letter', day: 22, glyph: 'envelope',
     description: 'About words that mean more than they say.',
     front: {
+      image: '/assets/objects/obj-letters.webp',
+      imageAlt: 'A bundle of old letters tied with string',
       lines: [
         'Some words mean much more to two people than they do to everyone else.',
         'To anyone else, this is nonsense. To us, it never has been.',
