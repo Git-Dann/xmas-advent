@@ -1096,7 +1096,7 @@ export const DAYS: DayContent[] = [
     scene: {
       kind: 'clues',
       clues: [
-        { title: 'The cars', text: 'Red, number 3. Blue, number 0. Silver, number 0. Green, number 9.', glyph: 'note' },
+        { title: 'The cars', text: 'Silver, number 0. Green, number 9. Blue, number 0. Red, number 3.', glyph: 'note' },
         { title: 'Steward\'s note 1', text: 'The green car did not win, and it did not beat anyone.', glyph: 'note' },
         { title: 'Steward\'s note 2', text: 'The silver car crossed the line directly behind the blue car.', glyph: 'note' },
         { title: 'Steward\'s note 3', text: 'The red car finished ahead of the blue car.', glyph: 'note' },
@@ -1109,10 +1109,10 @@ export const DAYS: DayContent[] = [
         id: 'race',
         prompt: 'Put the cars in finishing order.',
         pieces: [
-          { id: 'hw-5k', label: 'Red car', badge: '3', glyph: 'car', swatch: '#b0262e', description: 'Number 3' },
-          { id: 'hw-2p', label: 'Blue car', badge: '0', glyph: 'car', swatch: '#2b5597', description: 'Number 0' },
           { id: 'hw-8d', label: 'Silver car', badge: '0', glyph: 'car', swatch: '#7b848d', description: 'Number 0' },
           { id: 'hw-1t', label: 'Green car', badge: '9', glyph: 'car', swatch: '#2f6b3d', description: 'Number 9' },
+          { id: 'hw-2p', label: 'Blue car', badge: '0', glyph: 'car', swatch: '#2b5597', description: 'Number 0' },
+          { id: 'hw-5k', label: 'Red car', badge: '3', glyph: 'car', swatch: '#b0262e', description: 'Number 3' },
         ],
         slots: [
           { id: 'place-1', label: 'First' },
