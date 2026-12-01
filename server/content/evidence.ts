@@ -274,7 +274,7 @@ export const EVIDENCE: EvidenceDef[] = [
     front: { heading: 'House Key', lines: ['A first front door of your own.'] },
   },
   {
-    id: 'address-label', title: 'Address Label', kind: 'record', day: 14, glyph: 'foxglove',
+    id: 'address-label', title: 'Address Label', kind: 'record', day: 14, glyph: 'flower',
     description: 'A neat label from the model house.',
     front: { heading: 'Address', lines: ['Foxglove Way'], image: '/assets/engravings/foxglove.webp', imageAlt: 'A botanical engraving of a foxglove' },
   },

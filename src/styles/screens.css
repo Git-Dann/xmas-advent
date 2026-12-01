@@ -140,36 +140,15 @@
 }
 
 /* Non-WebGL fallback: an illustrated night village built from CSS (interface graphics). */
+/* Without 3D: a still render of the same village (our own render of the CC0 Kenney models), with a
+   dark wash at the foot so the title always reads. */
 .village-fallback {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 22% 18%, rgba(245, 240, 226, 0.9) 0 2.2%, rgba(245, 240, 226, 0.15) 2.4% 6%, transparent 9%),
-    radial-gradient(1px 1px at 12% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 68% 12%, #fff, transparent),
-    radial-gradient(1px 1px at 82% 28%, #fff, transparent),
-    radial-gradient(1px 1px at 44% 8%, #fff, transparent),
-    linear-gradient(to bottom, #0b1713, #15291f 70%, #1d3529);
-}
-
-.village-fallback::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 22% 0;
-  height: 30%;
-  background:
-    linear-gradient(135deg, transparent 49%, #0e1915 50%) 0 0 / 70px 70px repeat-x,
-    linear-gradient(225deg, transparent 49%, #0e1915 50%) 35px 0 / 70px 70px repeat-x;
-  opacity: 0.9;
-}
-
-.village-fallback::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 24%;
-  background: linear-gradient(to bottom, #dfe7ea, #b9c6c9);
-  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+    linear-gradient(to bottom, rgba(12, 24, 20, 0) 35%, rgba(12, 24, 20, 0.6) 62%, #0c1814 88%),
+    url('/assets/textures/village-still.webp') center 18% / min(100%, 1100px) auto no-repeat,
+    #0c1814;
 }
 
 .village-fallback.is-christmas {

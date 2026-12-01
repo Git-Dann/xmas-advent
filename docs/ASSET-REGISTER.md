@@ -951,3 +951,39 @@ No asset is AI-generated. Interface icons, seals, the frost mask, snow particles
 - Size: 231632 bytes original, 31784 bytes optimised
 - Modifications: Cut out from the white background (saturation mask), cut ends faded out, resized to 600px wide, WebP with alpha.
 - Files: `public/assets/ephemera/twine-knot.webp`
+
+## Game-icons.net object icons (32 icons via @iconify-json/game-icons)
+
+- Creator: Lorc, Delapouite and Game-icons.net contributors
+- Source: https://game-icons.net (npm @iconify-json/game-icons 1.2.4)
+- Licence: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Downloaded: 2026-12-01
+- Attribution: Icons by Lorc, Delapouite and contributors, from game-icons.net, licensed under CC BY 3.0.
+- Permitted usage: Use and adapt with attribution.
+- Size: 0 bytes original, 0 bytes optimised
+- Modifications: Only the icons used are extracted at build time (scripts/gen-icons.mjs); rendered in a single colour.
+- Files: `src/components/icons.generated.ts`
+
+## Phosphor interface icons (12 icons via @iconify-json/ph)
+
+- Creator: Phosphor Icons (Helena Zhang and Tobias Fried)
+- Source: https://phosphoricons.com (npm @iconify-json/ph 1.2.2)
+- Licence: MIT (https://github.com/phosphor-icons/core/blob/main/LICENSE)
+- Downloaded: 2026-12-01
+- Attribution: Phosphor Icons, MIT License.
+- Permitted usage: MIT: use, copy, modify with the notice included.
+- Size: 0 bytes original, 0 bytes optimised
+- Modifications: Only the icons used are extracted at build time (scripts/gen-icons.mjs).
+- Files: `src/components/icons.generated.ts`
+
+## Village still (render of the Kenney Holiday Kit village)
+
+- Creator: Rendered in this project from Kenney Holiday Kit models (Kenney, CC0)
+- Source: https://kenney.nl/assets/holiday-kit
+- Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Downloaded: 2026-12-01
+- Attribution: Models by Kenney (kenney.nl), CC0.
+- Permitted usage: Any use.
+- Size: 0 bytes original, 91964 bytes optimised
+- Modifications: Screenshot of the site's own Three.js village scene, used as the no-3D fallback image.
+- Files: `/assets/textures/village-still.webp`

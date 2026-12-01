@@ -1367,5 +1367,53 @@
       "public/assets/ephemera/twine-knot.webp"
     ],
     "modifications": "Cut out from the white background (saturation mask), cut ends faded out, resized to 600px wide, WebP with alpha."
+  },
+  {
+    "name": "Game-icons.net object icons (32 icons via @iconify-json/game-icons)",
+    "creator": "Lorc, Delapouite and Game-icons.net contributors",
+    "sourceUrl": "https://game-icons.net (npm @iconify-json/game-icons 1.2.4)",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Icons by Lorc, Delapouite and contributors, from game-icons.net, licensed under CC BY 3.0.",
+    "permittedUsage": "Use and adapt with attribution.",
+    "originalFileSize": 0,
+    "optimisedFileSize": 0,
+    "localPaths": [
+      "src/components/icons.generated.ts"
+    ],
+    "modifications": "Only the icons used are extracted at build time (scripts/gen-icons.mjs); rendered in a single colour."
+  },
+  {
+    "name": "Phosphor interface icons (12 icons via @iconify-json/ph)",
+    "creator": "Phosphor Icons (Helena Zhang and Tobias Fried)",
+    "sourceUrl": "https://phosphoricons.com (npm @iconify-json/ph 1.2.2)",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "downloadDate": "2026-12-01",
+    "attribution": "Phosphor Icons, MIT License.",
+    "permittedUsage": "MIT: use, copy, modify with the notice included.",
+    "originalFileSize": 0,
+    "optimisedFileSize": 0,
+    "localPaths": [
+      "src/components/icons.generated.ts"
+    ],
+    "modifications": "Only the icons used are extracted at build time (scripts/gen-icons.mjs)."
+  },
+  {
+    "name": "Village still (render of the Kenney Holiday Kit village)",
+    "creator": "Rendered in this project from Kenney Holiday Kit models (Kenney, CC0)",
+    "sourceUrl": "https://kenney.nl/assets/holiday-kit",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadDate": "2026-12-01",
+    "attribution": "Models by Kenney (kenney.nl), CC0.",
+    "permittedUsage": "Any use.",
+    "originalFileSize": 0,
+    "optimisedFileSize": 91964,
+    "localPaths": [
+      "/assets/textures/village-still.webp"
+    ],
+    "modifications": "Screenshot of the site's own Three.js village scene, used as the no-3D fallback image."
   }
 ]

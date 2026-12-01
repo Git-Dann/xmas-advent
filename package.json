@@ -40,6 +40,8 @@
     "@axe-core/playwright": "4.14.1",
     "@cloudflare/workers-types": "5.20261125.1",
     "@eslint/js": "10.0.1",
+    "@iconify-json/game-icons": "^1.2.4",
+    "@iconify-json/ph": "^1.2.2",
     "@playwright/test": "1.63.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",

@@ -193,3 +193,7 @@ Public domain via Wikimedia Commons:
 - /assets/ephemera/stamp-penny-red-maltese-cancel.webp: Penny Red with black Maltese Cross, engraved by Charles and Frederick Heath, https://commons.wikimedia.org/wiki/File:Penny_Red_Black_Maltese_Cross.png
 - /assets/ephemera/postmark-maltese-cross.webp: from the 1840 Mulready envelope postmarked Leicester (William Mulready, John Thompson; Smithsonian National Postal Museum), https://commons.wikimedia.org/wiki/File:Great_Britain_1840_1d_Mulready_envelope_postmarked_Leicester_4_May_1840.jpg
 - /assets/ephemera/cover-penny-black-1840.webp: Penny Black first day cover, 6 May 1840, General Post Office, https://commons.wikimedia.org/wiki/File:Penny_Black_cover,_first_ever_First_Day_Cover_from_6th_May_1840.jpg
+
+Icons
+- Object icons by Lorc, Delapouite and contributors, from game-icons.net, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+- Interface icons from Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons.
