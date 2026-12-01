@@ -134,11 +134,11 @@ describe('per-day answers', () => {
     expect(matches(m(17, 'conclusion'), 'Dan painted the porch door', ctx)).toBe(false);
   });
   it('day 18 accepts owned evidence or typed values', () => {
-    const viaEvidence = { street: { evidence: 'address-label' }, colour: { evidence: 'maroon-ornament' }, year: { evidence: 'dated-record' } };
+    const viaEvidence = { 's-1': { evidence: 'address-label' }, 's-2': { evidence: 'maroon-ornament' }, 's-3': { evidence: 'dated-record' } };
     expect(matches(m(18, 'slots'), viaEvidence, ctx)).toBe(true);
-    expect(matches(m(18, 'slots'), { street: { text: 'Foxglove Way' }, colour: { text: 'maroon' }, year: { text: '2010' } }, ctx)).toBe(true);
+    expect(matches(m(18, 'slots'), { 's-1': { text: 'Foxglove Way' }, 's-2': { text: 'maroon' }, 's-3': { text: '2010' } }, ctx)).toBe(true);
     expect(matches(m(18, 'slots'), viaEvidence, { ownedEvidence: new Set(['address-label']) })).toBe(false);
-    expect(matches(m(18, 'slots'), { ...viaEvidence, colour: { evidence: 'address-label' } }, ctx)).toBe(false);
+    expect(matches(m(18, 'slots'), { ...viaEvidence, 's-2': { evidence: 'address-label' } }, ctx)).toBe(false);
   });
   it('days 19 and 21 accept structured and text dates', () => {
     for (const ok of [{ day: 1, month: 12 }, { day: '01', month: '12' }, '01/12', '1/12', '1 December']) expect(matches(m(19, 'birthday'), ok, ctx)).toBe(true);

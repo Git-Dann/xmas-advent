@@ -79,9 +79,9 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     slots: {
       type: 'fields',
       fields: {
-        street: { type: 'evidenceOrText', evidence: ['address-label', 'house-key'], text: { type: 'text', accept: ['Foxglove Way', 'Foxglove'] } },
-        colour: { type: 'evidenceOrText', evidence: ['maroon-ornament'], text: { type: 'text', accept: ['Maroon'] } },
-        year: { type: 'evidenceOrText', evidence: ['dated-record', 'intercepted-correction'], text: { type: 'code', value: '2010' } },
+        's-1': { type: 'evidenceOrText', evidence: ['address-label', 'house-key'], text: { type: 'text', accept: ['Foxglove Way', 'Foxglove'] } },
+        's-2': { type: 'evidenceOrText', evidence: ['maroon-ornament'], text: { type: 'text', accept: ['Maroon'] } },
+        's-3': { type: 'evidenceOrText', evidence: ['dated-record', 'intercepted-correction'], text: { type: 'code', value: '2010' } },
       },
     },
   },

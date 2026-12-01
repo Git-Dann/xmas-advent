@@ -109,7 +109,7 @@ flowchart TD
 | 15 | The Curator's Mistake | - | correction (compare) | University Record, 2010 | Intercepted Correction |
 | 16 | The Chloe Collection | - | sort (sorting) | - | Maroon Ornament |
 | 17 | The Incident | grille | conclusion (fields) | - | Incident Report PORCH/001 |
-| 18 | Home | - | slots (evidence-slots) | Address Label, Maroon Ornament, University Record, 2010 | Home Seal, The First Little Mystery, The Second Little Mystery |
+| 18 | Home | cipher | slots (evidence-slots) | Address Label, Maroon Ornament, University Record, 2010 | Home Seal, The First Little Mystery, The Second Little Mystery |
 | 19 | The First Little Mystery | - | birthday (date) | The First Little Mystery | reveals family-record-1:day-value |
 | 20 | The Junior Investigators | media | match (placement) | The First Little Mystery, The Second Little Mystery | Investigators' Dossier |
 | 21 | The Second Little Mystery | - | birthday (date) | The Second Little Mystery | reveals family-record-2:day-value |

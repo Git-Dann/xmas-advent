@@ -296,6 +296,14 @@ export const EVIDENCE: EvidenceDef[] = [
     id: 'home-seal', title: 'Home Seal', kind: 'seal', day: 18, glyph: 'home',
     description: 'The third chapter seal.',
     front: { heading: 'Home Seal', lines: ['Chapter Three: Home'] },
+    back: { heading: 'Reverse', lines: ['Smooth wax.'] },
+    layers: [
+      {
+        id: 'lamp-digit', label: 'Under the lamp', face: 'back',
+        lines: ['In lamplight, a single gold figure: 3'],
+        requires: { entitlement: 'lamp' },
+      },
+    ],
   },
   {
     id: 'family-record-1', title: 'The First Little Mystery', kind: 'record', day: 18, glyph: 'record',

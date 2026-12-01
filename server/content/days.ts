@@ -912,27 +912,32 @@ export const DAYS: DayContent[] = [
     title: 'Home',
     chapter: 3,
     intro: [
-      'The third lock is different. It has no wheels.',
-      'Instead there are three empty slots, each shaped for something you already own: a house, a colour, and the beginning of the story.',
+      'The third lock is different. It has no wheels, only three empty slots.',
+      'Their labels are written in holiday code. The Curator says you know the rule by now.',
     ],
-    objective: 'Fill each slot with the right evidence from the Archive, or type what it shows.',
-    scene: { kind: 'none' },
+    objective: 'Bring each label home, then fill its slot with the right evidence, or type what that evidence shows.',
+    scene: {
+      kind: 'cipher',
+      title: 'The third lock',
+      lines: ['First slot: YJGTG VJG HKTUV FQQT YCU', 'Second slot: VJG EQNQWT VJCV KU PGXGT ECMG', 'Third slot: YJGP VJG HKTUV UVCT YCU FTCYP'],
+      note: 'Move back once for every seal you hold.',
+    },
     stages: [
       {
         kind: 'evidence-slots',
         id: 'slots',
-        prompt: 'Place the evidence.',
+        prompt: 'Fill each slot.',
         slots: [
-          { id: 'street', label: 'The house', hint: 'Where was your first home?' },
-          { id: 'colour', label: 'The colour', hint: 'Which colour runs through the collection?' },
-          { id: 'year', label: 'The beginning', hint: 'When did the story begin?', inputMode: 'numeric' },
+          { id: 's-1', label: 'First slot', hint: 'YJGTG VJG HKTUV FQQT YCU' },
+          { id: 's-2', label: 'Second slot', hint: 'VJG EQNQWT VJCV KU PGXGT ECMG' },
+          { id: 's-3', label: 'Third slot', hint: 'YJGP VJG HKTUV UVCT YCU FTCYP' },
         ],
       },
     ],
     hints: [
-      'Each slot wants something from the Archive: something from your first home, something in your colour, and the corrected record.',
-      'The address label, the maroon ornament and the 2010 university record.',
-      'Foxglove Way. Maroon. 2010.',
+      'The labels are in holiday code. You hold two seals, so move each letter back two places, as on Day 13.',
+      'They read WHERE THE FIRST DOOR WAS, THE COLOUR THAT IS NEVER CAKE, and WHEN THE FIRST STAR WAS DRAWN. That last star is on a record from Day 2.',
+      'The address label (Foxglove Way), the maroon ornament (maroon), and the 2010 university record with the star (2010).',
     ],
     reveal: {
       title: 'Home',

@@ -2759,3 +2759,9 @@
   filter: none;
   background-color: #e6d8ba;
 }
+
+.evidence-slot-hint {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}

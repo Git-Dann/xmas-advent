@@ -80,7 +80,7 @@ export const SOLUTIONS: Record<number, [string, unknown][]> = {
   15: [['correction', { field: 'f-c', value: '2010' }]],
   16: [['sort', { 'o-4r': 'bin-a', 'o-6c': 'bin-a', 'o-2k': 'bin-a', 'o-8w': 'bin-a', 'o-7f': 'bin-b', 'o-1m': 'bin-b', 'o-9d': 'bin-b', 'o-3x': 'bin-b' }]],
   17: [['conclusion', { who: 'w-3d', what: 'v-4c', object: 'b-1d' }]],
-  18: [['slots', { street: { evidence: 'address-label' }, colour: { evidence: 'maroon-ornament' }, year: { evidence: 'dated-record' } }]],
+  18: [['slots', { 's-1': { evidence: 'address-label' }, 's-2': { evidence: 'maroon-ornament' }, 's-3': { evidence: 'dated-record' } }]],
   19: [['birthday', { day: 1, month: 12 }]],
   20: [['match', { 'slot-o': 'inv-a', 'slot-g': 'inv-b' }]],
   21: [['birthday', { day: 30, month: 9 }]],
