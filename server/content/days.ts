@@ -638,7 +638,7 @@ export const DAYS: DayContent[] = [
       kind: 'clues',
       clues: [
         { title: 'Printed on the lock', text: 'Day first, then month. Two wheels each.', glyph: 'lock' },
-        { title: 'Along the bottom edge', text: 'My wheels add up to the day you found the squirrel.', glyph: 'lock' },
+        { title: 'Along the bottom edge', text: 'My wheels add up to the number on the door behind which you found the squirrel.', glyph: 'lock' },
       ],
     },
     stages: [
@@ -646,7 +646,7 @@ export const DAYS: DayContent[] = [
     ],
     hints: [
       'Look at the calendar fragment in the Archive. Someone was crossing off days, waiting for one in particular.',
-      'The first day nobody crossed off is the day. Only one month ends in \u2026TOBER. Day first, then month, and the four figures should add to 8: you found the squirrel on Day 8.',
+      'The first day nobody crossed off is the day. Only one month ends in \u2026TOBER. Day first, then month. The four figures should add up to 8, because the squirrel was behind door 8.',
       '25 October: 2510.',
     ],
     reveal: {

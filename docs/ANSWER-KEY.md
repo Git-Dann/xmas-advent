@@ -64,7 +64,7 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 ## Day 12: One Promise
 
 - **combination** (code): exact digits "2510" (leading zeros matter)
-- Hints: (1) Look at the calendar fragment in the Archive. Someone was crossing off days, waiting for one in particular. (2) The first day nobody crossed off is the day. Only one month ends in …TOBER. Day first, then month, and the four figures should add to 8: you found the squirrel on Day 8. (3) 25 October: 2510.
+- Hints: (1) Look at the calendar fragment in the Archive. Someone was crossing off days, waiting for one in particular. (2) The first day nobody crossed off is the day. Only one month ends in …TOBER. Day first, then month. The four figures should add up to 8, because the squirrel was behind door 8. (3) 25 October: 2510.
 
 ## Day 13: Two Tickets to Paradise
 
