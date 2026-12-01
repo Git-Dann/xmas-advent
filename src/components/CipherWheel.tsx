@@ -1,6 +1,5 @@
 import { useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { audio } from '../audio/engine';
-import { announce } from './ui';
 
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const STEP = 360 / 26;
@@ -10,7 +9,15 @@ const STEP = 360 / 26;
  * turns. With the inner ring turned k steps back, each outer letter sits over the letter k places
  * before it. It never decodes for the player: she reads across the rings herself.
  */
-export function CipherWheel() {
+/** Shift a coded line back by k, keeping any "Label: " prefix and punctuation as written. */
+function decodeLine(line: string, k: number, under: (l: string) => string) {
+  const m = /^([^:]+:\s)(.*)$/.exec(line);
+  const label = m ? m[1]! : '';
+  const body = m ? m[2]! : line;
+  return { label, text: body.replace(/[A-Za-z]/g, (ch) => under(ch.toUpperCase())) };
+}
+
+export function CipherWheel({ lines }: { lines?: string[] }) {
   const [steps, setSteps] = useState(0);
   const [query, setQuery] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
@@ -30,7 +37,6 @@ export function CipherWheel() {
     return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
   }
 
-  const lookup = query.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
 
   return (
     <div className="cipher-wheel">
@@ -88,23 +94,37 @@ export function CipherWheel() {
         <button type="button" className="btn btn-secondary btn-small" onClick={() => turnBy(1)}>Turn back one step</button>
         <button type="button" className="btn btn-secondary btn-small" onClick={() => turnBy(-1)}>Turn on one step</button>
       </div>
-      <div className="cipher-lookup">
-        <label className="field-label" htmlFor={id}>Look up a letter</label>
-        <input
-          id={id}
-          className="input cipher-lookup-input"
-          value={query}
-          maxLength={1}
-          autoComplete="off"
-          autoCapitalize="characters"
-          onChange={(e) => {
-            setQuery(e.target.value);
-            const l = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
-            if (l) announce(`With the inner ring turned ${k} ${k === 1 ? 'step' : 'steps'} back, ${l} sits over ${under(l)}.`);
-          }}
-        />
-        {lookup ? <p className="cipher-lookup-result">{lookup} sits over {under(lookup)}</p> : null}
-      </div>
+      {lines?.length ? (
+        <div className="cipher-readout" aria-live="polite">
+          <p className="cipher-readout-title">Read through the wheel</p>
+          {lines.map((line, i) => {
+            const d = decodeLine(line, k, under);
+            return (
+              <p key={i} className="cipher-readout-line">
+                {d.label ? <span className="cipher-readout-label">{d.label}</span> : null}
+                <span className="cipher-readout-text">{d.text}</span>
+              </p>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="cipher-lookup">
+          <label className="field-label" htmlFor={id}>Copy any coded words here to read them through the wheel</label>
+          <textarea
+            id={id}
+            className="input cipher-lookup-input"
+            value={query}
+            rows={3}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            onChange={(e) => setQuery(e.target.value.slice(0, 400))}
+          />
+          {query.trim() ? (
+            <p className="cipher-lookup-result" aria-live="polite">{decodeLine(query.toUpperCase(), k, under).text}</p>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 }

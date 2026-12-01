@@ -688,8 +688,8 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'Read the luggage tag, then count the seals in your Archive. The cipher wheel is on your tool shelf too.',
-      'You hold two seals, the star and the moon, so move every letter back two places: H becomes F, N becomes L. Turning the inner ring two steps does it for you.',
+      'Read the luggage tag, then count the seals in your Archive. Turn the wheel that many steps back and watch the stubs underneath it.',
+      'You hold two seals, the star and the moon, so move every letter back two places: H becomes F, N becomes L. Turn the inner ring two steps back and the stubs read themselves.',
       'HNQTKFC is FLORIDA. WPKXGTUCN UVWFKQU is UNIVERSAL STUDIOS.',
     ],
     reveal: {

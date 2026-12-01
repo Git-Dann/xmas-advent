@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { EvidenceDetail, EvidenceFace } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { api } from '../lib/api';
+import { CipherWheel } from './CipherWheel';
 import { Glyph } from './Glyph';
 import { Seal } from './Seal';
 import { Dialog, Spinner, announce } from './ui';
@@ -141,6 +142,12 @@ function Face({ face, layers, detail, which, hidden }: { face: EvidenceFace; lay
         </dl>
       ) : null}
       {face.lines.map((line, i) => <p key={i}>{line}</p>)}
+      {detail.id === 'final-instruction' && which === 'front' ? (
+        <details className="evidence-cipher">
+          <summary>Read it through the cipher wheel</summary>
+          <CipherWheel lines={face.lines} />
+        </details>
+      ) : null}
       {layers.map((layer) => (
         <div key={layer.id} className={`evidence-layer layer-${layer.id}`}>
           <p className="record-kicker">{layer.label}</p>

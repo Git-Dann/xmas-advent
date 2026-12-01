@@ -1295,3 +1295,24 @@ html::after {
   font-weight: 400;
   letter-spacing: 0.06em;
 }
+
+.evidence-cipher {
+  width: 100%;
+  margin-top: var(--s-2);
+}
+
+.evidence-cipher summary {
+  cursor: pointer;
+  color: #7a2232;
+  font-weight: 600;
+}
+
+.evidence-cipher .cipher-status {
+  color: #3b2a14;
+}
+
+.evidence-cipher .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+}

@@ -531,7 +531,8 @@ function CipherScene({ scene, onReady }: SceneProps<'cipher'>) {
           <p>{scene.note}</p>
         </Paper>
       ) : null}
-      <CipherWheel />
+      <p className="cipher-instruction">Turn the inner ring. The lines under the wheel change as you turn it.</p>
+      <CipherWheel lines={scene.lines} />
     </div>
   );
 }
