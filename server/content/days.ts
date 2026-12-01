@@ -59,10 +59,10 @@ const alteredRecord: RecordSpec = {
   caption: 'Newly made by the Curator. Possibly in a hurry.',
   fields: [
     { id: 'f-a', label: 'Institution', value: 'Edge Hill University' },
-    { id: 'f-b', label: 'Town', value: 'Ormskirk, Lancashire' },
-    { id: 'f-c', label: 'Year', value: '2012' },
+    { id: 'f-b', label: 'Town', value: 'Ormskirk, Lancs.' },
+    { id: 'f-c', label: 'Year', value: 'MMXII' },
     { id: 'f-d', label: 'Observation', value: 'Wonderfully beautiful. Mysterious.' },
-    { id: 'f-e', label: 'Filed by', value: 'The Curator' },
+    { id: 'f-e', label: 'Filed by', value: 'C.' },
   ],
 };
 
@@ -746,16 +746,16 @@ export const DAYS: DayContent[] = [
     title: 'The Curator\'s Mistake',
     chapter: 3,
     intro: [
-      'The Curator has been tidying the collection and has, apparently, made a small error.',
-      'A new copy of an old record has appeared, and it does not quite match the original.',
+      'The Curator has been copying the collection in a hurry, and has, apparently, made a small error.',
+      'He would like to point out that most of the differences are just his shorthand. He would prefer you did not look too closely at the rest.',
     ],
-    objective: 'Compare the copy with the original record, find the altered line and restore it.',
+    objective: 'Find the one line where a fact has changed, and restore it.',
     scene: { kind: 'none' },
     stages: [
       {
         kind: 'compare',
         id: 'correction',
-        prompt: 'Select the line that has been altered, then enter its original value.',
+        prompt: 'Three lines look different. Two are only shorthand. Select the line where a fact has changed, then enter what the original says.',
         left: originalRecord,
         right: alteredRecord,
         valueLabel: 'Original value',
@@ -763,8 +763,8 @@ export const DAYS: DayContent[] = [
     ],
     hints: [
       'Open the dated university record in the Archive and compare it with the copy line by line.',
-      'Only one line is different, and it is a year.',
-      'The copy says 2012. The original says 2010. Select the year and enter 2010.',
+      '\u201cLancs.\u201d and \u201cC.\u201d are only shortenings. The third difference is written in Roman numerals, and it does not say what the original says.',
+      'MMXII is 2012. The original says 2010. Select the year and enter 2010.',
     ],
     reveal: {
       title: 'Corrected',
@@ -783,10 +783,10 @@ export const DAYS: DayContent[] = [
     title: 'The Chloe Collection',
     chapter: 3,
     intro: [
-      'Eight objects have been delivered to the Curator in a single box marked "C".',
+      'Eight objects have been delivered to the Curator in a single box marked \u201cC\u201d. He has catalogued them without once writing down what they are.',
       'Some of them belong in a collection about you. Some of them very much do not.',
     ],
-    objective: 'Sort all eight objects: things you love, and things you dislike.',
+    objective: 'Work out what each object is, then sort all eight: things you love, and things you dislike.',
     scene: { kind: 'none' },
     stages: [
       {
@@ -794,14 +794,14 @@ export const DAYS: DayContent[] = [
         id: 'sort',
         prompt: 'Place each object in a drawer.',
         items: [
-          { id: 'o-7f', label: 'Cake', glyph: 'cake' },
-          { id: 'o-2k', label: 'Gin', glyph: 'gin' },
-          { id: 'o-9d', label: 'Bugs', glyph: 'bug' },
-          { id: 'o-4r', label: 'Cadbury chocolate', glyph: 'chocolate' },
-          { id: 'o-1m', label: 'Tendons', glyph: 'tendon' },
-          { id: 'o-6c', label: 'Curry', glyph: 'curry' },
-          { id: 'o-3x', label: 'Dirt', glyph: 'dirt' },
-          { id: 'o-8w', label: 'The colour maroon', glyph: 'maroon' },
+          { id: 'o-7f', label: 'Three tiers and a great deal of icing. The Curator\'s favourite argument.' },
+          { id: 'o-2k', label: 'Clear, botanical, and best with tonic.' },
+          { id: 'o-9d', label: 'Six legs. Uninvited.' },
+          { id: 'o-4r', label: 'A purple wrapper, and a glass and a half inside.' },
+          { id: 'o-1m', label: 'The chewy bit that ties muscle to bone.' },
+          { id: 'o-6c', label: 'Whatever was really served at the wedding breakfast.' },
+          { id: 'o-3x', label: 'What a walk in the woods leaves on your hands.' },
+          { id: 'o-8w', label: 'A colour named after the French word for chestnut.' },
         ],
         bins: [
           { id: 'bin-a', label: 'Things Chloe loves' },
@@ -810,14 +810,15 @@ export const DAYS: DayContent[] = [
       },
     ],
     hints: [
-      'You know this one better than anyone. Trust your instincts.',
-      'Four are favourites. Four are things you would rather not go near, and one of those surprises most people.',
-      'Loves: Cadbury chocolate, curry, gin and maroon. Dislikes: cake, tendons, bugs and dirt.',
+      'Each object is described rather than named. Work out what each one is first; then the sorting is easy.',
+      'One is Day 11\'s answer. One is a colour whose name comes from the French for chestnut. Four are favourites and four are not.',
+      'Loves: Cadbury chocolate (the purple wrapper), curry, gin and maroon. Dislikes: cake, tendons, bugs and dirt.',
     ],
     reveal: {
       title: 'Sorted',
       body: [
-        'The Curator has filed "cake" under "dislikes", with visible confusion.',
+        'Cadbury, curry, gin and maroon in one drawer. Cake, tendons, bugs and dirt in the other.',
+        'The Curator has filed \u201ccake\u201d under \u201cdislikes\u201d, with visible confusion.',
         'In the bottom of the box, wrapped in tissue, is a single maroon ornament.',
       ],
     },

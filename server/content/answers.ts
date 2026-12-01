@@ -52,7 +52,7 @@ export const ANSWERS: Record<number, Record<string, Matcher>> = {
     },
   },
   14: { street: { type: 'text', accept: ['Foxglove Way', 'Foxglove'] } },
-  15: { correction: { type: 'fields', fields: { field: { type: 'choice', value: 'f-c' }, value: { type: 'code', value: '2010' } } } },
+  15: { correction: { type: 'fields', fields: { field: { type: 'choice', value: 'f-c' }, value: { type: 'any', of: [{ type: 'code', value: '2010' }, { type: 'text', accept: ['MMX'] }] } } } },
   16: {
     sort: {
       type: 'mapping',

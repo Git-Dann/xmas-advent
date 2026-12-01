@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEven
 import type { ArchiveResponse, EvidenceSummary, OptionSpec, StageSpec } from '../../shared/api';
 import { audio } from '../audio/engine';
 import { Glyph } from '../components/Glyph';
+import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { api } from '../lib/api';
@@ -762,7 +763,7 @@ export function CompareStage({ spec, day, busy, submit }: StageProps<'compare'>)
   return (
     <form className="stage-form" onSubmit={onSubmit}>
       <div className="compare">
-        <section className="paper record" aria-label={spec.left.title}>
+        <Paper variant="record" className="record" label={spec.left.title} seed={`compare-left-${spec.id}`} curl="left">
           <p className="record-kicker">{spec.left.caption}</p>
           <h3>{spec.left.title}</h3>
           <dl className="record-fields">
@@ -770,8 +771,8 @@ export function CompareStage({ spec, day, busy, submit }: StageProps<'compare'>)
               <div key={f.id}><dt>{f.label}</dt><dd>{f.value}</dd></div>
             ))}
           </dl>
-        </section>
-        <section className="paper record record-copy" aria-label={spec.right.title}>
+        </Paper>
+        <Paper variant="record" className="record record-copy" label={spec.right.title} seed={`compare-right-${spec.id}`} curl="right" tilt={0.6}>
           <p className="record-kicker">{spec.right.caption}</p>
           <h3>{spec.right.title}</h3>
           <div className="record-fields" role="radiogroup" aria-label="Select the altered line">
@@ -789,7 +790,7 @@ export function CompareStage({ spec, day, busy, submit }: StageProps<'compare'>)
               </button>
             ))}
           </div>
-        </section>
+        </Paper>
       </div>
       <div className="alt-input">
         <label className="field-label" htmlFor={id}>{spec.valueLabel}</label>

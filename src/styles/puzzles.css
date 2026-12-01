@@ -2707,3 +2707,30 @@
 .wheel-letters .wheel-next {
   font-size: 0.85rem;
 }
+
+/* Catalogue tags: each object to sort is a small aged card, typed by the Curator. */
+.sort-item {
+  border-radius: 3px;
+  background: #e8dcc2 url('/assets/paper/card-stock.webp') center / 360px;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(90, 60, 30, 0.2);
+  color: #2b1d14;
+}
+
+.sort-item-name {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.sort-item-name svg {
+  flex: none;
+  color: #7a2232;
+}
+
+.sort-item .btn-secondary {
+  color: #3b2a14;
+  border-color: rgba(90, 60, 30, 0.35);
+  background: rgba(255, 255, 255, 0.35);
+}

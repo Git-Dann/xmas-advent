@@ -78,13 +78,13 @@ Text answers are compared after normalisation: trimmed, whitespace collapsed, ca
 
 ## Day 15: The Curator's Mistake
 
-- **correction** (compare): **field**: option id `f-c`; **value**: exact digits "2010" (leading zeros matter)
-- Hints: (1) Open the dated university record in the Archive and compare it with the copy line by line. (2) Only one line is different, and it is a year. (3) The copy says 2012. The original says 2010. Select the year and enter 2010.
+- **correction** (compare): **field**: option id `f-c`; **value**: exact digits "2010" (leading zeros matter) **or** text, any of: "MMX"
+- Hints: (1) Open the dated university record in the Archive and compare it with the copy line by line. (2) “Lancs.” and “C.” are only shortenings. The third difference is written in Roman numerals, and it does not say what the original says. (3) MMXII is 2012. The original says 2010. Select the year and enter 2010.
 
 ## Day 16: The Chloe Collection
 
 - **sort** (sorting): `o-4r` → `bin-a`, `o-6c` → `bin-a`, `o-2k` → `bin-a`, `o-8w` → `bin-a`, `o-7f` → `bin-b`, `o-1m` → `bin-b`, `o-9d` → `bin-b`, `o-3x` → `bin-b`
-- Hints: (1) You know this one better than anyone. Trust your instincts. (2) Four are favourites. Four are things you would rather not go near, and one of those surprises most people. (3) Loves: Cadbury chocolate, curry, gin and maroon. Dislikes: cake, tendons, bugs and dirt.
+- Hints: (1) Each object is described rather than named. Work out what each one is first; then the sorting is easy. (2) One is Day 11's answer. One is a colour whose name comes from the French for chestnut. Four are favourites and four are not. (3) Loves: Cadbury chocolate (the purple wrapper), curry, gin and maroon. Dislikes: cake, tendons, bugs and dirt.
 
 ## Day 17: The Incident
 
