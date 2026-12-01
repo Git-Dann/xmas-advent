@@ -6,6 +6,7 @@ import { Paper } from '../components/Paper';
 import { Seal } from '../components/Seal';
 import { Button } from '../components/ui';
 import { api } from '../lib/api';
+import { useReducedMotion } from '../lib/prefs';
 import { clearDraft, readDraft, useDrag, writeDraft } from './drag';
 
 export interface StageProps<K extends StageSpec['kind']> {
@@ -523,51 +524,109 @@ export function PlacementStage({ spec, busy, submit }: StageProps<'placement'>) 
 
 export function SortingStage({ spec, busy, submit }: StageProps<'sorting'>) {
   const [mapping, setMapping] = useState<Record<string, string>>({});
-  const assign = useCallback((item: string, bin: string) => setMapping((prev) => ({ ...prev, [item]: bin })), []);
-  const dragStart = useDrag(assign);
+  const [cursor, setCursor] = useState(0);
+  const [flying, setFlying] = useState<number | null>(null);
+  const reduced = useReducedMotion();
+  const unsorted = spec.items.filter((item) => !mapping[item.id]);
+  const current = unsorted.length ? unsorted[Math.min(cursor, unsorted.length - 1)]! : null;
   const complete = spec.items.every((item) => mapping[item.id]);
+
+  const file = useCallback(
+    (itemId: string, binId: string) => {
+      const binIndex = spec.bins.findIndex((b) => b.id === binId);
+      void audio.play('object.place');
+      const commit = () => {
+        setMapping((prev) => ({ ...prev, [itemId]: binId }));
+        setFlying(null);
+      };
+      if (reduced) commit();
+      else {
+        setFlying(binIndex);
+        window.setTimeout(commit, 320);
+      }
+    },
+    [spec.bins, reduced],
+  );
+  const dragStart = useDrag(file);
+
+  function takeBack(itemId: string) {
+    setMapping((prev) => {
+      const { [itemId]: _, ...rest } = prev;
+      return rest;
+    });
+    void audio.play('object.pickup');
+  }
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (complete) await submit(mapping);
   }
+
   return (
     <form className="stage-form" onSubmit={onSubmit}>
-      <div className="sort-bins">
-        {spec.bins.map((bin) => (
-          <section key={bin.id} className="sort-bin" data-drop={bin.id} aria-label={bin.label}>
-            <h3 className="sort-bin-title">{bin.label}</h3>
-            <ul className="sort-bin-items">
-              {spec.items.filter((item) => mapping[item.id] === bin.id).map((item) => (
-                <li key={item.id} className="sort-chip"><Glyph name={item.glyph ?? 'note'} size={18} />{item.label}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="drawers">
+        {spec.bins.map((bin) => {
+          const filed = spec.items.filter((item) => mapping[item.id] === bin.id);
+          return (
+            <section key={bin.id} className="drawer" aria-label={bin.label}>
+              <button
+                type="button"
+                className="drawer-front"
+                data-drop={bin.id}
+                disabled={!current}
+                onClick={() => current && file(current.id, bin.id)}
+                aria-label={current ? `File the card under ${bin.label}` : bin.label}
+              >
+                <span className="drawer-label">{bin.label}</span>
+                <span className="drawer-pull" aria-hidden="true" />
+                <span className="drawer-count">{filed.length} {filed.length === 1 ? 'card' : 'cards'}</span>
+              </button>
+              {filed.length ? (
+                <ul className="drawer-cards" aria-label={`Filed under ${bin.label}`}>
+                  {filed.map((item) => (
+                    <li key={item.id}>
+                      <button type="button" className="drawer-tab" onClick={() => takeBack(item.id)} aria-label={`${item.label} Take it back out.`}>
+                        {item.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          );
+        })}
       </div>
-      <ul className="sort-items" aria-label="Objects to sort">
-        {spec.items.map((item) => (
-          <li key={item.id} className={`sort-item${mapping[item.id] ? ' is-sorted' : ''}`}>
-            <span className="sort-item-name" onPointerDown={dragStart(item.id)}>
-              <Glyph name={item.glyph ?? 'note'} />
-              {item.label}
-            </span>
-            <span className="sort-item-actions" role="group" aria-label={`Sort ${item.label}`}>
-              {spec.bins.map((bin, index) => (
-                <button
-                  key={bin.id}
-                  type="button"
-                  className="btn btn-small btn-secondary"
-                  aria-pressed={mapping[item.id] === bin.id}
-                  aria-label={`${item.label}: ${bin.label}`}
-                  onClick={() => { assign(item.id, bin.id); void audio.play('object.place'); }}
-                >
-                  {index === 0 ? 'Loves' : 'Dislikes'}
-                </button>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
+
+      {current ? (
+        <div className="catalogue" aria-live="polite">
+          <p className="catalogue-count">From the box: {spec.items.length - unsorted.length + 1} of {spec.items.length}</p>
+          <div
+            className={`catalogue-card${flying !== null ? ` is-filing-${flying === 0 ? 'left' : 'right'}` : ''}`}
+            onPointerDown={dragStart(current.id)}
+            key={current.id}
+          >
+            <span className="catalogue-card-rule" aria-hidden="true" />
+            <p className="catalogue-card-text">{current.label}</p>
+          </div>
+          <div className="catalogue-actions">
+            {spec.bins.map((bin, i) => (
+              <button key={bin.id} type="button" className="btn btn-secondary catalogue-file" onClick={() => file(current.id, bin.id)}>
+                {i === 0 ? <Glyph name="back" size={16} /> : null}
+                <span className="visually-hidden">File under </span>
+                {bin.label}
+                {i === 1 ? <Glyph name="next" size={16} /> : null}
+              </button>
+            ))}
+          </div>
+          {unsorted.length > 1 ? (
+            <button type="button" className="btn btn-quiet btn-small" onClick={() => { setCursor((c) => (c + 1) % unsorted.length); void audio.play('paper.rustle', { gain: 0.5 }); }}>
+              Look at the next card first
+            </button>
+          ) : null}
+        </div>
+      ) : (
+        <p className="catalogue-empty">The box is empty. Every card is filed: tap a card in a drawer to take it back out.</p>
+      )}
       <SubmitRow busy={busy} disabled={!complete} label="Close the box" />
     </form>
   );
